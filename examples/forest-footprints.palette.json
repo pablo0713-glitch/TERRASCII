@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "forest-footprints",
+      "name": "Forest footprints",
+      "color": "#88cc66",
+      "symbols": [
+        { "id": "forest-oak-large", "char": "T", "name": "Oak canopy", "width": 2, "height": 2, "color": "#aadd88", "background": "#23452d", "semantic": { "biomeData": { "oak": 100 } } },
+        { "id": "forest-pine-small", "char": "T", "name": "Pine canopy", "width": 1, "height": 1, "color": "#66cc99", "background": "#123a2d", "semantic": { "biomeData": { "pine": 100 } } },
+        { "id": "forest-ground", "char": ".", "name": "Open ground", "width": 1, "height": 1, "color": "#b3a57b", "background": "#1b1a14" }
+      ]
+    }
+  ]
+}

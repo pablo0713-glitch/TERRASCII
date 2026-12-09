@@ -1,0 +1,9 @@
+{
+  "presets": [{
+    "name": "Rectangular routes 2 by 3",
+    "genFill": "overwrite",
+    "routePieces": {"width": 2, "height": 3, "background": "#234567", "fontFamily": ""},
+    "roads": {"meander": 2, "seed": 99},
+    "water": {"meander": 4, "seed": 7, "lakes": 0}
+  }]
+}

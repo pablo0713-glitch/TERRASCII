@@ -1,0 +1,2025 @@
+{
+  "version": 3,
+  "name": "Unicode forest and connected routes",
+  "gridCols": 2,
+  "gridRows": 1,
+  "tileW": 18,
+  "tileH": 18,
+  "cellPx": 22,
+  "activeLayerIdx": 0,
+  "layers": [
+    {
+      "id": "terrain",
+      "name": "Terrain",
+      "visible": true,
+      "categories": [
+        {
+          "id": "4fd0e223-e862-4b1d-a646-ef0a031c9b15",
+          "name": "Water",
+          "color": "#5aaee8",
+          "symbols": [
+            {
+              "char": "~",
+              "name": "Shallow water",
+              "color": "#6ec6f5",
+              "id": "palette-0cf62907-9824-487b-84f8-f5b2a1509172",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "≈",
+              "name": "Deep water",
+              "color": "#1a4e8a",
+              "id": "palette-327eeecf-a14a-4aea-9547-6815df4a1593",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "≋",
+              "name": "Current",
+              "color": "#2f78b8",
+              "id": "palette-608f17e4-f520-4d84-8563-3e0daca7811e",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "∿",
+              "name": "Stream",
+              "color": "#7ab8e0",
+              "id": "palette-50de2c9b-ab2d-4a46-a137-a7b1109c0ca1",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "═",
+              "name": "River (H)",
+              "color": "#4a90c4",
+              "id": "palette-94794a81-855d-4ba1-bab4-b556799cab43",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "║",
+              "name": "River (V)",
+              "color": "#4a90c4",
+              "id": "palette-d9c6b78e-4b79-4570-b386-d224aaf43c7f",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "\\",
+              "name": "Stream (\\)",
+              "color": "#7ab8e0",
+              "id": "palette-b75b155c-98ea-4f88-93bb-1e097fb23aaf",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "/",
+              "name": "Stream (/)",
+              "color": "#7ab8e0",
+              "id": "palette-4e9fea30-1dc7-4395-bc1c-697652ce3b57",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "░",
+              "name": "Marsh / mist",
+              "color": "#6f9f9a",
+              "id": "palette-afd36f57-fe0f-4530-8dfe-9ecdddaf9e02",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            }
+          ]
+        },
+        {
+          "id": "89193cba-7bad-449d-baf7-240105fc1709",
+          "name": "Land",
+          "color": "#82c860",
+          "symbols": [
+            {
+              "char": ".",
+              "name": "Grassland",
+              "color": "#50e040",
+              "id": "palette-37dd2226-3372-468e-959c-d07733e2c4cc",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": ",",
+              "name": "Scrub",
+              "color": "#2a6630",
+              "id": "palette-d5ff9517-9fa8-44ae-bf2c-a921b02c0e4e",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": ";",
+              "name": "Sparse scrub",
+              "color": "#5c8a3a",
+              "id": "palette-008c6d1b-8e62-49d4-8728-7a0cd16a3128",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": ":",
+              "name": "Rough soil",
+              "color": "#9a7a4a",
+              "id": "palette-f77c0481-129b-4002-b6b5-e3c4c6bd83ba",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "·",
+              "name": "Open plains",
+              "color": "#c8a84a",
+              "id": "palette-f47d5dc8-c291-4be8-a477-0d9575d6eaf0",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "\"",
+              "name": "Dry grass",
+              "color": "#c4a86a",
+              "id": "palette-3055ec31-5bd8-47d6-b5f7-b41f791c285b",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "_",
+              "name": "Flat ground",
+              "color": "#8fcf70",
+              "id": "palette-26aa1376-1c08-405f-97c3-5be2cb61d401",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "-",
+              "name": "Dry ground",
+              "color": "#b88a4a",
+              "id": "palette-cc6fba65-4752-4b2e-a349-758c8216bf12",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "∴",
+              "name": "Badlands",
+              "color": "#c05830",
+              "id": "palette-cf5c678d-5553-44ca-8e98-c7941c54fe55",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "≡",
+              "name": "Swamp",
+              "color": "#4a7858",
+              "id": "palette-46627a03-6861-4ccf-b8fb-509041497793",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            }
+          ]
+        },
+        {
+          "id": "d5bf94fc-fb99-481a-8ce7-56e234a4701e",
+          "name": "Elevation",
+          "color": "#c8b898",
+          "symbols": [
+            {
+              "char": "^",
+              "name": "Hills",
+              "color": "#8b6040",
+              "id": "palette-179bb8ec-04d0-4dfb-bec4-b1356a2db424",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "n",
+              "name": "Low hill",
+              "color": "#9a704a",
+              "id": "palette-477e61cd-319b-4131-b03d-d27afc21a384",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "m",
+              "name": "Rolling hills",
+              "color": "#a07850",
+              "id": "palette-077240ad-752b-4fd7-8852-2131deb8d1d3",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "A",
+              "name": "High ridge",
+              "color": "#b8a080",
+              "id": "palette-71b61a0f-f622-4bd2-90f8-9b206696bc13",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "▲",
+              "name": "Mountain peak",
+              "color": "#ddd8cc",
+              "id": "palette-df441b9a-4e78-4a7a-86da-7e07319b08ee",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "▼",
+              "name": "Basin / sink",
+              "color": "#6f5438",
+              "id": "palette-7621e8ee-c983-45b4-a049-717548d38840",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "#",
+              "name": "Cliffs",
+              "color": "#7a5030",
+              "id": "palette-8bf805ef-2e71-40ba-af57-d4862f16ce57",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "O",
+              "name": "Boulder field",
+              "color": "#9a9188",
+              "id": "palette-0faea55b-f6f1-4235-a019-b344de4154d1",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "o",
+              "name": "Scattered stone",
+              "color": "#8a8078",
+              "id": "palette-9b883297-b04e-462f-9902-55ae720ac25f",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "█",
+              "name": "Impassable rock",
+              "color": "#3a2418",
+              "id": "palette-067e5d44-16c0-4b9a-9cbc-1f2d28dd9552",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            }
+          ]
+        },
+        {
+          "id": "5fb27d09-4078-47c8-a0bf-6926d3cc69c1",
+          "name": "Vegetation",
+          "color": "#4ade78",
+          "symbols": [
+            {
+              "char": "T",
+              "name": "Large tree",
+              "color": "#38a030",
+              "id": "palette-8e21ac9b-d47c-45d8-abe4-beb51d2a5cff",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "t",
+              "name": "Small tree",
+              "color": "#4caf38",
+              "id": "palette-b8a42637-b53a-4f12-b56b-5e6ce3030dbb",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "Y",
+              "name": "Forked tree",
+              "color": "#5a9f38",
+              "id": "palette-ced22611-f387-4b86-81be-f7f3c833273b",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "↑",
+              "name": "Pine",
+              "color": "#2a8828",
+              "id": "palette-9daa5d17-e4f7-4e02-92b6-ed7c9c17edf1",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "♣",
+              "name": "Broad canopy",
+              "color": "#1a5c18",
+              "id": "palette-f6d79eae-dfb1-4c25-aca9-d838bf834590",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "♠",
+              "name": "Dark canopy",
+              "color": "#123f18",
+              "id": "palette-e0bec3a3-d72d-4716-b0e8-ad55960395d6",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "♧",
+              "name": "Pale canopy",
+              "color": "#74b86c",
+              "id": "palette-55eac46b-1e3c-4a78-b3e0-53ad1ed2fe3c",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "*",
+              "name": "Brush",
+              "color": "#80c060",
+              "id": "palette-1066158c-894c-4a65-a0e7-578c9da25cf1",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "+",
+              "name": "Thicket",
+              "color": "#5fa044",
+              "id": "palette-965ec992-9a04-43e0-9083-d6e656c193ce",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "%",
+              "name": "Dense growth",
+              "color": "#3c7a30",
+              "id": "palette-0ad671e1-876e-4729-9452-74d3205dc507",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "'",
+              "name": "Sprout",
+              "color": "#9fe870",
+              "id": "palette-4d533973-4519-4d04-89e4-dd30815e1ce1",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "`",
+              "name": "Seedling",
+              "color": "#b8f080",
+              "id": "palette-ca92789b-9ccf-48f7-a0b3-3afab59a22aa",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            }
+          ]
+        },
+        {
+          "id": "45d58230-923e-4d4e-a132-bfbd685c23f6",
+          "name": "Features",
+          "color": "#f0b858",
+          "symbols": [
+            {
+              "char": "@",
+              "name": "Landmark",
+              "color": "#f0d070",
+              "id": "palette-297909ce-2134-4376-9a39-6945fcc8f3b8",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "⌂",
+              "name": "Settlement",
+              "color": "#e08830",
+              "id": "palette-41b559d1-53e8-4272-8b9d-c27719bdeb39",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "†",
+              "name": "Shrine / ruins",
+              "color": "#c0a898",
+              "id": "palette-efdcb05e-a644-4390-b55b-698a0f4b6141",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "x",
+              "name": "Cave entrance",
+              "color": "#9858b8",
+              "id": "palette-07621796-3ac5-48da-8c74-15c6573b6011",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "?",
+              "name": "Point of interest",
+              "color": "#58b8d8",
+              "id": "palette-29060998-b29c-4248-acb9-8dafa4d8531c",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "!",
+              "name": "Hazard",
+              "color": "#e05050",
+              "id": "palette-892874a1-acb3-4dab-81ec-a6e348ee18de",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "$",
+              "name": "Resource",
+              "color": "#f0d040",
+              "id": "palette-36d0fe03-1507-4105-9230-6657f1f1a45d",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "&",
+              "name": "Cluster",
+              "color": "#d0b870",
+              "id": "palette-4bcf6367-cc0e-43b7-8f4d-f973f48f4167",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            },
+            {
+              "char": "¤",
+              "name": "Relic",
+              "color": "#c8b8f0",
+              "id": "palette-f236e7db-ac55-4975-83e3-fb5f92cabdb3",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            }
+          ]
+        },
+        {
+          "id": "dad5e908-7a14-4371-b17b-d47a26dd2d4a",
+          "name": "Empty",
+          "color": "#505878",
+          "symbols": [
+            {
+              "char": " ",
+              "name": "Clear",
+              "color": "",
+              "id": "palette-1594a68f-76dc-4724-9e69-2d8fc83a3131",
+              "width": 1,
+              "height": 1,
+              "background": ""
+            }
+          ]
+        },
+        {
+          "id": "forest-examples",
+          "name": "Forest examples",
+          "color": "#99dd88",
+          "symbols": [
+            {
+              "id": "forest-example",
+              "char": "🌳",
+              "name": "Oak grove",
+              "width": 2,
+              "height": 2,
+              "color": "#99dd88",
+              "background": "#173d28",
+              "semantic": {
+                "biomeData": {
+                  "oak": 70,
+                  "pine": 30
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "id": "tile-8e5b1da2-fe05-4738-82ea-97ca356e1a6c",
+          "map": 0,
+          "x": 1,
+          "y": 4,
+          "width": 2,
+          "height": 2,
+          "style": {
+            "foreground": "#99dd88",
+            "background": "#173d28"
+          },
+          "semantic": {},
+          "symbolId": "symbol-e7ae5a64"
+        },
+        {
+          "id": "tile-4cb90c42-f80e-44e7-b114-04a33c78dd88",
+          "map": 0,
+          "x": 4,
+          "y": 5,
+          "width": 2,
+          "height": 2,
+          "style": {
+            "foreground": "#99dd88",
+            "background": "#173d28"
+          },
+          "semantic": {},
+          "symbolId": "symbol-e7ae5a64"
+        },
+        {
+          "id": "tile-afbd4a54-dcc5-4428-a5cd-c20f6f969559",
+          "map": 0,
+          "x": 8,
+          "y": 4,
+          "width": 2,
+          "height": 2,
+          "style": {
+            "foreground": "#99dd88",
+            "background": "#173d28"
+          },
+          "semantic": {},
+          "symbolId": "symbol-e7ae5a64"
+        },
+        {
+          "id": "tile-8f17973b-b775-42f6-b3ee-6b5db2b5eac0",
+          "map": 0,
+          "x": 12,
+          "y": 6,
+          "width": 2,
+          "height": 2,
+          "style": {
+            "foreground": "#99dd88",
+            "background": "#173d28"
+          },
+          "semantic": {},
+          "symbolId": "symbol-e7ae5a64"
+        },
+        {
+          "id": "tile-cd5a810c-0803-422a-9dff-4c39c6ba3128",
+          "map": 1,
+          "x": 2,
+          "y": 5,
+          "width": 1,
+          "height": 2,
+          "style": {
+            "foreground": "#aaccff",
+            "background": "#24304a"
+          },
+          "semantic": {},
+          "symbolId": "symbol-99c2bc58"
+        },
+        {
+          "id": "tile-ab5d7e3a-b0ce-4ec2-b3ac-274fb2949b7a",
+          "map": 1,
+          "x": 3,
+          "y": 5,
+          "width": 1,
+          "height": 2,
+          "style": {
+            "foreground": "#aaccff",
+            "background": "#24304a"
+          },
+          "semantic": {},
+          "symbolId": "symbol-b5202d16"
+        },
+        {
+          "id": "tile-7bcc1335-ba8a-4952-a063-8d177bde65cb",
+          "map": 1,
+          "x": 4,
+          "y": 5,
+          "width": 1,
+          "height": 2,
+          "style": {
+            "foreground": "#aaccff",
+            "background": "#24304a"
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-10eaadc6-e368-49aa-ab57-d199af9fea98",
+          "map": 1,
+          "x": 5,
+          "y": 5,
+          "width": 1,
+          "height": 2,
+          "style": {
+            "foreground": "#aaccff",
+            "background": "#24304a"
+          },
+          "semantic": {},
+          "symbolId": "symbol-d256b668"
+        },
+        {
+          "id": "tile-0ccd9a38-7fc9-42c0-8b2c-e616fa900704",
+          "map": 1,
+          "x": 6,
+          "y": 5,
+          "width": 1,
+          "height": 2,
+          "style": {
+            "foreground": "#aaccff",
+            "background": "#24304a"
+          },
+          "semantic": {},
+          "symbolId": "symbol-b669d2b2"
+        },
+        {
+          "id": "tile-abc35d26-df3a-4901-898e-7ad2c423e0be",
+          "map": 1,
+          "x": 7,
+          "y": 5,
+          "width": 1,
+          "height": 2,
+          "style": {
+            "foreground": "#aaccff",
+            "background": "#24304a"
+          },
+          "semantic": {},
+          "symbolId": "symbol-47acf97a"
+        },
+        {
+          "id": "tile-950b2e01-82a1-4e29-aa4d-14c28c1730ca",
+          "map": 0,
+          "x": 0,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-747de89a-971c-45b2-ac7b-9b02d9ffeeaa",
+          "map": 0,
+          "x": 2,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-768674db-7a03-497f-958c-1d0569ac2c62",
+          "map": 0,
+          "x": 4,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-0a498471-12c3-4095-93d3-f46bc8e8e5be",
+          "map": 0,
+          "x": 6,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-a8305b2e-4e3f-472c-8593-385681efa95c",
+          "map": 0,
+          "x": 8,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-405107f9-6df1-43df-b8b7-4a23882e670b",
+          "map": 0,
+          "x": 10,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-5b6c9ca1-6b72-4242-9ceb-48522c279efe",
+          "map": 0,
+          "x": 12,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-15f78184-ad20-488a-951c-bb5df7ba4932",
+          "map": 0,
+          "x": 14,
+          "y": 12,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "0,1"
+              ]
+            }
+          },
+          "symbolId": "symbol-6d1013e"
+        },
+        {
+          "id": "tile-d00ac34d-5432-4e10-8b09-171444c094d2",
+          "map": 0,
+          "x": 14,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-f4595756"
+        },
+        {
+          "id": "tile-67271a8c-8b8a-400d-95a8-e062b732afd5",
+          "map": 0,
+          "x": 16,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-205a728d-a8df-452a-86a9-59ad521a961f",
+          "map": 1,
+          "x": 0,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-879e2619-ad5b-4b41-8ceb-e52fad57c2d4",
+          "map": 1,
+          "x": 2,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-83bed711-fc79-4013-a9d2-09c38da524d2",
+          "map": 1,
+          "x": 4,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-a3797f63-74d2-4688-984b-737287a9212a",
+          "map": 1,
+          "x": 6,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-2f6108ef-171c-4605-8163-5e9056513136",
+          "map": 1,
+          "x": 8,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-34916587-47e9-4c7b-b122-94cdc3187bda",
+          "map": 1,
+          "x": 10,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-fb685f75-9b14-4612-b2fd-56cbb2c75e37",
+          "map": 1,
+          "x": 12,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-d06cb3f2-588c-450d-bcbb-636452e42839",
+          "map": 1,
+          "x": 14,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        },
+        {
+          "id": "tile-843e1603-9e4a-4e5b-91f4-2115093188c5",
+          "map": 1,
+          "x": 16,
+          "y": 15,
+          "width": 2,
+          "height": 3,
+          "style": {
+            "foreground": "#c8b060",
+            "background": "#234567",
+            "fontFamily": ""
+          },
+          "semantic": {
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0"
+              ]
+            }
+          },
+          "symbolId": "symbol-6b59967"
+        }
+      ],
+      "labels": [
+        {
+          "id": "example-ar",
+          "map": 0,
+          "x": 1,
+          "y": 0,
+          "width": 16,
+          "height": 3,
+          "text": "غابة — Forest",
+          "direction": "auto",
+          "fontSize": 24,
+          "foreground": "#d8f5d0",
+          "background": "",
+          "fontFamily": "sans-serif",
+          "language": "ar",
+          "fit": true,
+          "semantic": {}
+        },
+        {
+          "id": "example-hi",
+          "map": 1,
+          "x": 1,
+          "y": 0,
+          "width": 16,
+          "height": 3,
+          "text": "वन — Unicode",
+          "direction": "auto",
+          "fontSize": 24,
+          "foreground": "#d8f5d0",
+          "background": "",
+          "fontFamily": "sans-serif",
+          "language": "hi",
+          "fit": true,
+          "semantic": {}
+        }
+      ]
+    },
+    {
+      "id": "underground",
+      "name": "Underground",
+      "visible": false,
+      "categories": [
+        {
+          "id": "cc45e681-978e-4da4-9543-34748ed5f3a4",
+          "name": "Walls",
+          "color": "#8a8a8a",
+          "symbols": [
+            {
+              "char": "█",
+              "name": "Solid wall",
+              "color": "#555555"
+            },
+            {
+              "char": "■",
+              "name": "Block wall",
+              "color": "#686868"
+            },
+            {
+              "char": "□",
+              "name": "Hollow wall",
+              "color": "#7c7c7c"
+            },
+            {
+              "char": "░",
+              "name": "Rubble",
+              "color": "#7a7060"
+            },
+            {
+              "char": "▒",
+              "name": "Broken stone",
+              "color": "#706858"
+            },
+            {
+              "char": "▓",
+              "name": "Dense rubble",
+              "color": "#6a6050"
+            },
+            {
+              "char": "|",
+              "name": "Wall (vertical)",
+              "color": "#9a9a9a"
+            },
+            {
+              "char": "-",
+              "name": "Wall (horiz)",
+              "color": "#9a9a9a"
+            },
+            {
+              "char": "+",
+              "name": "Wall junction",
+              "color": "#9a9a9a"
+            },
+            {
+              "char": "#",
+              "name": "Rough wall",
+              "color": "#7a6a5a"
+            },
+            {
+              "char": "O",
+              "name": "Boulder",
+              "color": "#8a847c"
+            },
+            {
+              "char": "o",
+              "name": "Loose stone",
+              "color": "#7a746c"
+            }
+          ]
+        },
+        {
+          "id": "24ede441-b84b-4d6b-9420-b93bc7b63eed",
+          "name": "Floors",
+          "color": "#5a5060",
+          "symbols": [
+            {
+              "char": ".",
+              "name": "Stone floor",
+              "color": "#6a6878"
+            },
+            {
+              "char": "·",
+              "name": "Dirt floor",
+              "color": "#7a6a50"
+            },
+            {
+              "char": ",",
+              "name": "Gravel",
+              "color": "#6a6060"
+            },
+            {
+              "char": ":",
+              "name": "Rough floor",
+              "color": "#776c62"
+            },
+            {
+              "char": "_",
+              "name": "Flat chamber",
+              "color": "#6b6470"
+            },
+            {
+              "char": " ",
+              "name": "Empty",
+              "color": ""
+            }
+          ]
+        },
+        {
+          "id": "7baf37e1-9620-49ec-a6b9-948915d64d31",
+          "name": "Features",
+          "color": "#b070f0",
+          "symbols": [
+            {
+              "char": "/",
+              "name": "Door (open)",
+              "color": "#c8a060"
+            },
+            {
+              "char": "\\",
+              "name": "Door (closed)",
+              "color": "#c8a060"
+            },
+            {
+              "char": "x",
+              "name": "Trap",
+              "color": "#e05050"
+            },
+            {
+              "char": "!",
+              "name": "Danger",
+              "color": "#f07050"
+            },
+            {
+              "char": "$",
+              "name": "Treasure",
+              "color": "#f0d040"
+            },
+            {
+              "char": "?",
+              "name": "Unknown",
+              "color": "#60b8e0"
+            },
+            {
+              "char": "@",
+              "name": "Notable site",
+              "color": "#d0a0f0"
+            },
+            {
+              "char": "^",
+              "name": "Stairs up",
+              "color": "#a0c8f0"
+            },
+            {
+              "char": "v",
+              "name": "Stairs down",
+              "color": "#a0c8f0"
+            },
+            {
+              "char": "▲",
+              "name": "Rise / ledge",
+              "color": "#a0a8b0"
+            },
+            {
+              "char": "▼",
+              "name": "Pit / sink",
+              "color": "#405060"
+            },
+            {
+              "char": "◆",
+              "name": "Crystal",
+              "color": "#b8f0ff"
+            },
+            {
+              "char": "◇",
+              "name": "Pale crystal",
+              "color": "#d8f8ff"
+            },
+            {
+              "char": "~",
+              "name": "Water / pool",
+              "color": "#4080c0"
+            }
+          ]
+        }
+      ],
+      "placements": [],
+      "labels": []
+    },
+    {
+      "id": "structures",
+      "name": "Structures",
+      "visible": false,
+      "categories": [
+        {
+          "id": "c6648bf2-fcfb-4ead-8698-2fbd9638f876",
+          "name": "Buildings",
+          "color": "#c8a060",
+          "symbols": [
+            {
+              "char": "█",
+              "name": "Solid wall",
+              "color": "#8a7050"
+            },
+            {
+              "char": "░",
+              "name": "Wall (light)",
+              "color": "#b09070"
+            },
+            {
+              "char": "▓",
+              "name": "Thick wall",
+              "color": "#7c6048"
+            },
+            {
+              "char": "|",
+              "name": "Wall (vertical)",
+              "color": "#c0a878"
+            },
+            {
+              "char": "-",
+              "name": "Wall (horiz)",
+              "color": "#c0a878"
+            },
+            {
+              "char": "+",
+              "name": "Wall junction",
+              "color": "#c0a878"
+            },
+            {
+              "char": "/",
+              "name": "Door (open)",
+              "color": "#e0c080"
+            },
+            {
+              "char": "\\",
+              "name": "Door (closed)",
+              "color": "#e0c080"
+            },
+            {
+              "char": "#",
+              "name": "Fence/hedge",
+              "color": "#60a040"
+            },
+            {
+              "char": "H",
+              "name": "House",
+              "color": "#d09058"
+            },
+            {
+              "char": "M",
+              "name": "Market",
+              "color": "#e0b060"
+            },
+            {
+              "char": "W",
+              "name": "Wall / gate",
+              "color": "#b89068"
+            },
+            {
+              "char": "⌂",
+              "name": "Dwelling",
+              "color": "#e08830"
+            }
+          ]
+        },
+        {
+          "id": "9ce4a49d-c5bd-45f1-8ee8-e1e22beefe3f",
+          "name": "Floors",
+          "color": "#a09080",
+          "symbols": [
+            {
+              "char": ".",
+              "name": "Floor",
+              "color": "#9a9080"
+            },
+            {
+              "char": ",",
+              "name": "Cobblestone",
+              "color": "#8a8878"
+            },
+            {
+              "char": ":",
+              "name": "Packed floor",
+              "color": "#8d806e"
+            },
+            {
+              "char": "·",
+              "name": "Courtyard",
+              "color": "#b0a070"
+            },
+            {
+              "char": "_",
+              "name": "Interior floor",
+              "color": "#a89888"
+            },
+            {
+              "char": "=",
+              "name": "Planked floor",
+              "color": "#b89260"
+            },
+            {
+              "char": " ",
+              "name": "Empty",
+              "color": ""
+            }
+          ]
+        },
+        {
+          "id": "b67f8919-0d52-47a6-9fdc-0984d058da78",
+          "name": "Roads",
+          "color": "#ffcc44",
+          "symbols": [
+            {
+              "char": "═",
+              "name": "Road (horiz)",
+              "color": "#c8b060"
+            },
+            {
+              "char": "║",
+              "name": "Road (vert)",
+              "color": "#c8b060"
+            },
+            {
+              "char": "╬",
+              "name": "Road junction",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╔",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╗",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╚",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╝",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "≈",
+              "name": "Busy road",
+              "color": "#d0a850"
+            }
+          ]
+        },
+        {
+          "id": "884bc249-055f-47d3-9beb-a9422486f9e7",
+          "name": "Features",
+          "color": "#f0b858",
+          "symbols": [
+            {
+              "char": "o",
+              "name": "Well/fountain",
+              "color": "#60b8e0"
+            },
+            {
+              "char": "O",
+              "name": "Plaza feature",
+              "color": "#c0b090"
+            },
+            {
+              "char": "@",
+              "name": "Landmark",
+              "color": "#f0d070"
+            },
+            {
+              "char": "$",
+              "name": "Market stall",
+              "color": "#f0d040"
+            },
+            {
+              "char": "&",
+              "name": "Crowd / cluster",
+              "color": "#d0b870"
+            },
+            {
+              "char": "T",
+              "name": "Tree",
+              "color": "#38a030"
+            },
+            {
+              "char": "t",
+              "name": "Small tree",
+              "color": "#4caf38"
+            },
+            {
+              "char": "*",
+              "name": "Bush/garden",
+              "color": "#60a040"
+            },
+            {
+              "char": "¤",
+              "name": "Temple/shrine",
+              "color": "#c0a898"
+            },
+            {
+              "char": "x",
+              "name": "Marker/sign",
+              "color": "#e05050"
+            },
+            {
+              "char": "!",
+              "name": "Warning sign",
+              "color": "#f07050"
+            },
+            {
+              "char": "?",
+              "name": "Point of int.",
+              "color": "#58b8d8"
+            },
+            {
+              "char": "†",
+              "name": "Grave",
+              "color": "#b8b0a8"
+            },
+            {
+              "char": "‡",
+              "name": "Monument",
+              "color": "#d8d0c8"
+            },
+            {
+              "char": "⌘",
+              "name": "Civic site",
+              "color": "#c8b8f0"
+            }
+          ]
+        }
+      ],
+      "placements": [],
+      "labels": []
+    }
+  ],
+  "genPresets": [],
+  "generationState": {
+    "riverPairs": [],
+    "roadPairs": [
+      {
+        "type": "road",
+        "src": {
+          "wx": 0,
+          "wy": 12
+        },
+        "dst": {
+          "wx": 35,
+          "wy": 15
+        }
+      }
+    ]
+  },
+  "symbols": {
+    "symbol-e7ae5a64": {
+      "name": "Oak grove",
+      "paletteLinked": true,
+      "paletteId": "forest-example",
+      "background": "#173d28",
+      "fontFamily": "",
+      "id": "symbol-e7ae5a64",
+      "glyph": "🌳",
+      "width": 2,
+      "height": 2,
+      "semantic": {
+        "biomeData": {
+          "oak": 70,
+          "pine": 30
+        }
+      }
+    },
+    "symbol-99c2bc58": {
+      "name": "Marsh / mist",
+      "paletteLinked": true,
+      "paletteId": "palette-afd36f57-fe0f-4530-8dfe-9ecdddaf9e02",
+      "background": "",
+      "fontFamily": "",
+      "id": "symbol-99c2bc58",
+      "glyph": "░",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-b5202d16": {
+      "name": "▒",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-b5202d16",
+      "glyph": "▒",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-bf99641e": {
+      "name": "▓",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-bf99641e",
+      "glyph": "▓",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-d256b668": {
+      "name": "Impassable rock",
+      "paletteLinked": true,
+      "paletteId": "palette-067e5d44-16c0-4b9a-9cbc-1f2d28dd9552",
+      "background": "",
+      "fontFamily": "",
+      "id": "symbol-d256b668",
+      "glyph": "█",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-b669d2b2": {
+      "name": "▀",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-b669d2b2",
+      "glyph": "▀",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-47acf97a": {
+      "name": "▄",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-47acf97a",
+      "glyph": "▄",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-6b59967": {
+      "name": "River (H)",
+      "paletteLinked": true,
+      "paletteId": "palette-94794a81-855d-4ba1-bab4-b556799cab43",
+      "background": "",
+      "fontFamily": "",
+      "id": "symbol-6b59967",
+      "glyph": "═",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-6d1013e": {
+      "name": "╗",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-6d1013e",
+      "glyph": "╗",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-f4595756": {
+      "name": "╚",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-f4595756",
+      "glyph": "╚",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    }
+  },
+  "customLibraryPacks": [],
+  "fontSettings": {
+    "selected": "default",
+    "systemFamily": "",
+    "fitGlyphs": true,
+    "symbolFonts": true,
+    "localFonts": []
+  },
+  "terrainGeneration": {
+    "version": 1,
+    "mode": "weighted",
+    "weights": {
+      "gen:terrain:palette-37dd2226-3372-468e-959c-d07733e2c4cc": 2.3255813953488373,
+      "gen:terrain:palette-d5ff9517-9fa8-44ae-bf2c-a921b02c0e4e": 2.3255813953488373,
+      "gen:terrain:palette-008c6d1b-8e62-49d4-8728-7a0cd16a3128": 2.3255813953488373,
+      "gen:terrain:palette-f77c0481-129b-4002-b6b5-e3c4c6bd83ba": 2.3255813953488373,
+      "gen:terrain:palette-f47d5dc8-c291-4be8-a477-0d9575d6eaf0": 2.3255813953488373,
+      "gen:terrain:palette-3055ec31-5bd8-47d6-b5f7-b41f791c285b": 2.3255813953488373,
+      "gen:terrain:palette-26aa1376-1c08-405f-97c3-5be2cb61d401": 2.3255813953488373,
+      "gen:terrain:palette-cc6fba65-4752-4b2e-a349-758c8216bf12": 2.3255813953488373,
+      "gen:terrain:palette-cf5c678d-5553-44ca-8e98-c7941c54fe55": 2.3255813953488373,
+      "gen:terrain:palette-46627a03-6861-4ccf-b8fb-509041497793": 2.3255813953488373,
+      "gen:terrain:palette-179bb8ec-04d0-4dfb-bec4-b1356a2db424": 2.3255813953488373,
+      "gen:terrain:palette-477e61cd-319b-4131-b03d-d27afc21a384": 2.3255813953488373,
+      "gen:terrain:palette-077240ad-752b-4fd7-8852-2131deb8d1d3": 2.3255813953488373,
+      "gen:terrain:palette-71b61a0f-f622-4bd2-90f8-9b206696bc13": 2.3255813953488373,
+      "gen:terrain:palette-df441b9a-4e78-4a7a-86da-7e07319b08ee": 2.3255813953488373,
+      "gen:terrain:palette-7621e8ee-c983-45b4-a049-717548d38840": 2.3255813953488373,
+      "gen:terrain:palette-8bf805ef-2e71-40ba-af57-d4862f16ce57": 2.3255813953488373,
+      "gen:terrain:palette-0faea55b-f6f1-4235-a019-b344de4154d1": 2.3255813953488373,
+      "gen:terrain:palette-9b883297-b04e-462f-9902-55ae720ac25f": 2.3255813953488373,
+      "gen:terrain:palette-067e5d44-16c0-4b9a-9cbc-1f2d28dd9552": 2.3255813953488373,
+      "gen:terrain:palette-8e21ac9b-d47c-45d8-abe4-beb51d2a5cff": 2.3255813953488373,
+      "gen:terrain:palette-b8a42637-b53a-4f12-b56b-5e6ce3030dbb": 2.3255813953488373,
+      "gen:terrain:palette-ced22611-f387-4b86-81be-f7f3c833273b": 2.3255813953488373,
+      "gen:terrain:palette-9daa5d17-e4f7-4e02-92b6-ed7c9c17edf1": 2.3255813953488373,
+      "gen:terrain:palette-f6d79eae-dfb1-4c25-aca9-d838bf834590": 2.3255813953488373,
+      "gen:terrain:palette-e0bec3a3-d72d-4716-b0e8-ad55960395d6": 2.3255813953488373,
+      "gen:terrain:palette-55eac46b-1e3c-4a78-b3e0-53ad1ed2fe3c": 2.3255813953488373,
+      "gen:terrain:palette-1066158c-894c-4a65-a0e7-578c9da25cf1": 2.3255813953488373,
+      "gen:terrain:palette-965ec992-9a04-43e0-9083-d6e656c193ce": 2.3255813953488373,
+      "gen:terrain:palette-0ad671e1-876e-4729-9452-74d3205dc507": 2.3255813953488373,
+      "gen:terrain:palette-4d533973-4519-4d04-89e4-dd30815e1ce1": 2.3255813953488373,
+      "gen:terrain:palette-ca92789b-9ccf-48f7-a0b3-3afab59a22aa": 2.3255813953488373,
+      "gen:terrain:palette-297909ce-2134-4376-9a39-6945fcc8f3b8": 2.3255813953488373,
+      "gen:terrain:palette-41b559d1-53e8-4272-8b9d-c27719bdeb39": 2.3255813953488373,
+      "gen:terrain:palette-efdcb05e-a644-4390-b55b-698a0f4b6141": 2.3255813953488373,
+      "gen:terrain:palette-07621796-3ac5-48da-8c74-15c6573b6011": 2.3255813953488373,
+      "gen:terrain:palette-29060998-b29c-4248-acb9-8dafa4d8531c": 2.3255813953488373,
+      "gen:terrain:palette-892874a1-acb3-4dab-81ec-a6e348ee18de": 2.3255813953488373,
+      "gen:terrain:palette-36d0fe03-1507-4105-9230-6657f1f1a45d": 2.3255813953488373,
+      "gen:terrain:palette-4bcf6367-cc0e-43b7-8f4d-f973f48f4167": 2.3255813953488373,
+      "gen:terrain:palette-f236e7db-ac55-4975-83e3-fb5f92cabdb3": 2.3255813953488373,
+      "gen:terrain:palette-1594a68f-76dc-4724-9e69-2d8fc83a3131": 2.3255813953488373,
+      "gen:terrain:forest-example": 2.3255813953488373
+    },
+    "bands": {
+      "gen:terrain:palette-37dd2226-3372-468e-959c-d07733e2c4cc": {
+        "lo": 0,
+        "hi": 2.32558139534884,
+        "disabled": false
+      },
+      "gen:terrain:palette-d5ff9517-9fa8-44ae-bf2c-a921b02c0e4e": {
+        "lo": 2.32558139534884,
+        "hi": 4.65116279069768,
+        "disabled": false
+      },
+      "gen:terrain:palette-008c6d1b-8e62-49d4-8728-7a0cd16a3128": {
+        "lo": 4.65116279069768,
+        "hi": 6.97674418604651,
+        "disabled": false
+      },
+      "gen:terrain:palette-f77c0481-129b-4002-b6b5-e3c4c6bd83ba": {
+        "lo": 6.97674418604651,
+        "hi": 9.30232558139535,
+        "disabled": false
+      },
+      "gen:terrain:palette-f47d5dc8-c291-4be8-a477-0d9575d6eaf0": {
+        "lo": 9.30232558139535,
+        "hi": 11.6279069767442,
+        "disabled": false
+      },
+      "gen:terrain:palette-3055ec31-5bd8-47d6-b5f7-b41f791c285b": {
+        "lo": 11.6279069767442,
+        "hi": 13.953488372093,
+        "disabled": false
+      },
+      "gen:terrain:palette-26aa1376-1c08-405f-97c3-5be2cb61d401": {
+        "lo": 13.953488372093,
+        "hi": 16.2790697674419,
+        "disabled": false
+      },
+      "gen:terrain:palette-cc6fba65-4752-4b2e-a349-758c8216bf12": {
+        "lo": 16.2790697674419,
+        "hi": 18.6046511627907,
+        "disabled": false
+      },
+      "gen:terrain:palette-cf5c678d-5553-44ca-8e98-c7941c54fe55": {
+        "lo": 18.6046511627907,
+        "hi": 20.9302325581395,
+        "disabled": false
+      },
+      "gen:terrain:palette-46627a03-6861-4ccf-b8fb-509041497793": {
+        "lo": 20.9302325581395,
+        "hi": 23.2558139534884,
+        "disabled": false
+      },
+      "gen:terrain:palette-179bb8ec-04d0-4dfb-bec4-b1356a2db424": {
+        "lo": 23.2558139534884,
+        "hi": 25.5813953488372,
+        "disabled": false
+      },
+      "gen:terrain:palette-477e61cd-319b-4131-b03d-d27afc21a384": {
+        "lo": 25.5813953488372,
+        "hi": 27.906976744186,
+        "disabled": false
+      },
+      "gen:terrain:palette-077240ad-752b-4fd7-8852-2131deb8d1d3": {
+        "lo": 27.906976744186,
+        "hi": 30.2325581395349,
+        "disabled": false
+      },
+      "gen:terrain:palette-71b61a0f-f622-4bd2-90f8-9b206696bc13": {
+        "lo": 30.2325581395349,
+        "hi": 32.5581395348837,
+        "disabled": false
+      },
+      "gen:terrain:palette-df441b9a-4e78-4a7a-86da-7e07319b08ee": {
+        "lo": 32.5581395348837,
+        "hi": 34.8837209302326,
+        "disabled": false
+      },
+      "gen:terrain:palette-7621e8ee-c983-45b4-a049-717548d38840": {
+        "lo": 34.8837209302326,
+        "hi": 37.2093023255814,
+        "disabled": false
+      },
+      "gen:terrain:palette-8bf805ef-2e71-40ba-af57-d4862f16ce57": {
+        "lo": 37.2093023255814,
+        "hi": 39.5348837209302,
+        "disabled": false
+      },
+      "gen:terrain:palette-0faea55b-f6f1-4235-a019-b344de4154d1": {
+        "lo": 39.5348837209302,
+        "hi": 41.8604651162791,
+        "disabled": false
+      },
+      "gen:terrain:palette-9b883297-b04e-462f-9902-55ae720ac25f": {
+        "lo": 41.8604651162791,
+        "hi": 44.1860465116279,
+        "disabled": false
+      },
+      "gen:terrain:palette-067e5d44-16c0-4b9a-9cbc-1f2d28dd9552": {
+        "lo": 44.1860465116279,
+        "hi": 46.5116279069767,
+        "disabled": false
+      },
+      "gen:terrain:palette-8e21ac9b-d47c-45d8-abe4-beb51d2a5cff": {
+        "lo": 46.5116279069767,
+        "hi": 48.8372093023256,
+        "disabled": false
+      },
+      "gen:terrain:palette-b8a42637-b53a-4f12-b56b-5e6ce3030dbb": {
+        "lo": 48.8372093023256,
+        "hi": 51.1627906976744,
+        "disabled": false
+      },
+      "gen:terrain:palette-ced22611-f387-4b86-81be-f7f3c833273b": {
+        "lo": 51.1627906976744,
+        "hi": 53.4883720930233,
+        "disabled": false
+      },
+      "gen:terrain:palette-9daa5d17-e4f7-4e02-92b6-ed7c9c17edf1": {
+        "lo": 53.4883720930233,
+        "hi": 55.8139534883721,
+        "disabled": false
+      },
+      "gen:terrain:palette-f6d79eae-dfb1-4c25-aca9-d838bf834590": {
+        "lo": 55.8139534883721,
+        "hi": 58.1395348837209,
+        "disabled": false
+      },
+      "gen:terrain:palette-e0bec3a3-d72d-4716-b0e8-ad55960395d6": {
+        "lo": 58.1395348837209,
+        "hi": 60.4651162790698,
+        "disabled": false
+      },
+      "gen:terrain:palette-55eac46b-1e3c-4a78-b3e0-53ad1ed2fe3c": {
+        "lo": 60.4651162790698,
+        "hi": 62.7906976744186,
+        "disabled": false
+      },
+      "gen:terrain:palette-1066158c-894c-4a65-a0e7-578c9da25cf1": {
+        "lo": 62.7906976744186,
+        "hi": 65.1162790697674,
+        "disabled": false
+      },
+      "gen:terrain:palette-965ec992-9a04-43e0-9083-d6e656c193ce": {
+        "lo": 65.1162790697674,
+        "hi": 67.4418604651163,
+        "disabled": false
+      },
+      "gen:terrain:palette-0ad671e1-876e-4729-9452-74d3205dc507": {
+        "lo": 67.4418604651163,
+        "hi": 69.7674418604651,
+        "disabled": false
+      },
+      "gen:terrain:palette-4d533973-4519-4d04-89e4-dd30815e1ce1": {
+        "lo": 69.7674418604651,
+        "hi": 72.093023255814,
+        "disabled": false
+      },
+      "gen:terrain:palette-ca92789b-9ccf-48f7-a0b3-3afab59a22aa": {
+        "lo": 72.093023255814,
+        "hi": 74.4186046511628,
+        "disabled": false
+      },
+      "gen:terrain:palette-297909ce-2134-4376-9a39-6945fcc8f3b8": {
+        "lo": 74.4186046511628,
+        "hi": 76.7441860465116,
+        "disabled": false
+      },
+      "gen:terrain:palette-41b559d1-53e8-4272-8b9d-c27719bdeb39": {
+        "lo": 76.7441860465116,
+        "hi": 79.0697674418605,
+        "disabled": false
+      },
+      "gen:terrain:palette-efdcb05e-a644-4390-b55b-698a0f4b6141": {
+        "lo": 79.0697674418605,
+        "hi": 81.3953488372093,
+        "disabled": false
+      },
+      "gen:terrain:palette-07621796-3ac5-48da-8c74-15c6573b6011": {
+        "lo": 81.3953488372093,
+        "hi": 83.7209302325582,
+        "disabled": false
+      },
+      "gen:terrain:palette-29060998-b29c-4248-acb9-8dafa4d8531c": {
+        "lo": 83.7209302325582,
+        "hi": 86.046511627907,
+        "disabled": false
+      },
+      "gen:terrain:palette-892874a1-acb3-4dab-81ec-a6e348ee18de": {
+        "lo": 86.046511627907,
+        "hi": 88.3720930232558,
+        "disabled": false
+      },
+      "gen:terrain:palette-36d0fe03-1507-4105-9230-6657f1f1a45d": {
+        "lo": 88.3720930232558,
+        "hi": 90.6976744186047,
+        "disabled": false
+      },
+      "gen:terrain:palette-4bcf6367-cc0e-43b7-8f4d-f973f48f4167": {
+        "lo": 90.6976744186047,
+        "hi": 93.0232558139535,
+        "disabled": false
+      },
+      "gen:terrain:palette-f236e7db-ac55-4975-83e3-fb5f92cabdb3": {
+        "lo": 93.0232558139535,
+        "hi": 95.3488372093023,
+        "disabled": false
+      },
+      "gen:terrain:palette-1594a68f-76dc-4724-9e69-2d8fc83a3131": {
+        "lo": 95.3488372093023,
+        "hi": 97.6744186046512,
+        "disabled": false
+      },
+      "gen:terrain:forest-example": {
+        "lo": 97.6744186046512,
+        "hi": 100,
+        "disabled": false
+      }
+    },
+    "seed": 42,
+    "scale": 5,
+    "octaves": 3,
+    "coherence": 0,
+    "fill": "overwrite",
+    "tiles": [
+      0
+    ],
+    "categories": [
+      "89193cba-7bad-449d-baf7-240105fc1709",
+      "d5bf94fc-fb99-481a-8ce7-56e234a4701e",
+      "5fb27d09-4078-47c8-a0bf-6926d3cc69c1",
+      "45d58230-923e-4d4e-a132-bfbd685c23f6",
+      "dad5e908-7a14-4371-b17b-d47a26dd2d4a",
+      "forest-examples"
+    ]
+  },
+  "routePieces": {
+    "width": 2,
+    "height": 3,
+    "background": "#234567",
+    "fontFamily": ""
+  }
+}
