@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "name": "Forest footprints",
+      "genFill": "overwrite",
+      "genCats": [
+        "forest-footprints"
+      ],
+      "weighted": {
+        "weights": {
+          "gen:terrain:forest-oak-large": 65,
+          "gen:terrain:forest-pine-small": 20,
+          "gen:terrain:forest-ground": 15
+        }
+      },
+      "perlin": {
+        "scale": 4,
+        "octaves": 3,
+        "seed": 42,
+        "coherence": 1,
+        "bands": {
+          "gen:terrain:forest-oak-large": {
+            "lo": 0,
+            "hi": 60,
+            "disabled": false
+          },
+          "gen:terrain:forest-pine-small": {
+            "lo": 0,
+            "hi": 60,
+            "disabled": false
+          },
+          "gen:terrain:forest-ground": {
+            "lo": 60,
+            "hi": 100,
+            "disabled": false
+          }
+        }
+      },
+      "terrainSymbols": [
+        {
+          "key": "gen:terrain:forest-oak-large",
+          "symbolId": "forest-oak-large",
+          "libraryId": "",
+          "glyph": "T",
+          "name": "Oak canopy",
+          "category": "Forest footprints",
+          "width": 2,
+          "height": 2,
+          "weight": 65,
+          "band": {
+            "lo": 0,
+            "hi": 60,
+            "disabled": false
+          }
+        },
+        {
+          "key": "gen:terrain:forest-pine-small",
+          "symbolId": "forest-pine-small",
+          "libraryId": "",
+          "glyph": "T",
+          "name": "Pine canopy",
+          "category": "Forest footprints",
+          "width": 1,
+          "height": 1,
+          "weight": 20,
+          "band": {
+            "lo": 0,
+            "hi": 60,
+            "disabled": false
+          }
+        },
+        {
+          "key": "gen:terrain:forest-ground",
+          "symbolId": "forest-ground",
+          "libraryId": "",
+          "glyph": ".",
+          "name": "Open ground",
+          "category": "Forest footprints",
+          "width": 1,
+          "height": 1,
+          "weight": 15,
+          "band": {
+            "lo": 60,
+            "hi": 100,
+            "disabled": false
+          }
+        }
+      ]
+    }
+  ]
+}

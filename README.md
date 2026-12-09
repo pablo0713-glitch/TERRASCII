@@ -1,135 +1,83 @@
-# TERRASCII v3.0
+# TERRASCII 4.0
 
-TERRASCII is a free ASCII worldbuilding and tilemap editor for game designers, writers, solo developers, tabletop creators, and anyone who likes building places out of symbols.
+TERRASCII is a free symbol-based map editor for game designers, writers, tabletop
+creators, and worldbuilders. Build forests, rivers, roads, caves, towns, and layered
+worlds with ASCII, CP437 display symbols, and Unicode. Symbols retain biome and
+other semantic metadata for downstream games and narrative tools.
 
-It is designed for making maps that are both visual and useful: forests, rivers, roads, caves, towns, structures, regions, encounters, and layered worlds can all be sketched, edited, generated, saved, and exported from one focused tool. TERRASCII works especially well for narrative games, roguelikes, simulation projects, tabletop settings, interactive fiction, and AI-assisted world description.
+Use the desktop interface or mobile tools. Terrain, underground, and structures
+compose as three independently editable layers.
 
-At its heart, TERRASCII treats ASCII maps as more than decoration. A symbol can represent terrain, structure, depth, vegetation, biome type, road, stream, river, cave wall, settlement feature, or any other idea your project needs. The result is a map that can be read by a person, reused by a designer, and exported for downstream game or storytelling systems.
+## Run
 
-TERRASCII is free for anyone to use, share, and adapt under the project license.
+Serve this folder locally:
 
-## What You Can Make
+```
+python3 -m http.server 3000 --bind 127.0.0.1
+```
 
-- Regional overworld maps
-- Forest, biome, and wilderness maps
-- River, lake, stream, road, and path networks
-- Caves, dungeons, tunnels, and underground spaces
-- Towns, ruins, roads, buildings, and surface structures
-- Layered maps with terrain, underground, and structures separated
-- ASCII maps for games, tabletop campaigns, fiction, prototypes, and worldbuilding notes
-- Exportable map data for engines, tools, or AI narration systems
+Visit `http://127.0.0.1:3000`. No dependencies or backend are required by the editor.
+To create a portable single-file version:
 
-## Feature Overview
+```
+node scripts/build.mjs
+```
 
-### Single-File Mapping Tool
+The result is `dist/TERRASCII.html`. Its scripts and styles are embedded. Optional
+web fonts fall back to system fonts; project fonts can be imported and embedded.
 
-TERRASCII is built as a self-contained editor that can be used locally, shared easily, and kept with a project folder. It supports both desktop and mobile layouts, with a wide-screen interface for detailed editing and a touch-friendly interface for smaller devices.
+## Character and map tools
 
-### Layered World Editing
+- Browse the **Symbol library** from Symbols. Search ASCII, CP437 display positions,
+  box drawing, blocks, shading, arrows, and Unicode examples by name or code point.
+  Import language-specific UTF-8 text or JSON symbol packs.
+- Save symbol dimensions, foreground/background colors, fonts, and biome metadata.
+  Symbols occupy explicit rectangular cells; **Force 1×1** temporarily compacts them.
+- Paint, erase, fill, mix weighted brushes, and copy/cut/paste complete tiles.
+  **Edit placed tile…** moves, resizes, recolors, or changes fonts with collision checks.
+- Add **Text labels…** for names and connected scripts such as Arabic or Indic text.
+  Labels have direction, language, fonts, colors, dimensions, and fitting controls.
+- Import local fonts and choose a map fallback or individual symbol preferences.
+- Generate weighted/Perlin terrain and connected rectangular road/water pieces.
+  Presets preserve symbol identities; forest semantics survive geometric edits.
+- Import/export ANSI SGR color art with 16, 256, or true color and UTF-8/CP437 encoding.
+- Save full-fidelity project JSON, share visual HTML, or export textual projections.
+  Existing v1/v2 projects migrate into the v3 placement format.
 
-Maps are organized across three layers:
+Unicode glyph availability depends on fonts. Use text labels for connected words;
+individual grid symbols remain independent tiles. Save JSON files regularly because
+browser storage is limited. See release notes for interchange limits and migration.
 
-- Terrain for land, water, vegetation, elevation, and broad geography
-- Underground for caves, tunnels, dungeons, interiors, and buried features
-- Structures for roads, buildings, ruins, towns, and surface details
+## Guides
 
-Layers can be shown, hidden, renamed, and edited independently. This makes it easier to build maps where the ground, hidden spaces, and constructed features all remain separate but still compose into one readable world.
+- [Release, migration, validation and limits](docs/release-4.0.0.md)
+- [Symbol library and saved defaults](docs/symbol-library.md)
+- [Importing language-specific packs](docs/symbol-pack-imports.md)
+- [Labels, fonts, and placement editing](docs/scene-editing.md)
+- [Variable footprints and compact tiles](docs/variable-footprints.md)
+- [ANSI colors and shading](docs/ansi-interchange.md)
+- [Terrain generation](docs/terrain-generation.md)
+- [Connected route pieces](docs/connected-routes.md)
+- [Source architecture](ARCHITECTURE.md)
 
-### Symbol Palettes
+Open `examples/unicode-scene.project.json` for a complete map demonstrating shaped
+labels, shading, forest semantics, and connected rectangular routes. Other examples
+demonstrate multilingual packs, ANSI art, and reusable generation settings.
 
-TERRASCII includes expanded default symbol palettes for terrain, underground spaces, and structures. Symbols can be organized into categories, recolored, renamed, imported, exported, and customized for a specific project.
+## Validate and package
 
-The Symbols panel is a major part of the desktop workspace, making palette selection and symbol management feel central rather than tucked away. A built-in ASCII and symbol reference gives users a place to browse useful characters without leaving the tool.
+Node 18+ is needed for build/model checks (Node 24 used for release verification).
+Python browser checks require Playwright and Chromium; tests default to
+`/usr/bin/chromium` and a server on port 3000. Font tests use system DejaVu Sans Mono,
+or `TERRASCII_TEST_FONT` pointing to a suitable local TTF.
 
-### Brush Mix
+```
+node scripts/check.mjs
+node scripts/check.mjs --browser
+python3 scripts/release.py
+```
 
-Brush Mix lets users paint with more than one symbol at a time. Each symbol in the mix can have its own weight, allowing natural variation when painting terrain, forests, ruins, rough ground, vegetation, or any repeated texture.
+Release packaging produces `dist/TERRASCII-4.0.0.zip` and its SHA-256 checksum.
+The archive includes the portable editor, source, examples, documentation and tests.
 
-This is especially useful for maps that should feel organic rather than stamped from a single repeated character.
-
-### Biome And Narrative Metadata
-
-Symbols can carry richer meaning for narrative or game systems. A forest tile can represent a forest type, such as oak-hickory, northern hardwood, mixed pine and hardwood, or any custom ecosystem the creator defines.
-
-This allows exported maps to support more descriptive narration. Instead of only saying what a tile is called, downstream systems can understand what kinds of natural elements belong there and describe the place in sensory, world-aware language.
-
-### Procedural Generation
-
-TERRASCII includes several generation tools for quickly creating or roughing in maps:
-
-- Weighted random terrain generation
-- Perlin-style natural terrain bands
-- Lake generation with depth rings and organic shorelines
-- River and stream generation
-- Road and path generation
-- Generation presets for reusable settings
-
-Generated results remain editable, so users can combine procedural layout with hand-made map design.
-
-### Rivers, Streams, Roads, And Paths
-
-Rivers, streams, roads, and paths can be created from source-to-destination route pairs. Each route type can have its own symbols and colors for horizontal sections, vertical sections, corners, junctions, and diagonals.
-
-For more natural meanders, shorter connected routes usually work better than one very long route. Chaining multiple smaller source-and-destination pairs gives the route more room to bend naturally while still guiding the overall course.
-
-### Editing Tools
-
-TERRASCII includes practical editing tools for map work:
-
-- Paint, erase, fill, and selection modes
-- Multiple brush sizes
-- Copy, cut, paste, and placement options
-- Undo and redo
-- Per-cell color overrides
-- Canvas zoom and panning
-- Coordinate readouts for tile, cell, and world position
-- Screenshot mode for clean map captures
-
-### Save, Export, And Reuse
-
-Projects can be saved and reopened later with their layers, palettes, colors, generation settings, route pairs, and map data intact.
-
-Maps can also be exported in formats useful for different workflows, including project files, plain text, HTML, and selected-map exports. This makes TERRASCII useful both as a standalone mapping tool and as a companion for other creative or technical pipelines.
-
-### Autosave
-
-TERRASCII keeps local autosave state when the browser allows it, helping preserve work between sessions. Generation changes and route-pair edits are saved as part of the project state, so users can return to ongoing maps without rebuilding their generation setup from scratch.
-
-## Who It Is For
-
-TERRASCII is for:
-
-- Game designers prototyping worlds and levels
-- Writers mapping fictional places
-- Tabletop creators preparing regions, dungeons, and settlements
-- Roguelike and simulation developers
-- Solo developers who want a lightweight mapping workflow
-- AI-assisted game and narrative projects that benefit from structured map data
-- Anyone who enjoys the clarity and charm of ASCII maps
-
-## Design Philosophy
-
-TERRASCII is meant to be portable, readable, playful, and practical. It keeps the immediacy of ASCII mapping while adding modern editing comforts: layers, palettes, generation, autosave, exports, symbol metadata, and responsive interfaces.
-
-It is small enough to keep close, flexible enough to fit many projects, and open enough for others to use in whatever way helps them make worlds.
-
-## Basic Setup
-
-TERRASCII is distributed as a browser-based tool. To use it, download the project and open `index.html` in a modern web browser.
-
-For the best experience:
-
-- Keep `index.html` and the project files together in the same folder
-- Use Save Project to download a project file when you want a portable backup
-- Use Open Project to return to a previously saved project file
-- If browser autosave does not restore your previous session, run TERRASCII from a local web server instead of opening it directly from the file system
-
-## Browser Compatibility
-
-TERRASCII is intended for modern desktop and mobile browsers, including recent versions of Chrome, Firefox, Safari, and Edge.
-
-Some browsers limit local storage when a page is opened directly from a local file. If autosave is unavailable or inconsistent, serving the folder through localhost usually restores normal browser storage behavior.
-
-## License
-
-MIT — see LICENSE for details.
+Free to use, share, and adapt under [LICENSE](LICENSE).

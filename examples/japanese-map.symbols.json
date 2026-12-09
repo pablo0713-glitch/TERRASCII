@@ -1,0 +1,25 @@
+{
+  "format": "terrascii-symbol-pack",
+  "version": 1,
+  "id": "japanese-map",
+  "name": "Japanese map symbols",
+  "description": "A small collection of CJK map symbols with explicit two-cell footprints.",
+  "language": "ja",
+  "symbols": [
+    {
+      "id": "grove",
+      "glyph": "林",
+      "name": "Grove",
+      "category": "Vegetation",
+      "width": 2,
+      "height": 1,
+      "foreground": "#99dd88",
+      "background": "#23452d",
+      "tags": ["forest", "trees"],
+      "semantic": { "biomeData": { "oak": 70, "pine": 30 } }
+    },
+    { "id": "forest", "glyph": "森", "name": "Dense forest", "category": "Vegetation", "width": 2, "height": 1, "foreground": "#66bb66" },
+    { "id": "mountain", "glyph": "山", "name": "Mountain", "category": "Terrain", "width": 2, "height": 1 },
+    { "id": "water", "glyph": "水", "name": "Water", "category": "Terrain", "width": 2, "height": 1, "foreground": "#66bbff" }
+  ]
+}
