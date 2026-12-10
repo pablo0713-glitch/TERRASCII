@@ -177,6 +177,9 @@
       <button class="sbtn" onclick="openFontTools()">Map font…</button>
       <button class="sbtn" onclick="openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="openSemanticWorkbench()">Metadata &amp; POIs…</button>
+<button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
+<button class="sbtn" onclick="inspectMapDataSelection()">Inspect selected cell data…</button>
+<div data-sem-overlay-legend class="semantic-overlay-legend" role="status"></div>
       <button class="sbtn" onclick="openTextLabels()">Text labels…</button>
       <button class="sbtn" data-toggle-text-labels aria-pressed="false" title="Show or hide text annotations on the canvas. Labels remain saved and included in exports." onclick="toggleTextLabels()">Hide text labels</button>
       <button class="sbtn" onclick="openPlacementInspector()">Edit placed tile…</button>
@@ -868,6 +871,9 @@
       <button class="sbtn" onclick="closeSheet('sheet-tools');openFontTools()">Map font…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openSemanticWorkbench()">Metadata &amp; POIs…</button>
+<button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
+<button class="sbtn" onclick="closeSheet('sheet-tools');inspectMapDataSelection()">Inspect selected cell data…</button>
+<div data-sem-overlay-legend class="semantic-overlay-legend" role="status"></div>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openTextLabels()">Text labels…</button>
       <button class="sbtn" data-toggle-text-labels aria-pressed="false" title="Show or hide text annotations on the canvas. Labels remain saved and included in exports." onclick="toggleTextLabels()">Hide text labels</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openPlacementInspector()">Edit placed tile…</button>
@@ -1118,9 +1124,9 @@
 <div class="modal-bg" id="modal-semantics"><div class="modal semantic-modal" role="dialog" aria-modal="true" aria-labelledby="semantic-title">
  <div class="modal-hdr"><h2 id="semantic-title">Metadata & POI generation</h2><button class="modal-x" aria-label="Close metadata tools" onclick="closeSemanticWorkbench()">✕</button></div>
  <div class="semantic-tabs">
-<button class="sbtn" data-sem-tab="layers" onclick="setSemanticTab('layers')">Layers</button><button class="sbtn" data-sem-tab="fields" onclick="setSemanticTab('fields')">Fields & templates</button><button class="sbtn" data-sem-tab="regions" onclick="setSemanticTab('regions')">Cell / region data</button><button class="sbtn" data-sem-tab="pois" onclick="setSemanticTab('pois')">POIs</button><button class="sbtn" data-sem-tab="connections" onclick="setSemanticTab('connections')">Connections</button><button class="sbtn" data-sem-tab="generate" onclick="setSemanticTab('generate')">Inspect & generate</button><button class="sbtn" data-sem-tab="json" onclick="setSemanticTab('json')">Project rules JSON</button></div><div class="modal-body">
+<button class="sbtn" data-sem-tab="layers" onclick="setSemanticTab('layers')">Layers</button><button class="sbtn" data-sem-tab="fields" onclick="setSemanticTab('fields')">Fields & templates</button><button class="sbtn" data-sem-tab="regions" onclick="setSemanticTab('regions')">Cell / region data</button><button class="sbtn" data-sem-tab="pois" onclick="setSemanticTab('pois')">POIs</button><button class="sbtn" data-sem-tab="connections" onclick="setSemanticTab('connections')">Connections</button><button class="sbtn" data-sem-tab="generate" onclick="setSemanticTab('generate')">Inspect & generate</button><button class="sbtn" data-sem-tab="json" onclick="setSemanticTab('json')">Project rules JSON</button></div><div id="semantic-report" role="status" aria-live="polite"></div><div class="modal-body">
  <p>Define data, reserve locations, then preview connections before applying. Coordinates start at zero; map indices follow the world grid. Edits save to the project and support undo.</p>
- <div id="semantic-report" role="status" aria-live="polite"></div><button class="sbtn" onclick="toggleSemanticOverlays()">Show / hide map data overlays</button>
+ <button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
  <section data-sem-pane="layers">
   <h3>Visual layers</h3><p>Display order is bottom to top. Elevation is an explicit metadata value, independent of this order.</p><div id="semantic-visual-list"></div>
   <label>New visual layer <input id="sem-visual-name" placeholder="Roads, second floor, decorations…"></label><label><input id="sem-copy-palette" type="checkbox" checked> Copy the active palette</label><button class="sbtn" onclick="addSemanticVisualLayer()">Add visual layer</button>
@@ -1148,7 +1154,7 @@
 <div class="semantic-grid"><label>Map index<input id="sem-region-map" type="number" step="1" value="0"></label><label>Column<input id="sem-region-x" type="number" step="1" value="0"></label><label>Row<input id="sem-region-y" type="number" step="1" value="0"></label><label>Width<input id="sem-region-width" type="number" step="1" value="1"></label><label>Height<input id="sem-region-height" type="number" step="1" value="1"></label></div>
   <label>Templates (select any) <select id="sem-region-templates" multiple size="4"></select></label><div id="sem-region-values"></div>
   <label>Optional shorthand <textarea id="sem-region-syntax" rows="3" placeholder='Border | ownership.faction="North"; movement.cost=2'></textarea></label><button class="sbtn" onclick="parseSemanticForm('sem-region')">Preview shorthand in fields</button>
-  <button class="sbtn" onclick="saveSemanticRegion()">Save cell / region data</button><button class="sbtn red" onclick="deleteSemanticRegion()">Delete region</button>
+  <div data-sem-feedback role="status" aria-live="polite"></div><p>Save applies shorthand automatically. Checked field overrides take precedence over shorthand and templates.</p><button class="sbtn" onclick="saveSemanticRegion()">Save cell / region data</button><button class="sbtn red" onclick="deleteSemanticRegion()">Delete region</button>
  </section>
  <section data-sem-pane="pois" hidden>
   <h3>Points of interest</h3><label>Edit POI <select id="sem-poi-choice" onchange="loadSemanticPOI()"></select></label><label>Name <input id="sem-poi-name" value="Entrance"></label><label>Marker glyph <input id="sem-poi-glyph" value="⚑"></label>

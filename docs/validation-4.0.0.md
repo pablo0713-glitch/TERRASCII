@@ -6,7 +6,7 @@ Application version remains 4.0.0; ordinary projects use v3 and semantic project
 
 ## Current complete check run
 
-Current verification passed **79 model/codec tests and all 19 browser suites**.
+The selection-update baseline passed **79 model/codec tests and all 19 browser suites**.
 The model/build checks and browser run used `node scripts/check.mjs --browser`.
 The run stopped on an ambiguous Symbol Library test selector after the map tools
 introduced another “Clear selection” button. The selector was scoped to its dialog;
@@ -42,6 +42,7 @@ were also verified through targeted browser checks during the session.
 - `tests/default_palette_smoke.py`
 - `tests/font_tools_smoke.py`
 - `tests/manual_unicode_smoke.py`
+- `tests/metadata_feedback_smoke.py`
 - `tests/pack_imports_smoke.py`
 - `tests/palette_library_smoke.py`
 - `tests/performance_smoke.py`
@@ -114,3 +115,15 @@ survives reload and grid rebuilding, while project data, undo history and export
 labels remain unchanged. The existing scene browser suite was rerun for annotations,
 fonts, placement transforms, clipboard and exports. This small view-only update did
 not require another complete regression run.
+
+## Metadata feedback and overlay discovery follow-up
+
+All 79 model/build checks passed. The new metadata-feedback browser suite and the
+existing semantic, exact-selection and progression browser suites passed in source
+and portable desktop/mobile configurations. The new cases reproduce missing-layer
+and invalid-shorthand errors, keep feedback visible after scrolling, save pending
+shorthand with typed overrides, preserve irregular gaps, and identify saved data
+through the legend, cell hover and explicit overlay state. Both failed-save cases
+verify unchanged data/history. Saved irregular overlays were visually reviewed
+after closing the form and clearing selection. There are now 20 browser suites in
+the inventory; this follow-up reran the four affected suites rather than every suite.
