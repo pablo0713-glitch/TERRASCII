@@ -109,6 +109,11 @@ Open `examples/unicode-scene.project.json` for a complete map demonstrating shap
 labels, shading, forest semantics, and connected rectangular routes. Other examples
 demonstrate multilingual packs, ANSI art, and reusable generation settings.
 
+Exact cell selections now support rectangle, line and freehand shapes, with
+add/remove/toggle controls for disconnected regions. Use them to assign templates
+without filling gaps or expanding to whole tiles; see
+[metadata selection](docs/semantic-generation.md#layers-and-metadata-on-cells).
+
 ## Validate and package
 
 Node 18+ is needed for build/model checks (Node 24 used for release verification).

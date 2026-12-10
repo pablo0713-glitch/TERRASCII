@@ -792,7 +792,7 @@ function buildGrid() {
   }, { passive: false });
 
   wrap.addEventListener('mousedown', e => {
-    if (e.shiftKey && e.button === 0) {
+    if (e.shiftKey && e.button === 0 && mode !== 'select') {
       beginMousePan(e);
       return;
     }
@@ -1284,7 +1284,7 @@ function updateSelIndicator() {
 ════════════════════════════════════════════ */
 function onCellDown(e) {
   e.preventDefault();
-  if (e.shiftKey && e.button === 0) {
+  if (e.shiftKey && e.button === 0 && mode !== 'select') {
     e.stopPropagation();
     beginMousePan(e);
     return;
@@ -1320,12 +1320,7 @@ function onCellDown(e) {
   }
 
   if (mode === 'select') {
-    if (mi !== activeMap) selectMap(mi);
-    clearSelection();
-    isSelecting = true;
-    selStart = {r, c};
-    sel = {mi, r0:r, c0:c, r1:r, c1:c};
-    renderSelection();
+    beginCellSelection(e,mi,r,c);
     return;
   }
 
@@ -1350,10 +1345,7 @@ function onCellEnter(e) {
   lastHover = {mi, r, c};
 
   if (mode === 'select' && isSelecting && mi === activeMap) {
-    sel = {mi,
-      r0: Math.min(selStart.r, r), c0: Math.min(selStart.c, c),
-      r1: Math.max(selStart.r, r), c1: Math.max(selStart.c, c)};
-    renderSelection();
+    continueCellSelection(mi,r,c);
     return;
   }
   if (isPainting) applyToCell(cell);

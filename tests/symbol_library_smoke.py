@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ev('redo()')
         page.locator('#library-add').click()
         assert ev("categories.flatMap(c=>c.symbols).filter(s=>s.libraryId?.startsWith('cp437-')).length")==2
-        page.get_by_role('button',name='Clear selection',exact=True).click()
+        page.get_by_role('dialog',name='Symbol library',exact=True).get_by_role('button',name='Clear selection',exact=True).click()
         page.locator('#library-pack').select_option('samples');page.locator('#library-search').fill('林')
         page.locator('.library-choice').click()
         assert page.locator('#library-preview').evaluate('e=>e.getBoundingClientRect().width')==44

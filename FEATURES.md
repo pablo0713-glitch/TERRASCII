@@ -34,14 +34,18 @@ This describes the current implementation, including the session updates on
 - **Paint all symbols at 1 × 1** is enabled for new sessions/projects. Turn it off
   to use the selected symbol's saved dimensions or a temporary next-tile override.
   It controls brush painting/fill, not generation, ANSI import, or existing tiles.
-- Painting/erasing a covered cell replaces/removes the complete tile. Selections
-  expand to complete intersecting tiles and text labels. Copy/cut/paste preserves
-  rich data internally and rejects selections that would cross a map boundary.
+- Painting/erasing a covered cell replaces/removes the complete tile. Exact rectangle,
+  line and freehand selections support disconnected add/remove/toggle gestures.
+  Metadata applies only to selected cells. Rectangle copy/cut includes complete tiles
+  and labels; irregular copy/cut is refused. Paste preserves rich data and rejects
+  selections that would cross a map boundary.
 - Paste at top-left, cursor, original offset, or custom map/offset. System clipboard
   text is a projection; JSON/HTML preserve richer layout and styles.
 - **Edit placed tile…** moves, resizes, changes glyph/color/font, and preserves
   identity/semantics. Collisions reject unless complete-tile replacement is enabled.
 - Hover labels show symbol names, with dimensions/anchor coordinates for rich tiles.
+- Show/hide text annotations beside Text labels on desktop/mobile; browser view
+  preference leaves saved/exported labels and layer visibility intact.
 
 ## Default palettes and Palette Builder
 
@@ -187,7 +191,9 @@ exceed quota. Save JSON files regularly. History uses full-project snapshots.
 | Ctrl/Command + V | Paste dialog |
 | Ctrl/Command + S | Save project |
 | Ctrl/Command + wheel | Zoom |
-| Shift + left drag | Pan |
+| Shift + left drag | Add to selection in Select mode; pan in other modes |
+| Ctrl/Command + click/drag in Select mode | Toggle cells |
+| Alt + click/drag in Select mode | Remove cells |
 | Escape | Close supported dialogs, cancel coordinate pick, exit screenshot, or clear selection |
 
 Source editing needs no package manager. `node scripts/build.mjs` makes the portable

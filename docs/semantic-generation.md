@@ -88,11 +88,34 @@ visibility and colors. **Enabled** affects effective values/generation; **Show
 overlay** affects inspection only. Height layers store numeric elevation through
 fields and show region outlines; they do not create 3D surfaces or automatic stairs.
 
-In **Cell / region data**, choose a data layer, templates and overrides. Use current
-selection/tile or enter a map-local rectangle. One-cell and whole-tile targets use
-the same mechanism. Multiple rectangles can describe larger or irregular areas.
-This initial editor applies data through selections/rectangles rather than a
-continuous freehand metadata brush.
+In **Cell / region data**, choose a data layer, templates and overrides. In Select
+mode, choose **Rectangle**, **Line**, or **Freehand / cells** in the Brush panel
+(desktop) or Tools sheet (mobile). Click individual cells or drag a shape. Use the
+**Add**, **Remove**, or **Toggle** action to combine disconnected strokes. Keyboard
+modifiers override the action for one gesture: **Shift** adds, **Ctrl/Cmd** toggles,
+and **Alt** removes. Escape or **Clear selection** clears the selection. Changing
+maps clears it; a selection stays within one map.
+
+Choose **Use current selection / tile** in the metadata form. The cell count
+confirms the exact selection has been captured. Saving applies the selected templates
+and explicit values to those cells only, including individual cells inside larger
+visual tiles. Unselected gaps are preserved. The selection becomes compact rectangular
+regions in the selected data layer, saved together as one undoable edit. Existing
+regions remain in place; the new regions participate in ordinary priority/merge rules.
+They can be inspected/edited individually afterward. The existing 10,000-region limit
+still applies, and an oversized batch fails without changing data.
+
+Changing coordinate fields switches the form back to one rectangle. Editing an
+existing region also uses its rectangle; capturing a selection creates new regions.
+With no selection, **Use current selection / tile** retains whole-tile targeting.
+POIs require one rectangular footprint, so an irregular selection is rejected there.
+Selections are transient and are not saved as project data; assigned metadata is.
+The cell inspector reports the selection count and inspects its first selected cell,
+so a gap at the bounding corner is never mistaken for a selected cell.
+
+Visual copy/cut/paste retains complete-tile and label behavior for rectangles.
+Irregular copy/cut is refused with an explanation instead of including unselected
+cells. Metadata selection never expands to visual tile boundaries.
 
 Resolution order is:
 

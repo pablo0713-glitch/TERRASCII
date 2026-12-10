@@ -27,8 +27,11 @@ mix controls remain in the symbol sheet.
 
 - Painting or erasing any covered cell replaces/removes its complete placement.
   New stamps in a single drag stroke do not overwrite each other.
-- Selection expands to whole intersecting tiles and labels. Internal copy/cut/paste
-  preserves geometry, styles and semantics. A paste crossing a map edge is rejected.
+- Rectangle, line and freehand selection target exact cells for metadata, including
+  cells inside larger tiles. Add/remove/toggle combines disconnected selections.
+  Rectangle copy/cut expands to complete intersecting tiles and labels; irregular
+  copy/cut is refused. Paste preserves rich data and rejects map-edge overflow.
+  See [metadata selection](semantic-generation.md#layers-and-metadata-on-cells).
 - Fill captures the connected region, resolves covered cells to owners, and places
   only complete fitting footprints; remainders stay unchanged.
 - Background-colored blank tiles occupy cells and cover lower layers. Composition

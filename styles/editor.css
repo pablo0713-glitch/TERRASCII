@@ -1572,3 +1572,11 @@ body.screenshot-mode { padding-bottom: 0 !important; }
 .semantic-route-preview {border:1px dotted;background:#18352dcc;opacity:.8;font-size:14px;}
 
 .semantic-modal .sbtn:disabled {opacity:.45;cursor:default;}
+
+.selection-controls { display:grid; gap:6px; font-size:11px; padding:8px 0; }
+.selection-controls label { display:grid; gap:4px; }
+.selection-controls select { width:100%; min-width:0; padding:5px; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:3px; }
+.selection-controls p { margin:0; color:var(--text2); line-height:1.5; }
+.selection-controls [data-selection-count] { color:var(--accent); }
+
+body.hide-text-labels .map-label-host { visibility:hidden; }
