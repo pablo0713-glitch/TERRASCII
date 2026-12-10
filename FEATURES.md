@@ -201,3 +201,12 @@ HTML; `node scripts/check.mjs` checks syntax/models/build; `--browser` adds sour
 portable desktop/mobile suites with a localhost:3000 server. `python3 scripts/release.py`
 creates a deterministic ZIP with source, portable HTML, examples, docs, tests and
 checksums. See [current validation](docs/validation-4.0.0.md) for results and limits.
+
+### Metadata save feedback and discovery
+
+- Region saves read pending shorthand, with checked typed overrides taking precedence.
+- Save confirmations/errors remain visible beside the button and above the scrollable form.
+- Desktop/mobile overlay controls show their state; a color legend lists layers, templates
+  and saved-region counts. Cell hover and inspection identify saved assignments.
+- Region fills/outlines remain visible after the selection is cleared. Hidden overlays
+  and disabled data layers are distinguished from failed saves.

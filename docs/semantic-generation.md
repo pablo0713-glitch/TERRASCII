@@ -67,7 +67,11 @@ Ambush area | encounter.table={"wolves":6,"bandits":3,"merchant":1}
 Define the field first. Assignments use `field=JSON`, separated by semicolons;
 quoted strings and nested JSON can contain separators. No expressions or scripts
 are executed. The optional label precedes `|`. Region/POI **Preview shorthand in
-fields** fills the structured editor; save then applies it.
+fields** fills the structured editor. Region save also reads pending shorthand
+directly: a shorthand label supplies the region name, template values are inherited,
+shorthand values override templates, and checked typed values override shorthand.
+Invalid shorthand prevents saving and leaves the existing data untouched. POI
+shorthand still uses the preview step to populate its editor.
 
 The same typed syntax can be used in a palette symbol name. Its metadata becomes
 symbol defaults, and structured values survive cleaned-name project/palette JSON
@@ -128,8 +132,21 @@ Resolution order is:
 Each field chooses override, numeric addition, list union, or conflicting-value
 error. Weighted distributions use explicit override/error policies, never automatic
 addition or normalization. **Inspect current selection / cell** shows effective
-values and their contributing sources. The overlay toggle can hide all data/POI
-outlines without changing values.
+values and their contributing sources. **Hide / Show map data overlays** is available beside Metadata & POIs on desktop
+and mobile, and inside the workbench. Its label and pressed state identify the
+current view. The map-side legend lists saved-region counts, layer colors, template
+names, and hidden/disabled layer status. Saved regions have tinted fills and outlines;
+hover a cell for its saved region/template identities, or choose **Inspect selected
+cell data…** for effective values and provenance. Turning overlays off changes the
+view only. A layer's **Show overlay** and **Include data** remain independent.
+
+Save results and validation errors appear beside the region save button and in a
+persistent report above the scrolling form. A successful save selects the first
+saved region for inspection. With an irregular selection, all compressed regions
+are saved together; the confirmation reports the exact selected-cell and region
+counts. Missing metadata layers, malformed shorthand and invalid values produce
+visible errors without partially saving. Hidden overlays or disabled layers are
+explicitly called out after saving.
 
 ## Fixed, required and optional POIs
 
