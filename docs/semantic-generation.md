@@ -50,8 +50,15 @@ to blocked, cost, protection and elevation roles. The legacy weighted-syntax fie
 is also configurable; changing it reinterprets legacy weighted expressions.
 
 Templates group field values and can be applied to regions and POIs. The inspector
-provides typed inputs and weighted-item rows. A checkbox enables an explicit override;
-unchecking it leaves the field inherited. Save validates the entire rule set, so
+provides typed inputs and weighted-item rows. In Cell / region data, selecting a
+template immediately fills inherited fields with its values, including protection,
+traversal cost and weighted distributions. Unspecified fields show their field
+defaults. Multiple templates follow the same ordered merge rules as saved metadata.
+
+Editing a value enables its explicit override; existing overrides remain when
+switching templates. Unchecking an override immediately restores the inherited
+value. Inherited values remain template references in saved data, so they are not
+silently converted to fixed per-region overrides. Save validates the entire rule set, so
 removing or changing a field/template still referenced elsewhere is rejected.
 
 ## Universal shorthand and forest compatibility
@@ -97,14 +104,23 @@ mode, choose **Rectangle**, **Line**, or **Freehand / cells** in the Brush panel
 (desktop) or Tools sheet (mobile). Click individual cells or drag a shape. Use the
 **Add**, **Remove**, or **Toggle** action to combine disconnected strokes. Keyboard
 modifiers override the action for one gesture: **Shift** adds, **Ctrl/Cmd** toggles,
-and **Alt** removes. Escape or **Clear selection** clears the selection. Changing
-maps clears it; a selection stays within one map.
+and **Alt** removes. Drag shapes across sector boundaries, or use additive gestures
+on cells in other sectors. Activating another sector or navigating with mobile Pan
+mode preserves the selection while Select mode is active. Selection counts list every
+included sector. Gestures use
+the logical world grid; visual gaps between sectors do not add cells. Escape or
+**Clear selection** clears the selection.
 
 Choose **Use current selection / tile** in the metadata form. The cell count
 confirms the exact selection has been captured. Saving applies the selected templates
 and explicit values to those cells only, including individual cells inside larger
 visual tiles. Unselected gaps are preserved. The selection becomes compact rectangular
-regions in the selected data layer, saved together as one undoable edit. Existing
+regions in the selected data layer, split at sector boundaries and saved together as
+one undoable edit. Each region retains its own sector index and local coordinates.
+For multi-sector selections, **Map index** shows a read-only list such as
+`0, 1, 3, 4`; shared coordinate fields are disabled because each sector has different
+local bounds. **Use a single rectangle instead** switches back to editable numeric
+coordinates. Existing
 regions remain in place; the new regions participate in ordinary priority/merge rules.
 They can be inspected/edited individually afterward. The existing 10,000-region limit
 still applies, and an oversized batch fails without changing data.
@@ -112,14 +128,18 @@ still applies, and an oversized batch fails without changing data.
 Changing coordinate fields switches the form back to one rectangle. Editing an
 existing region also uses its rectangle; capturing a selection creates new regions.
 With no selection, **Use current selection / tile** retains whole-tile targeting.
-POIs require one rectangular footprint, so an irregular selection is rejected there.
+POIs require one rectangular footprint within a single sector, so irregular or
+multi-sector selections are rejected there.
 Selections are transient and are not saved as project data; assigned metadata is.
-The cell inspector reports the selection count and inspects its first selected cell,
+Loading another project clears the transient selection.
+The cell inspector reports the total selection count and sector list, and inspects
+its first selected cell,
 so a gap at the bounding corner is never mistaken for a selected cell.
 
 Visual copy/cut/paste retains complete-tile and label behavior for rectangles.
-Irregular copy/cut is refused with an explanation instead of including unselected
-cells. Metadata selection never expands to visual tile boundaries.
+Irregular or multi-sector copy/cut is refused with an explanation instead of
+including unselected cells. Use a rectangle within one sector for visual clipboard
+operations. Metadata selection never expands to visual tile boundaries.
 
 Resolution order is:
 
@@ -137,7 +157,8 @@ and mobile, and inside the workbench. Its label and pressed state identify the
 current view. The map-side legend lists saved-region counts, layer colors, template
 names, and hidden/disabled layer status. Saved regions have tinted fills and outlines;
 hover a cell for its saved region/template identities, or choose **Inspect selected
-cell data…** for effective values and provenance. Turning overlays off changes the
+cell data…** above **Clear selection** in the desktop/mobile selection controls for
+effective values and provenance. Turning overlays off changes the
 view only. A layer's **Show overlay** and **Include data** remain independent.
 
 Save results and validation errors appear beside the region save button and in a

@@ -35,10 +35,11 @@ This describes the current implementation, including the session updates on
   to use the selected symbol's saved dimensions or a temporary next-tile override.
   It controls brush painting/fill, not generation, ANSI import, or existing tiles.
 - Painting/erasing a covered cell replaces/removes the complete tile. Exact rectangle,
-  line and freehand selections support disconnected add/remove/toggle gestures.
+  line and freehand selections support disconnected add/remove/toggle gestures
+  across sectors.
   Metadata applies only to selected cells. Rectangle copy/cut includes complete tiles
-  and labels; irregular copy/cut is refused. Paste preserves rich data and rejects
-  selections that would cross a map boundary.
+  and labels within one sector; irregular or multi-sector copy/cut is refused.
+  Paste preserves rich data and rejects selections that would cross a map boundary.
 - Paste at top-left, cursor, original offset, or custom map/offset. System clipboard
   text is a projection; JSON/HTML preserve richer layout and styles.
 - **Edit placed tile…** moves, resizes, changes glyph/color/font, and preserves
@@ -210,3 +211,10 @@ checksums. See [current validation](docs/validation-4.0.0.md) for results and li
   and saved-region counts. Cell hover and inspection identify saved assignments.
 - Region fills/outlines remain visible after the selection is cleared. Hidden overlays
   and disabled data layers are distinguished from failed saves.
+
+- Cell/region fields display inherited template values immediately; editing enables
+  overrides, and unchecking restores inheritance without freezing template defaults.
+- Inspect selected cell data is grouped with selection controls above Clear selection.
+
+- Cross-sector selections display sector-index lists, split metadata into sector-local
+  regions, and save as one undo action. The inspector reports all selected sectors.

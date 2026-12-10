@@ -13,6 +13,21 @@ with sync_playwright() as p:
   page.wait_for_function("()=>{const r=document.querySelector('[data-sem-feedback]').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}")
   ev("setSemanticTab('layers')");page.locator('#sem-layer-name').fill('Movement data');assert ev('saveSemanticLayer()')
   ev("setSemanticTab('regions');useSemanticSelection('sem-region')");page.locator('#sem-region-templates').select_option('rough')
+  cost=page.locator('#sem-region-values [data-field="movement.cost"]')
+  assert cost.locator('[data-value]').input_value()=='4';assert not cost.locator('[data-override]').is_checked()
+  # Initial inherited values remain references, rather than frozen overrides.
+  ev("semanticState.templates.push({id:'inherit-check',name:'Inheritance check',values:{'movement.cost':6,'generation.protected':true,'ecology.trees':{oak:70,pine:30}}});setTemplateChoices('sem-region-templates',[])")
+  page.locator('#sem-region-templates').select_option('inherit-check')
+  assert cost.locator('[data-value]').input_value()=='6'
+  protection=page.locator('#sem-region-values [data-field="generation.protected"]')
+  assert protection.locator('[data-value]').is_checked();assert not protection.locator('[data-override]').is_checked()
+  assert page.locator('#sem-region-values [data-field="ecology.trees"] .semantic-weight-row').count()==2
+  cost.locator('[data-value]').fill('2');assert cost.locator('[data-override]').is_checked()
+  page.locator('#sem-region-templates').select_option('rough');assert cost.locator('[data-value]').input_value()=='2'
+  assert not protection.locator('[data-value]').is_checked()
+  cost.locator('[data-override]').uncheck();assert cost.locator('[data-value]').input_value()=='4'
+  page.locator('#sem-region-templates').select_option([]);assert cost.locator('[data-value]').input_value()=='1'
+  page.locator('#sem-region-templates').select_option('rough')
   # A pending shorthand is saved directly; checked typed overrides win.
   page.locator('#sem-region-syntax').fill('Winding marsh | movement.cost=3')
   row=page.locator('#sem-region-values [data-field="movement.cost"]');row.locator('[data-override]').check();row.locator('input:not([type=checkbox])').fill('2')
@@ -21,11 +36,17 @@ with sync_playwright() as p:
   assert ev('resolvedSemanticCell(0,2,2).values["movement.cost"]')==2;assert ev('resolvedSemanticCell(0,1,1).values["movement.cost"]')==1
   assert ev('semanticState.layers[0].regions.every(r=>r.name==="Winding marsh")')
   assert ev('!!document.getElementById("sem-region-choice").value')
+  # Reopening saved data shows both template defaults and explicit overrides.
+  assert page.locator('#sem-region-values [data-field="movement.cost"] [data-value]').input_value()=='2'
+  assert ev("semanticState.layers[0].regions.every(r=>JSON.stringify(r.values)===JSON.stringify({'movement.cost':2}))")
   before=ev('JSON.stringify(buildProjectJSON())');ev('closeSemanticWorkbench();clearSelection()')
   assert page.locator('.semantic-region').count()==2
   cell=page.locator('.cell[data-mi="0"][data-r="2"][data-c="2"]');cell.dispatch_event('mouseover');assert 'Difficult terrain' in cell.get_attribute('title');assert 'Winding marsh' in cell.get_attribute('title')
   if mobile:ev("openSheet('sheet-tools')")
-  scope=page.locator('#sheet-tools' if mobile else '#sidebar');assert 'Movement data' in scope.locator('[data-sem-overlay-legend]').inner_text()
+  scope=page.locator('#sheet-tools' if mobile else '#sidebar')
+  assert scope.locator('.selection-controls').evaluate("e=>{const buttons=[...e.querySelectorAll('button')];return buttons.findIndex(b=>b.textContent.includes('Inspect selected'))<buttons.findIndex(b=>b.textContent==='Clear selection')}")
+  assert scope.locator('.selection-controls').get_by_role('button',name='Inspect selected cell data…',exact=True).count()==1
+  assert 'Movement data' in scope.locator('[data-sem-overlay-legend]').inner_text()
   scope.locator('[data-sem-overlay-toggle]').click();assert 'hidden' in scope.locator('[data-sem-overlay-legend]').inner_text();assert page.locator('.semantic-region').count()==0
   scope.locator('[data-sem-overlay-toggle]').click();assert page.locator('.semantic-region').count()==2
   assert ev('JSON.stringify(buildProjectJSON())')==before

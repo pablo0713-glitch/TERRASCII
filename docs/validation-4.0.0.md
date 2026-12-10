@@ -6,14 +6,10 @@ Application version remains 4.0.0; ordinary projects use v3 and semantic project
 
 ## Current complete check run
 
-The selection-update baseline passed **79 model/codec tests and all 19 browser suites**.
-The model/build checks and browser run used `node scripts/check.mjs --browser`.
-The run stopped on an ambiguous Symbol Library test selector after the map tools
-introduced another “Clear selection” button. The selector was scoped to its dialog;
-that suite and the remaining terrain/Unicode suites then passed. Final exact-selection
-checks cover source/portable builds and desktop/touch interaction. Environment:
-Node 24, Python 3.12, headless system Chromium on Linux. Browser suites reported no
-JavaScript page errors.
+The complete `node scripts/check.mjs --browser` run passed **82 model/codec tests
+and all 20 browser suites**. Final focused cross-sector checks were repeated after
+navigation and synthetic-release test refinements. Environment: Node 24, Python 3.12,
+headless system Chromium on Linux. Browser suites reported no JavaScript page errors.
 
 Coverage includes source/portable builds, desktop/mobile controls, JSON migration,
 save/load, undo/redo, footprint editing, annotations, per-symbol/local fonts, ANSI,
@@ -64,8 +60,8 @@ and 32 labels, with the complete expanded library loaded. Current observations:
 
 | Build | Palette | Render | Save + validate | Load + render | JSON bytes |
 |---|---:|---:|---:|---:|---:|
-| `/` | 22 ms | 390 ms | 107 ms | 975 ms | 1,050,410 |
-| `/dist/TERRASCII.html` | 46 ms | 501 ms | 165 ms | 1599 ms | 1,050,410 |
+| `/` | 20 ms | 298 ms | 93 ms | 872 ms | 1,050,410 |
+| `/dist/TERRASCII.html` | 21 ms | 324 ms | 96 ms | 692 ms | 1,050,410 |
 
 These are baseline editing workload observations on this machine, not timings
 for the bounded semantic solver. Semantic workflows are covered by the dedicated
@@ -127,3 +123,25 @@ through the legend, cell hover and explicit overlay state. Both failed-save case
 verify unchanged data/history. Saved irregular overlays were visually reviewed
 after closing the form and clearing selection. There are now 20 browser suites in
 the inventory; this follow-up reran the four affected suites rather than every suite.
+
+## Template-derived region fields and selection inspector placement
+
+All 79 model/build checks passed. The enhanced metadata-feedback suite and existing
+semantic/selection browser suites passed on source/portable desktop/mobile builds.
+Coverage verifies template-derived numeric, boolean and weighted initial values,
+manual override retention while switching templates, immediate inheritance reset
+when unchecking an override, field defaults after clearing templates, and saved
+regions retaining template references rather than freezing inherited values. The
+Inspect selected cell data control is verified inside the selection controls above
+Clear selection on desktop and mobile.
+
+## Cross-sector selection and metadata assignment
+
+Pure cases cover world-coordinate conversion, horizontal/vertical sector boundaries,
+identical local coordinates in different sectors and diagonal interpolation. Browser
+cases cover four-sector rectangle selection, exact local metadata assignment and
+untouched gaps, readonly sector-index lists, undo/redo and project reload, additive
+clicks across sectors, selection preservation during sector activation/mobile pan,
+inspector sector lists, single-rectangle fallback and safe clipboard/POI refusal.
+Multi-sector metadata retains the existing project schema and applies in one undo
+action; transient selections clear on project load.

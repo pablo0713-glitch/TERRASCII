@@ -35,13 +35,13 @@ with sync_playwright() as p:
   click(5,5);assert ev('selectedCellKeys().length')==1
   # Line interpolation through skipped enter events; same shared handlers serve touch.
   ev("setSelectionShape('line')")
-  cell(0,0).dispatch_event('mousedown',{'button':0});cell(4,4).dispatch_event('mouseenter');page.mouse.up()
+  cell(0,0).dispatch_event('mousedown',{'button':0});cell(4,4).dispatch_event('mouseenter');page.dispatch_event('body','mouseup')
   assert ev('selectedCellKeys().length')==5
   assert '0,1' not in ev('selectedCellKeys()')
   ev("selectionCopy()");assert ev('clipboard') is None
   # Freehand accumulates connected segments instead of a bounding rectangle.
   ev("setSelectionShape('freehand')")
-  cell(0,0).dispatch_event('mousedown',{'button':0});cell(0,3).dispatch_event('mouseenter');cell(3,3).dispatch_event('mouseenter');page.mouse.up()
+  cell(0,0).dispatch_event('mousedown',{'button':0});cell(0,3).dispatch_event('mouseenter');cell(3,3).dispatch_event('mouseenter');page.dispatch_event('body','mouseup')
   assert ev('selectedCellKeys().length')==7
   assert '1,1' not in ev('selectedCellKeys()')
   ev("setSelectionOperation('add')");click(5,5);assert ev('selectedCellKeys().length')==8
@@ -60,7 +60,39 @@ with sync_playwright() as p:
   ev("closeSemanticWorkbench();selectMap(0);setMode('select');setSelectionShape('rectangle');setSelectionOperation('replace')")
   click(0,0);ev("openSemanticWorkbench('regions');useSemanticSelection('sem-region')");page.locator('#sem-region-width').fill('2');assert ev('semanticRegionSelection') is None
   ev('closeSemanticWorkbench();document.activeElement.blur()');page.keyboard.press('Escape');assert ev('sel') is None
+  # Selections span logical world coordinates and split at sector boundaries.
+  ev("setMode('select');setInteractionMode('paint');setSelectionShape('rectangle');setSelectionOperation('replace')")
+  def mc(mi,r,c):return page.locator(f'.cell[data-mi="{mi}"][data-r="{r}"][data-c="{c}"]')
+  mc(0,17,17).dispatch_event('mousedown',{'button':0});mc(4,0,0).dispatch_event('mouseenter');page.dispatch_event('body','mouseup')
+  assert ev('selectedCellCount()')==4;assert ev('selectedSectorGroups().map(g=>g.map)')==[0,1,3,4]
+  assert page.locator('.cell.selected').count()==4
+  ev("openSemanticWorkbench('regions');useSemanticSelection('sem-region')")
+  assert page.locator('#sem-region-map').input_value()=='0, 1, 3, 4'
+  assert page.locator('#sem-region-map').evaluate('e=>e.readOnly')
+  assert page.locator('#sem-region-width').is_disabled()
+  page.locator('#sem-region-templates').select_option('rough');cross_before=ev('JSON.stringify(buildProjectJSON())');assert ev('saveSemanticRegion()')
+  for mi,r,c in [(0,17,17),(1,17,0),(3,0,17),(4,0,0)]:assert ev(f'resolvedSemanticCell({mi},{r},{c}).values["movement.cost"]')==4
+  assert ev('resolvedSemanticCell(0,16,17).values["movement.cost"]')==1
+  assert ev('resolvedSemanticCell(1,0,0).values["movement.cost"]')==1
+  ev('undo()');assert ev('JSON.stringify(buildProjectJSON())')==cross_before;ev('redo()')
+  cross_saved=ev('buildProjectJSON()');assert page.evaluate('(p)=>applyProjectJSON(p)',cross_saved);assert ev('sel') is None
+  assert ev('resolvedSemanticCell(4,0,0).values["movement.cost"]')==4
+  ev("closeSemanticWorkbench();setMode('select');setSelectionShape('freehand');setSelectionOperation('add')")
+  # Disconnected clicks in different sectors preserve identical local coordinates.
+  mc(0,1,1).dispatch_event('mousedown',{'button':0});page.dispatch_event('body','mouseup');mc(1,1,1).dispatch_event('mousedown',{'button':0});page.dispatch_event('body','mouseup')
+  assert ev('selectedCellCount()')==2,ev('JSON.stringify(sel)');assert ev('selectedSectorGroups().map(g=>g.map)')==[0,1]
+  ev('selectMap(1)');assert ev('selectedCellCount()')==2
+  if mobile:
+   ev("setInteractionMode('pan')");mc(1,1,1).scroll_into_view_if_needed();box=mc(1,1,1).bounding_box();page.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
+   assert ev('selectedCellCount()')==2;ev("setInteractionMode('paint')")
+  ev("openSemanticWorkbench('generate');inspectSemanticSelection()")
+  report=json.loads(page.locator('#sem-inspection').inner_text());assert report['sectors']==[0,1];assert report['selectedCellCount']==2
+  assert not ev("useSemanticSelection('sem-poi')")
+  ev("setSemanticTab('regions');useSemanticSelection('sem-region')");assert page.locator('#sem-region-map').input_value()=='0, 1'
+  ev('useSemanticRectangleTarget()');assert not page.locator('#sem-region-width').is_disabled();assert page.locator('#sem-region-map').get_attribute('type')=='number'
+  ev('closeSemanticWorkbench()');before_cut=ev('JSON.stringify(buildProjectJSON())');history=ev('undoStack.length');ev('selectionCopy();selectionCut()');assert ev('JSON.stringify(buildProjectJSON())')==before_cut;assert ev('undoStack.length')==history
+  mc(0,1,1).dispatch_event('mousedown',{'button':0,'altKey':True});page.dispatch_event('body','mouseup');assert ev('selectedCellCount()')==1;assert ev('selectedSectorGroups()[0].map')==1
   assert not errors,errors
   if mobile:assert ev('document.documentElement.scrollWidth<=innerWidth')
-  print(json.dumps({'path':path,'mobile':mobile,'checks':'disconnected add/remove/toggle, exact wide-tile cells, line/freehand, template application without gap fill, history and reload','errors':errors}));page.close()
+  print(json.dumps({'path':path,'mobile':mobile,'checks':'cross-sector add/remove/toggle and gestures, sector index lists, exact metadata, pan preservation, history/reload and clipboard safeguards','errors':errors}));page.close()
  browser.close()

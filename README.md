@@ -110,7 +110,7 @@ labels, shading, forest semantics, and connected rectangular routes. Other examp
 demonstrate multilingual packs, ANSI art, and reusable generation settings.
 
 Exact cell selections now support rectangle, line and freehand shapes, with
-add/remove/toggle controls for disconnected regions. Use them to assign templates
+add/remove/toggle controls for disconnected regions across map sectors. Use them to assign templates
 without filling gaps or expanding to whole tiles; see
 [metadata selection](docs/semantic-generation.md#layers-and-metadata-on-cells).
 

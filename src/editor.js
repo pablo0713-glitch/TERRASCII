@@ -1344,7 +1344,7 @@ function onCellEnter(e) {
     `Map[${mc},${mr}] · cell(${c},${r}) · world(${mc*TILE_W+c},${mr*TILE_H+r})`;
   lastHover = {mi, r, c};
 
-  if (mode === 'select' && isSelecting && mi === activeMap) {
+  if (mode === 'select' && isSelecting) {
     continueCellSelection(mi,r,c);
     return;
   }
@@ -1435,7 +1435,7 @@ function refreshMap(mi) {
 
 /** Sets the active tile and updates the active-map border highlight. */
 function selectMap(i) {
-  clearSelection();
+  if (mode !== 'select' || !sel) clearSelection();
   activeMap = i;
   document.querySelectorAll('.map-tile').forEach((t, idx) =>
     t.classList.toggle('active-map', idx === i));
@@ -3004,8 +3004,8 @@ function onDocTouchStart(e) {
     if (cell) {
       const mi = parseInt(cell.dataset.mi);
       if (!isNaN(mi) && mi !== activeMap) selectMap(mi);
-    } else {
-      // Tapping bare canvas: deselect
+    } else if (mode !== 'select' || !sel) {
+      // Tapping bare canvas without a cell selection: deselect
       clearSelection();
       activeMap = -1;
       document.querySelectorAll('.map-tile').forEach(t => t.classList.remove('active-map'));
