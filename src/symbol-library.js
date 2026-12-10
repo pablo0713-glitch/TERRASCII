@@ -11,7 +11,9 @@ const librarySymbols = symbolLibraryPacks.flatMap(pack => pack.symbols.map(symbo
 const libraryById = new Map(librarySymbols.map(symbol => [symbol.id, symbol]));
 const librarySelection = new Set();
 let libraryPage = 0, libraryFocus = null;
+let paletteLibraryTarget = null;
 const LIBRARY_PAGE_SIZE = 96;
+const librarySearchCache = new WeakMap();
 let selectedPaletteSymbol = null, paletteStyleTarget = null;
 const libraryOriginal = { openTileStyle, applyTileStyle, pickBrushSymbol, refreshActiveBtns };
 
@@ -80,17 +82,20 @@ function filteredLibrarySymbols() {
   const words = document.getElementById('library-search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return librarySymbols.filter(symbol => {
     if (pack !== 'all' && symbol.packId !== pack) return false;
-    const bytes = symbol.byte === undefined ? '' : `byte ${symbol.byte} 0x${symbol.byte.toString(16)}`;
-    const search = `${symbol.glyph} ${symbol.name} ${(symbol.tags || []).join(" ")} ${symbol.category || ""} ${symbol.packName} ${symbolCodepoints(symbol)} ${bytes}`.toLowerCase();
+    if (!words.length) return true;
+    let search = librarySearchCache.get(symbol);
+    if (!search) {
+      const bytes = symbol.byte === undefined ? '' : `byte ${symbol.byte} 0x${symbol.byte.toString(16)}`;
+      search = `${symbol.glyph} ${symbol.name} ${(symbol.tags || []).join(" ")} ${symbol.category || ""} ${symbol.packName} ${symbolCodepoints(symbol)} ${bytes}`.toLowerCase();
+      librarySearchCache.set(symbol, search);
+    }
     return words.every(word => search.includes(word));
   });
 }
 openSymbolReference = function () {
   const select = document.getElementById('library-pack');
   if (!select.options.length) {
-    for (const [value, label] of [['all', 'All packs'], ...symbolLibraryPacks.map(pack => [pack.id, pack.name])]) {
-      const option = document.createElement('option'); option.value = value; option.textContent = label; select.appendChild(option);
-    }
+    populateLibraryPacks(select);
   }
   renderSymbolLibrary(); openModal('modal-symbol-ref');
 };
@@ -118,8 +123,10 @@ function renderSymbolLibrary(resetPage = false) {
     button.append(glyph, label);
     button.title = `${symbol.packName} · ${symbolCodepoints(symbol)}${symbol.byte === undefined ? '' : ' · byte ' + symbol.byte}`;
     button.onclick = () => {
+      if (paletteLibraryTarget?.symbol) librarySelection.clear();
       if (librarySelection.has(symbol.id)) librarySelection.delete(symbol.id); else librarySelection.add(symbol.id);
       libraryFocus = symbol; button.setAttribute('aria-pressed', String(librarySelection.has(symbol.id)));
+      grid.querySelectorAll('.library-choice').forEach(choice => choice.setAttribute('aria-pressed', String(librarySelection.has(choice.dataset.libraryId))));
       updateLibrarySelection(); renderLibraryPreview();
     };
     grid.appendChild(button);
@@ -134,7 +141,11 @@ function renderSymbolLibrary(resetPage = false) {
 }
 function changeLibraryPage(delta) { libraryPage += delta; renderSymbolLibrary(); }
 function updateLibrarySelection() {
-  document.getElementById('library-selection-count').textContent = `${librarySelection.size} selected · ${activeLayer()?.name || 'active layer'}`;
+  const target = paletteLibraryTarget;
+  document.getElementById('symbol-library-title').textContent = target ? (target.symbol ? 'Choose replacement symbol' : 'Add symbols to ' + target.category.name) : 'Symbol library';
+  document.getElementById('library-add').textContent = target ? (target.symbol ? 'Use symbol' : 'Add to category') : 'Add to palette';
+  document.getElementById('library-paint').hidden = !!target;
+  document.getElementById('library-selection-count').textContent = `${librarySelection.size} selected · ${target?.category.name || activeLayer()?.name || 'active layer'}`;
   document.getElementById('library-add').disabled = !librarySelection.size;
   document.getElementById('library-paint').disabled = !librarySelection.size;
 }
@@ -152,9 +163,10 @@ function renderLibraryPreview() {
   preview.style.fontSize = `${mapGlyphFontSize(symbol.glyph, symbol.width, symbol.height,mapFontSettings,symbol.fontFamily) * previewScale}px`;
   preview.style.fontFamily = resolveFontPreference(symbol.fontFamily);
   preview.textContent = symbol.glyph;
-  document.getElementById('library-detail-text').textContent = `${symbol.name} · ${symbolCodepoints(symbol)} · ${symbol.width} × ${symbol.height}${previewScale < 1 ? ' · preview scaled to fit' : ''}${symbol.byte === undefined ? '' : ' · CP437 byte ' + symbol.byte}`;
+  document.getElementById('library-detail-text').textContent = `${symbol.name} · ${symbolCodepoints(symbol)} · ${symbol.width} × ${symbol.height}${previewScale < 1 ? ' · preview scaled to fit' : ''}${symbol.byte === undefined ? '' : ' · CP437 byte ' + symbol.byte}${/^\s+$/u.test(symbol.glyph) ? ' · spacing character (blank by design)' : ''}`;
 }
 function addLibrarySelection(paint = false) {
+  if (paletteLibraryTarget) return applyPaletteLibrarySelection();
   if (!librarySelection.size) return;
   const selected = Array.from(librarySelection, id => libraryById.get(id));
   const foreground = document.getElementById('library-foreground').value;
@@ -169,12 +181,7 @@ function addLibrarySelection(paint = false) {
       const categoryName = 'Library · ' + symbol.packName + (symbol.category ? ' · ' + symbol.category : '');
       category = categories.find(cat => cat.name === categoryName);
       if (!category) { category = { id: uid(), name: categoryName, color: foreground, symbols: [] }; categories.push(category); }
-      entry = { id: 'palette-' + uid(), libraryId: symbol.id, char: symbol.glyph, name: symbol.name,
-        color: symbol.foreground || foreground, background: symbol.background ?? background, width: symbol.width, height: symbol.height,
-        ...(symbol.tags ? { tags: [...symbol.tags] } : {}),
-        ...(symbol.semantic ? { semantic: deepClone(symbol.semantic) } : {}),
-        ...(symbol.semantic?.biomeData ? { biomeData: deepClone(symbol.semantic.biomeData) } : {}),
-        ...(symbol.fontFamily ? { fontFamily: symbol.fontFamily } : {}) };
+      entry = libraryPaletteEntry(symbol, foreground, background);
       category.symbols.push(entry); added++;
     }
     if (!chosen || symbol.id === libraryFocus?.id) chosen = { entry, category };
@@ -200,6 +207,76 @@ refreshActiveBtns = function () {
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !document.getElementById('modal-pack-import').classList.contains('open') && !document.getElementById('modal-font-tools').classList.contains('open') && document.getElementById('modal-symbol-ref').classList.contains('open')) {
-    event.preventDefault(); event.stopImmediatePropagation(); closeModal('modal-symbol-ref');
+    event.preventDefault(); event.stopImmediatePropagation(); closeSymbolLibrary();
   }
 }, true);
+
+
+// Reuse the library as a category-aware picker without discarding builder inputs.
+function libraryPaletteEntry(symbol, foreground, background) {
+  return { id: 'palette-' + uid(), libraryId: symbol.id, char: symbol.glyph, name: symbol.name,
+    color: symbol.foreground || foreground, background: symbol.background ?? background,
+    width: symbol.width, height: symbol.height,
+    ...(symbol.tags ? { tags: [...symbol.tags] } : {}),
+    ...(symbol.semantic ? { semantic: deepClone(symbol.semantic) } : {}),
+    ...(symbol.semantic?.biomeData ? { biomeData: deepClone(symbol.semantic.biomeData) } : {}),
+    ...(symbol.fontFamily ? { fontFamily: symbol.fontFamily } : {}) };
+}
+function openPaletteLibrary(category, symbol = null) {
+  paletteLibraryTarget = { category, symbol, layer: activeLayer(), selection: [...librarySelection], focus: libraryFocus };
+  librarySelection.clear(); libraryFocus = null;
+  document.getElementById('library-foreground').value = symbol?.color || category.color || '#99dd88';
+  document.getElementById('library-background-enabled').checked = !!symbol?.background;
+  if (symbol?.background) document.getElementById('library-background').value = symbol.background;
+  closeModal('modal-palette'); openSymbolReference();
+}
+function closeSymbolLibrary() {
+  closeModal('modal-symbol-ref');
+  if (!paletteLibraryTarget) return;
+  const target = paletteLibraryTarget; paletteLibraryTarget = null;
+  librarySelection.clear(); for (const id of target.selection) if (libraryById.has(id)) librarySelection.add(id);
+  libraryFocus = target.focus && libraryById.get(target.focus.id) || null;
+  updateLibrarySelection();
+  openModal('modal-palette');
+}
+function applyPaletteLibrarySelection() {
+  const target = paletteLibraryTarget;
+  if (!target || !librarySelection.size) return;
+  if (target.layer !== activeLayer() || !categories.includes(target.category) || target.symbol && !target.category.symbols.includes(target.symbol)) {
+    toast('The palette destination changed. Reopen the picker.'); return;
+  }
+  const selected = [...librarySelection].map(id => libraryById.get(id)).filter(Boolean);
+  if (target.symbol && selected.length !== 1) { toast('Choose one replacement symbol'); return; }
+  const additions = target.symbol ? selected : selected.filter(symbol => !target.category.symbols.some(entry => entry.libraryId === symbol.id));
+  if (additions.length) {
+    pushUndo();
+    for (const symbol of additions) {
+      const entry = libraryPaletteEntry(symbol, document.getElementById('library-foreground').value,
+        document.getElementById('library-background-enabled').checked ? document.getElementById('library-background').value : '');
+      if (target.symbol) {
+        // Keep palette identity and custom semantics unless the library supplies replacements.
+        entry.id = target.symbol.id || entry.id;
+        Object.assign(target.symbol, entry);
+      } else target.category.symbols.push(entry);
+    }
+    renderPalEd(); buildPalette(); scheduleAutosave();
+  }
+  closeSymbolLibrary(); toast(target.symbol ? 'Symbol updated from library' : `${additions.length} added to ${target.category.name}`);
+}
+for (const type of ['mousedown', 'touchstart']) document.getElementById('modal-symbol-ref').addEventListener(type, event => {
+  if (paletteLibraryTarget && event.target.id === 'modal-symbol-ref') {
+    event.stopImmediatePropagation(); closeSymbolLibrary();
+  }
+}, true);
+
+
+function populateLibraryPacks(select) {
+  select.replaceChildren();
+  const all = document.createElement('option'); all.value = 'all'; all.textContent = 'All collections'; select.appendChild(all);
+  const groups = new Map();
+  for (const pack of symbolLibraryPacks) {
+    const name = pack.imported ? 'Imported packs' : pack.group === 'unicode' ? 'Unicode categories' : 'Core & map packs';
+    if (!groups.has(name)) { const group = document.createElement('optgroup'); group.label = name; groups.set(name, group); select.appendChild(group); }
+    const option = document.createElement('option'); option.value = pack.id; option.textContent = `${pack.name} (${pack.symbols.length})`; groups.get(name).appendChild(option);
+  }
+}

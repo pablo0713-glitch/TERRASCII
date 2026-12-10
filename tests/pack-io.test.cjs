@@ -45,3 +45,15 @@ test('pack font preference is inherited unless a symbol selects its own font',()
   const pack=io.normalize({format:'terrascii-symbol-pack',version:1,id:'fonts',name:'Fonts',fontFamily:'serif',symbols:[{id:'a',glyph:'A'},{id:'b',glyph:'B',fontFamily:'monospace'}]});
   assert.equal(pack.symbols[0].fontFamily,'serif');assert.equal(pack.symbols[1].fontFamily,'monospace');
 });
+test('manual Unicode accepts pasted graphemes and hexadecimal scalar sequences',()=>{
+  for(const value of ['U+1F332','0x1f332','1F332'])assert.equal(io.parseUnicode(value,'codepoints'),'🌲');
+  assert.equal(io.parseUnicode('U+0065, U+0301','codepoints'),'é');
+  assert.equal(io.parseUnicode('1F469 200D 1F33E','codepoints'),'👩‍🌾');
+  assert.equal(io.parseUnicode('👩‍🌾'),'👩‍🌾');assert.equal(io.parseUnicode('E000','codepoints'),'\ue000');
+  assert.equal(io.parseUnicode('0020','codepoints'),' ');
+});
+test('manual Unicode rejects malformed scalars, controls, invisible formats and multiple graphemes',()=>{
+  for(const value of ['U+110000','U+D800','U+ZZZZ','-1','65 66','U+000A','U+200D','U+202E','U+0301',''])assert.throws(()=>io.parseUnicode(value,'codepoints'),value);
+  for(const value of ['\ud800','two','\n','\u200b'])assert.throws(()=>io.parseUnicode(value),value);
+  assert.throws(()=>io.parseUnicode('A','unknown'));
+});

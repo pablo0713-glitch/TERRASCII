@@ -1543,3 +1543,11 @@ body.screenshot-mode { padding-bottom: 0 !important; }
 .route-piece-controls label {display:flex;align-items:center;gap:6px;}
 .route-piece-controls input[type=number] {width:58px;}
 .route-piece-controls p {flex-basis:100%;margin:0;color:var(--text2);line-height:1.5;}
+
+.manual-unicode {border:1px solid var(--border);padding:10px;border-radius:4px;font-size:12px;line-height:1.5;}
+.manual-unicode summary {cursor:pointer;color:var(--accent);}
+.manual-unicode label {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}
+.manual-unicode input[type=text],.manual-unicode select {min-width:0;max-width:100%;flex:1;}
+.manual-unicode-size {display:flex;gap:16px;flex-wrap:wrap;}
+.manual-unicode-size input {width:60px;}
+#manual-unicode-preview {font-size:32px;overflow:hidden;min-height:40px;}

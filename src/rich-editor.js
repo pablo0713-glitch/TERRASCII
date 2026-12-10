@@ -246,12 +246,12 @@ initMaps = function () {
 getLayerCell = function (layer, mi, r, c) {
   const tile = richTileAt(layer, mi, r, c);
   const linked = tile?.symbol?.paletteId ? paletteEntry(layer,tile.glyph,tile.symbol.paletteId) : null;
-  if (tile) return { fontFamily: tile.style?.fontFamily ?? linked?.fontFamily ?? tile.symbol?.fontFamily ?? '', ch: tile.x === c && tile.y === r ? tile.glyph : ' ', tile,
+  if (tile) return { name: (tile.symbol?.paletteLinked ? paletteEntry(layer,tile.glyph,tile.symbol.paletteId)?.name : '') || tile.symbol?.name || 'Unnamed symbol', fontFamily: tile.style?.fontFamily ?? linked?.fontFamily ?? tile.symbol?.fontFamily ?? '', ch: tile.x === c && tile.y === r ? tile.glyph : ' ', tile,
     color: tile.style?.foreground || tile.symbol?.foreground || colorForChar(tile.glyph, layer.categories) || '',
     background: tile.style?.background ?? tile.symbol?.background ?? '',
     occupied: tile.glyph !== ' ' || !!(tile.style?.background ?? tile.symbol?.background) };
   const ch = layer.maps[mi]?.[r]?.[c] ?? ' ';
-  return { fontFamily: paletteEntry(layer,ch)?.fontFamily || '', ch, color: layer.cellColors[`${mi},${r},${c}`] || colorForChar(ch, layer.categories) || '', background: '', occupied: ch !== ' ' };
+  return { name: paletteEntry(layer,ch)?.name || 'Unnamed symbol', fontFamily: paletteEntry(layer,ch)?.fontFamily || '', ch, color: layer.cellColors[`${mi},${r},${c}`] || colorForChar(ch, layer.categories) || '', background: '', occupied: ch !== ' ' };
 };
 getCompositeCell = function (mi, r, c) {
   let result = { ch: ' ', color: '', background: '', occupied: false };
@@ -276,10 +276,10 @@ function renderPlacementCell(cell, value, r, c) {
     glyph.style.left = `${(tile.x - c) * CELL_PX}px`; glyph.style.top = `${(tile.y - r) * CELL_PX}px`;
     glyph.style.fontSize = `${mapGlyphFontSize(tile.glyph, tile.width, tile.height,mapFontSettings,value.fontFamily)}px`;
     cell.appendChild(glyph);
-    cell.title = `${tile.glyph} · ${tile.width} × ${tile.height} · anchor (${tile.x}, ${tile.y})`;
+    cell.title = `${value.name} · ${tile.width} × ${tile.height} · anchor (${tile.x}, ${tile.y})`;
   } else {
     cell.textContent = value.ch === ' ' ? '' : value.ch;
-    cell.removeAttribute('title');
+    if (value.occupied) cell.title = value.name; else cell.removeAttribute('title');
   }
 }
 refreshMapComposite = function (mi) {

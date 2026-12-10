@@ -6,7 +6,60 @@ keep the collection manageable. Selection persists across searches and packs;
 the selection count includes entries outside the current filter. Clear it when
 starting a different group.
 
+## Manually entering Unicode
+
+Expand **Add custom Unicode…** in the library. Choose **Type or paste a character**
+for a literal glyph or **Enter hexadecimal code points** for a Unicode value.
+Accepted code forms include `U+1F332`, `0x1F332`, and `1F332`. Separate code points
+with spaces or commas to create one complete grapheme, such as `U+0065 U+0301`
+(combined e with acute) or `1F469 200D 1F33E` (farmer emoji sequence).
+
+The live preview shows the glyph and code points before anything is saved. You can
+set an optional name and explicit width/height. Known glyphs use the library name
+when the name is blank; other glyphs use a Unicode code-point label. Dimensions
+default to 1×1 and can be set from 1 through 64, just like imported pack defaults.
+
+**Save to library** stores the entry in the project's **Manual Unicode** collection
+and selects it. Then use **Add to palette**, **Add & paint**, or the Palette Builder's
+**Use symbol / Add to category** action. Saving an existing glyph selects its saved
+entry without creating a duplicate or overwriting its existing name/defaults.
+The collection supports project save/load, undo/redo, and JSON pack export.
+
+Private-use code points are supported for custom fonts. Valid scalar values are
+required: surrogate halves, out-of-range values, control characters, standalone
+format/combining characters, and inputs containing multiple separate symbols are
+rejected. Enter those separate symbols one at a time, or use a text pack for bulk
+imports. Spaces are accepted and previewed as ␠ while retaining their actual value.
+Glyph availability still depends on the selected font.
+
+## Choosing from the Palette Builder
+
+The builder still accepts typed or pasted characters. Each existing symbol row now
+has **Library…** to choose one replacement. Each category's add row also has
+**Add from library…** to select several library entries for that category.
+
+Search, pack filters, previews, and imported language packs work in both pickers.
+Choose **Use symbol** for replacement or **Add to category** for additions. The
+builder reopens after applying. Escape, the close button, or the library backdrop
+cancels the picker and returns to the builder without clearing unfinished input.
+
+Replacement keeps the palette entry's identity and uses the selected library name,
+glyph, dimensions, and supplied colors/font/metadata. Existing custom metadata is
+kept where the library supplies no replacement. Adding skips library entries already
+in that category; the same library symbol can still be used in another category.
+Both operations support undo/redo and project persistence. Normal library browsing
+continues to offer **Add to palette** and **Add & paint**.
+
 ## Bundled collections
+
+The library now includes 34 additional Unicode categories, plus printable ASCII,
+covering all 35 requested graphical groups. There are 15,474 entries and 11,693
+distinct characters/graphemes across the full library. The Collection menu groups
+Unicode categories, core map packs and imports and shows their entry counts.
+See [Unicode coverage and category counts](unicode-collections.md) for the complete
+list, spacing policy, width defaults and regeneration instructions.
+
+The following core collections remain available with their existing IDs:
 
 | Pack | Entries |
 | --- | ---: |

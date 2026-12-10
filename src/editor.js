@@ -1907,7 +1907,9 @@ function renderPalEd() {
 
       const defaultsBtn = mkBtn('Tile…', '', () => openSymbolDefaults(sym, cat), '4px 6px');
       defaultsBtn.title = 'Edit this symbol’s saved footprint and colors';
-      row.append(symArrows, prev, sChar, sName, sCol, defaultsBtn, cpyCol, pstCol, delSym);
+      const libraryBtn = mkBtn('Library…', '', () => openPaletteLibrary(cat, sym), '4px 6px');
+      libraryBtn.title = 'Choose a replacement from the Symbol Library';
+      row.append(symArrows, prev, sChar, libraryBtn, sName, sCol, defaultsBtn, cpyCol, pstCol, delSym);
       symList.appendChild(row);
     });
 
@@ -1928,7 +1930,8 @@ function renderPalEd() {
       renderPalEd();
     });
 
-    addRow.append(nChar, nName, nCol, addBtn);
+    const libraryAdd = mkBtn('Add from library…', '', () => openPaletteLibrary(cat));
+    addRow.append(nChar, nName, nCol, addBtn, libraryAdd);
     card.append(symList, addRow);
     body.appendChild(card);
   });
