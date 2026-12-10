@@ -10,7 +10,7 @@ with sync_playwright() as p:
         page=context.new_page();errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto('http://127.0.0.1:3000'+path+'?ui=desktop',wait_until='domcontentloaded')
-        page.wait_for_selector('.cell')
+        page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         def ev(js):return page.evaluate(js)
         ev('openSymbolReference()')
         page.locator('#library-pack').select_option('cp437')
@@ -64,7 +64,7 @@ with sync_playwright() as p:
         assert ev("getLayerCell(activeLayer(),0,5,5).background")==''
         page.locator(f'#symbol-panel .sym-btn[data-palette-id="{symbol_id}"]').click()
         assert ev('tileWidth')==3 and ev('tileBackground')=='#445566'
-        ev('persistAutosave(false)');page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell')
+        ev('persistAutosave(false)');page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         page.locator(f'#symbol-panel .sym-btn[data-palette-id="{symbol_id}"]').click()
         assert ev('tileWidth')==3 and ev('tileBackground')=='#445566'
         # Palette JSON round-trip keeps default sizes, backgrounds and library provenance.

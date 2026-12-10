@@ -17,7 +17,7 @@ Import replaces the rectangle on the active layer. Any existing placement touche
 by that rectangle is removed whole. Short rows are padded with spaces using the
 default foreground/background. Undo restores replaced tiles and their metadata.
 File-defined one- or two-column footprints are preserved independently of brush
-size or **Force 1 × 1**. Background-colored spaces remain actual occupied tiles.
+size or **Paint all symbols at 1 × 1**. Background-colored spaces remain actual occupied tiles.
 
 Supported input:
 

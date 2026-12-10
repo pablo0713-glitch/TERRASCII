@@ -7,7 +7,7 @@ const legacyEditor = {
   renderSelection, pushUndo,
 };
 let tileWidth = 1, tileHeight = 1, tileBackground = '';
-let forceSingleCell = false;
+let forceSingleCell = true;
 function brushFootprint() { return forceSingleCell ? { width: 1, height: 1 } : { width: tileWidth, height: tileHeight }; }
 function setForceSingleCell(enabled) {
   forceSingleCell = !!enabled;
@@ -231,7 +231,7 @@ applySnapshot = function (snapshot) {
 };
 initLayers = function () {
   legacyEditor.initLayers(); tileWidth = 1; tileHeight = 1; tileBackground = '';
-  setForceSingleCell(false);
+  setForceSingleCell(true);
   refreshTileStyleSummary();
   undoStack.length = 0; redoStack.length = 0;
 };

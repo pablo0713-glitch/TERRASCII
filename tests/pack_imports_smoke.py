@@ -11,7 +11,7 @@ with sync_playwright() as p:
         page=context.new_page();errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto('http://127.0.0.1:3000'+path+'?ui=desktop',wait_until='domcontentloaded')
-        page.wait_for_selector('.cell')
+        page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         def ev(js):return page.evaluate(js)
         def upload(name,content):
             page.get_by_role('button',name='Import pack…',exact=True).click()
@@ -67,7 +67,7 @@ with sync_playwright() as p:
         assert ev('JSON.stringify(buildProjectJSON())')==before
         page.keyboard.press('Escape')
         # Autosave reload restores packs, palette entries and placed data.
-        ev('persistAutosave(false)');page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell')
+        ev('persistAutosave(false)');page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         assert ev('customLibraryPacks.length')==2
         assert ev("richTileAt(activeLayer(),0,1,2).glyph")=='林'
         ev('openSymbolReference()');page.locator('#library-pack').select_option('custom-japanese-forest')

@@ -55,4 +55,4 @@ cannot straddle maps. Undo restores the original tile and any replacements.
 
 Variable size means rectangular occupancy in integer grid cells. Copy/pasting a
 new glyph does not infer size from its Unicode code point. Set saved dimensions,
-use the temporary next-tile controls, or use the compact **Force 1×1** toggle.
+use the temporary next-tile controls, or use the compact **Paint all symbols at 1 × 1** toggle.

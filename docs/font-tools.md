@@ -50,7 +50,7 @@ width and ink bounds using the selected font and reduces oversized glyphs to fit
 their existing footprint. It does not enlarge glyphs or change occupancy. Turning
 it off uses the normal editor font size and can cause clipping.
 
-This complements **Force 1 × 1**: that brush option changes the footprint of new
+This complements **Paint all symbols at 1 × 1**: that brush option changes the footprint of new
 placements; font fitting adjusts drawing size within a placement. Combining marks
 and emoji sequences are still stored as whole graphemes. Font choice does not
 solve contextual joining across separate script tiles; text labels remain later work.

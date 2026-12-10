@@ -6,7 +6,7 @@ with sync_playwright() as p:
     for path,mobile in [('/',False),('/dist/TERRASCII.html',False),('/dist/TERRASCII.html',True)]:
         context=browser.new_context(viewport={'width':390 if mobile else 1440,'height':844 if mobile else 1000},is_mobile=mobile,has_touch=mobile)
         page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto('http://127.0.0.1:3000'+path+('?ui=mobile' if mobile else '?ui=desktop'));page.wait_for_selector('.cell')
+        page.goto('http://127.0.0.1:3000'+path+('?ui=mobile' if mobile else '?ui=desktop'));page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         def ev(js):return page.evaluate(js)
         ev('selectMap(0);openSymbolReference()');page.locator('#manual-unicode summary').click()
         page.locator('#manual-unicode-mode').select_option('codepoints');page.locator('#manual-unicode-input').fill('U+1F332');page.locator('#manual-unicode-name').fill('My evergreen');page.locator('#manual-unicode-width').fill('2')

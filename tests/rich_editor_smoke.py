@@ -11,7 +11,7 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto('http://127.0.0.1:3000'+path+'?ui=desktop',wait_until='domcontentloaded')
-        page.wait_for_selector('.cell')
+        page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         def ev(js): return page.evaluate(js)
         def click(r,c):
             page.locator(f'.cell[data-mi="0"][data-r="{r}"][data-c="{c}"]').click()
@@ -50,7 +50,7 @@ with sync_playwright() as p:
         ev('undo()'); assert count()==1
         # Per-placement metadata survives save/reload and a rectangular footprint.
         ev("richTileAt(activeLayer(),0,1,1).semantic={forest:'oak-hickory'};persistAutosave(false)")
-        page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell')
+        page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         assert ev("richTileAt(activeLayer(),0,1,2).semantic.forest")=='oak-hickory'
         assert ev('buildProjectJSON().version')==3
         # Save/load through the actual project-file input path.
@@ -103,7 +103,7 @@ with sync_playwright() as p:
         ev('undo()');assert count()==0
         # Complex graphemes stay whole through actual project serialization.
         ev("tileWidth=1;tileHeight=1;currentChar='👩‍🌾';setMode('paint')"); click(0,0)
-        ev('persistAutosave(false)');page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell')
+        ev('persistAutosave(false)');page.reload(wait_until='domcontentloaded');page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         assert ev("maps[0][0][0]")=='👩‍🌾'
         # Different layers do not lose the lower tile when a top cell covers it.
         ev("clearAll();tileWidth=2;tileHeight=1;currentChar='林';paintPlacement(0,1,1,{char:'林',color:'#ffffff'});setActiveLayer(2);activeLayer().visible=true;setEditorCell(0,1,2,'X');refreshMap(0)")
@@ -152,7 +152,7 @@ with sync_playwright() as p:
         context.close();outcomes.append(path)
     # Mobile controls and placement through a touch-configured browser.
     context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
-    page=context.new_page();page.goto('http://127.0.0.1:3000/?ui=mobile',wait_until='domcontentloaded')
+    page=context.new_page();page.goto('http://127.0.0.1:3000/?ui=mobile',wait_until='domcontentloaded');page.evaluate('setForceSingleCell(false)')
     page.locator('#tb-tools-btn').tap()
     page.get_by_role('button',name='Tile size & colors…',exact=True).last.tap()
     page.locator('#tile-glyph').fill('林');page.locator('#tile-width').fill('2')
