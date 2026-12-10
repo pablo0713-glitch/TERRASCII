@@ -1,71 +1,7 @@
 /* ════════════════════════════════════════════
    DEFAULTS
 ════════════════════════════════════════════ */
-const DEFAULT_CATEGORIES = [
-  { id: uid(), name: 'Water', color: '#5aaee8', symbols: [
-    { char: '~', name: 'Shallow water', color: '#6ec6f5' },
-    { char: '≈', name: 'Deep water',    color: '#1a4e8a' },
-    { char: '≋', name: 'Current',       color: '#2f78b8' },
-    { char: '∿', name: 'Stream',        color: '#7ab8e0' },
-    { char: '═', name: 'River (H)',     color: '#4a90c4' },
-    { char: '║', name: 'River (V)',     color: '#4a90c4' },
-    { char: '\\',name: 'Stream (\\)',   color: '#7ab8e0' },
-    { char: '/', name: 'Stream (/)',    color: '#7ab8e0' },
-    { char: '░', name: 'Marsh / mist',  color: '#6f9f9a' },
-  ]},
-  { id: uid(), name: 'Land', color: '#82c860', symbols: [
-    { char: '.', name: 'Grassland',     color: '#50e040' },
-    { char: ',', name: 'Scrub',         color: '#2a6630' },
-    { char: ';', name: 'Sparse scrub',  color: '#5c8a3a' },
-    { char: ':', name: 'Rough soil',    color: '#9a7a4a' },
-    { char: '·', name: 'Open plains',   color: '#c8a84a' },
-    { char: '"', name: 'Dry grass',     color: '#c4a86a' },
-    { char: '_', name: 'Flat ground',   color: '#8fcf70' },
-    { char: '-', name: 'Dry ground',    color: '#b88a4a' },
-    { char: '∴', name: 'Badlands',      color: '#c05830' },
-    { char: '≡', name: 'Swamp',         color: '#4a7858' },
-  ]},
-  { id: uid(), name: 'Elevation', color: '#c8b898', symbols: [
-    { char: '^', name: 'Hills',           color: '#8b6040' },
-    { char: 'n', name: 'Low hill',        color: '#9a704a' },
-    { char: 'm', name: 'Rolling hills',   color: '#a07850' },
-    { char: 'A', name: 'High ridge',      color: '#b8a080' },
-    { char: '▲', name: 'Mountain peak',   color: '#ddd8cc' },
-    { char: '▼', name: 'Basin / sink',    color: '#6f5438' },
-    { char: '#', name: 'Cliffs',          color: '#7a5030' },
-    { char: 'O', name: 'Boulder field',   color: '#9a9188' },
-    { char: 'o', name: 'Scattered stone', color: '#8a8078' },
-    { char: '█', name: 'Impassable rock', color: '#3a2418' },
-  ]},
-  { id: uid(), name: 'Vegetation', color: '#4ade78', symbols: [
-    { char: 'T', name: 'Large tree',       color: '#38a030' },
-    { char: 't', name: 'Small tree',       color: '#4caf38' },
-    { char: 'Y', name: 'Forked tree',      color: '#5a9f38' },
-    { char: '↑', name: 'Pine',             color: '#2a8828' },
-    { char: '♣', name: 'Broad canopy',     color: '#1a5c18' },
-    { char: '♠', name: 'Dark canopy',      color: '#123f18' },
-    { char: '♧', name: 'Pale canopy',      color: '#74b86c' },
-    { char: '*', name: 'Brush',            color: '#80c060' },
-    { char: '+', name: 'Thicket',          color: '#5fa044' },
-    { char: '%', name: 'Dense growth',     color: '#3c7a30' },
-    { char: '\'',name: 'Sprout',           color: '#9fe870' },
-    { char: '`', name: 'Seedling',         color: '#b8f080' },
-  ]},
-  { id: uid(), name: 'Features', color: '#f0b858', symbols: [
-    { char: '@', name: 'Landmark',          color: '#f0d070' },
-    { char: '⌂', name: 'Settlement',        color: '#e08830' },
-    { char: '†', name: 'Shrine / ruins',    color: '#c0a898' },
-    { char: 'x', name: 'Cave entrance',     color: '#9858b8' },
-    { char: '?', name: 'Point of interest', color: '#58b8d8' },
-    { char: '!', name: 'Hazard',            color: '#e05050' },
-    { char: '$', name: 'Resource',          color: '#f0d040' },
-    { char: '&', name: 'Cluster',           color: '#d0b870' },
-    { char: '¤', name: 'Relic',             color: '#c8b8f0' },
-  ]},
-  { id: uid(), name: 'Empty', color: '#505878', symbols: [
-    { char: ' ', name: 'Clear', color: '' },
-  ]},
-];
+const DEFAULT_CATEGORIES = TerrasciiDefaultPalette.create(TerrasciiSymbolPacks);
 
 /* ════════════════════════════════════════════
    STATE
@@ -527,7 +463,7 @@ function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
 /** Merges missing starter symbols into restored projects without overwriting custom palette entries. */
 function upgradeStarterPalettes() {
-  layers.forEach(layer => mergeMissingStarterSymbols(layer));
+  layers.filter(layer => layer.id !== 'terrain').forEach(layer => mergeMissingStarterSymbols(layer));
 }
 
 /** Adds any missing built-in symbols to a layer, preserving existing symbols by character. */
@@ -944,23 +880,19 @@ function renderBrushMix() {
   const toggleText = brushMixEnabled ? 'Mix on' : 'Mix off';
   const btn = document.getElementById('brush-mix-toggle');
   const sheetBtn = document.getElementById('sheet-brush-mix-toggle');
-  const panelBtn = document.getElementById('symbol-panel-brush-mix-toggle');
   const count = document.getElementById('brush-mix-count');
   const sheetCount = document.getElementById('sheet-brush-mix-count');
-  const panelCount = document.getElementById('symbol-panel-brush-mix-count');
   const list = document.getElementById('brush-mix-list');
 
-  [btn, sheetBtn, panelBtn].forEach(el => {
+  [btn, sheetBtn].forEach(el => {
     if (!el) return;
     el.textContent = toggleText;
     el.classList.toggle('active', brushMixEnabled);
   });
   if (count) count.textContent = countText;
   if (sheetCount) sheetCount.textContent = countText;
-  if (panelCount) panelCount.textContent = countText;
   renderBrushMixList(list, 'mode-btn');
   renderBrushMixList(document.getElementById('sheet-brush-mix-list'), 'tools-btn');
-  renderBrushMixList(document.getElementById('symbol-panel-brush-mix-list'), 'mode-btn');
 }
 
 /** Renders one brush mix weight editor list. */
@@ -1634,6 +1566,7 @@ function applyImportedPalette(categoriesIn) {
 function resetActivePaletteToDefault() {
   const layer = activeLayer();
   if (!layer) return;
+  pushUndo();
 
   layer.categories = defaultPaletteForLayerId(layer.id);
   brushMixEnabled = false;

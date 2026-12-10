@@ -93,3 +93,9 @@ validation remains unavailable under this environment's browser policy.
 The subsequent [symbol-library milestone](symbol-library.md) replaces the reference
 modal and adds bundled CP437 and geometry packs. Broader pack imports, font tooling,
 and ANSI interoperability follow.
+
+**Paint all symbols at 1 × 1** is enabled by default for new editor sessions and
+new projects. Turn it off to paint each symbol at its saved width and height.
+The toggle affects brush painting/fill, not saved defaults or existing placements.
+The Symbols panel and mobile symbol sheet have an **Edit palette…** link at the
+bottom for opening the Palette Builder.

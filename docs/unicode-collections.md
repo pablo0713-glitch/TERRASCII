@@ -50,7 +50,7 @@ Names and properties come from the installed Python **Unicode 15.0.0** database.
 
 CJK covers kana, Bopomofo, punctuation, enclosed/compatibility forms, and selected map-related Han characters. It does not include every Han ideograph. Latin includes extended precomposed letters and accents; connected text and decomposed sequences remain supported through labels and custom packs. Currency, numeric and mathematical selections include supplementary-plane symbols.
 
-New symbols default to two cells when Unicode East Asian Width is Wide or Fullwidth, and one otherwise. This is an editable occupancy default, not a guarantee of font metrics or terminal width. Existing ASCII, CP437, geometry, braille and sample IDs/defaults remain unchanged. Use saved tile settings or Force 1×1 to adjust occupancy.
+New symbols default to two cells when Unicode East Asian Width is Wide or Fullwidth, and one otherwise. This is an editable occupancy default, not a guarantee of font metrics or terminal width. Existing ASCII, CP437, geometry, braille and sample IDs/defaults remain unchanged. Use saved tile settings or Paint all symbols at 1 × 1 to adjust occupancy.
 
 The spacing collection includes real Unicode space characters and **visible control pictures** such as ␀. A control picture is a printable symbol, not its corresponding control byte. Space thumbnails use ␠ to make selection possible; painting/export retains the actual chosen space. Preview details identify blank-by-design spacing characters. Zero-width joiners, bidi controls, line separators and standalone combining marks are excluded as individual tiles. Text labels can contain shaping sequences where those characters have meaning.
 

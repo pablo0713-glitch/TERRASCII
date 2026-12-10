@@ -6,7 +6,7 @@ with sync_playwright() as p:
     for path,mobile in [('/',False),('/dist/TERRASCII.html',False),('/dist/TERRASCII.html',True)]:
         context=browser.new_context(viewport={'width':390 if mobile else 1440,'height':844 if mobile else 1000},is_mobile=mobile,has_touch=mobile)
         page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto('http://127.0.0.1:3000'+path+('?ui=mobile' if mobile else '?ui=desktop'));page.wait_for_selector('.cell')
+        page.goto('http://127.0.0.1:3000'+path+('?ui=mobile' if mobile else '?ui=desktop'));page.wait_for_selector('.cell');page.evaluate('setForceSingleCell(false)')
         def ev(code):return page.evaluate(code)
         ev('selectMap(0);openSymbolReference()')
         assert page.locator('#library-pack optgroup[label="Unicode categories"] option').count()==34

@@ -50,6 +50,12 @@ in that category; the same library symbol can still be used in another category.
 Both operations support undo/redo and project persistence. Normal library browsing
 continues to offer **Add to palette** and **Add & paint**.
 
+## Refreshed default terrain palette
+
+New projects use library-linked land textures, water marks, elevation shapes, plant
+glyphs, and site icons. See [the terrain palette guide](default-terrain-palette.md)
+for the full legend and how to adopt it in existing projects.
+
 ## Bundled collections
 
 The library now includes 34 additional Unicode categories, plus printable ASCII,
@@ -106,7 +112,7 @@ choose the symbol row's **Tile…** button to edit those defaults. Saving defaul
 selects that symbol for painting and is undoable. Changes affect future placements;
 existing placements keep their explicit footprints and styles.
 
-**Force 1 × 1** in the desktop Brush panel or mobile Tools sheet shrinks new
+**Paint all symbols at 1 × 1** in the desktop Brush panel or mobile Tools sheet shrinks new
 paint/fill placements to one cell, retaining colors. It stays enabled across palette
 selections; turning it off restores configured footprints. It does not resize
 existing tiles or change saved symbol defaults. This session brush override starts

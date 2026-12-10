@@ -3,7 +3,7 @@
 Weighted and Perlin terrain generation now place complete symbols with their saved
 width, height, foreground/background, and semantic defaults. Two symbols using the
 same character can have separate weights, bands, and forest metadata. Manual brush
-size, temporary tile overrides, and **Force 1 × 1** do not affect generation.
+size, temporary tile overrides, and **Paint all symbols at 1 × 1** do not affect generation.
 
 ## Try the forest example
 

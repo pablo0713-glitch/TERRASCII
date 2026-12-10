@@ -34,7 +34,7 @@ web fonts fall back to system fonts; project fonts can be imported and embedded.
   Import language-specific UTF-8 text or JSON symbol packs, or add custom Unicode
   by pasting a glyph or entering code points such as `U+1F332`.
 - Save symbol dimensions, foreground/background colors, fonts, and biome metadata.
-  Symbols occupy explicit rectangular cells; **Force 1×1** temporarily compacts them.
+  Symbols occupy explicit rectangular cells; **Paint all symbols at 1 × 1** temporarily compacts them.
 - Paint, erase, fill, mix weighted brushes, and copy/cut/paste complete tiles.
   **Edit placed tile…** moves, resizes, recolors, or changes fonts with collision checks.
 - Add **Text labels…** for names and connected scripts such as Arabic or Indic text.
@@ -54,6 +54,7 @@ browser storage is limited. See release notes for interchange limits and migrati
 
 - [Release, migration, validation and limits](docs/release-4.0.0.md)
 - [Unicode collections and character coverage](docs/unicode-collections.md)
+- [Default terrain palette](docs/default-terrain-palette.md)
 - [Symbol library and saved defaults](docs/symbol-library.md)
 - [Importing language-specific packs](docs/symbol-pack-imports.md)
 - [Labels, fonts, and placement editing](docs/scene-editing.md)

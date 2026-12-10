@@ -165,7 +165,8 @@
       </div>
 
       <button class="sbtn" onclick="openTileStyle()">Tile size &amp; colors…</button>
-      <label class="single-cell-toggle"><input type="checkbox" data-force-single-cell onchange="setForceSingleCell(this.checked)"> Force 1 × 1</label>
+      <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="brush-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
+      <p id="brush-single-cell-help" class="single-cell-help">Turn off to paint using each symbol’s saved width and height.</p>
       <button class="sbtn" onclick="openFontTools()">Map font…</button>
       <button class="sbtn" onclick="openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="openTextLabels()">Text labels…</button>
@@ -263,16 +264,8 @@
         ">·</span>
       </div>
     </div>
-    <div class="symbol-panel-mix">
-      <div class="symbol-panel-mix-row">
-        <span style="font-size:11px;color:var(--text2);width:68px;flex-shrink:0">Brush mix</span>
-        <button class="mode-btn" id="symbol-panel-brush-mix-toggle" onclick="toggleBrushMix()">Mix off</button>
-        <button class="mode-btn" onclick="clearBrushMix()">Clear</button>
-        <span id="symbol-panel-brush-mix-count" style="font-size:11px;color:var(--text2);font-family:var(--mono);flex:1">0 symbols</span>
-      </div>
-      <div id="symbol-panel-brush-mix-list" style="display:none;flex-direction:column;gap:4px"></div>
-    </div>
     <div class="symbol-panel-scroll" id="symbol-panel-palette" data-palette-host></div>
+    <div class="palette-footer"><button class="palette-edit-link" onclick="openPaletteEditor()">Edit palette…</button></div>
   </aside>
 
 </div>
@@ -844,6 +837,7 @@
     </div>
     <div id="sheet-brush-mix-list" style="display:none;flex-direction:column;gap:5px;padding:8px 16px;border-bottom:1px solid var(--border)"></div>
     <div class="sheet-body" id="sheet-palette-body"></div>
+    <div class="palette-footer"><button class="palette-edit-link" onclick="closeSheet('sheet-palette');openPaletteEditor()">Edit palette…</button></div>
   </div>
 </div>
 
@@ -860,7 +854,8 @@
 
       <button class="tools-btn" onclick="closeSheet('sheet-tools');openSymbolReference()">Symbol library</button>
       <button class="tools-btn" onclick="closeSheet('sheet-tools');openTileStyle()">Tile size &amp; colors…</button>
-      <label class="single-cell-toggle"><input type="checkbox" data-force-single-cell onchange="setForceSingleCell(this.checked)"> Force 1 × 1</label>
+      <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="mobile-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
+      <p id="mobile-single-cell-help" class="single-cell-help">Turn off to paint using each symbol’s saved width and height.</p>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openFontTools()">Map font…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openTextLabels()">Text labels…</button>
@@ -994,7 +989,7 @@
       <input id="tile-background" type="color" value="#23452d" aria-label="Background color">
     </div>
     <label>Font <select id="tile-pref-font" onchange="updateFontPreferenceField('tile-pref')"></select></label><input id="tile-pref-font-name" type="text" maxlength="120" placeholder="System font family" aria-label="Named font" hidden>
-    <p id="tile-style-help">Use one visible character, including a combined Unicode symbol. Colors and size apply to the next stroke. Palette selection loads that symbol’s saved defaults. The Force 1 × 1 brush toggle overrides dimensions while enabled.</p>
+    <p id="tile-style-help">Use one visible character, including a combined Unicode symbol. Colors and size apply to the next stroke. Palette selection loads that symbol’s saved defaults. Paint all symbols at 1 × 1 is enabled by default. Turn it off to use saved dimensions.</p>
     <div id="tile-style-error" role="alert"></div>
     <div class="modal-foot">
       <button class="sbtn" onclick="closeModal('modal-tile-style')">Cancel</button>
@@ -1110,6 +1105,7 @@
 <script src="src/ansi-codec.js"></script>
 <script src="src/terrain-planner.js"></script>
 <script src="src/route-planner.js"></script>
+<script src="src/default-palette.js"></script>
 <script src="src/editor.js"></script>
 <script src="src/rich-editor.js"></script>
 <script src="src/symbol-library.js"></script>
