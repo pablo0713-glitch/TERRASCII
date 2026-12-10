@@ -67,3 +67,12 @@ entry through its picker; see [the Symbol Library guide](symbol-library.md).
 Use **Metadata & POIs…** for typed data on cells/regions and semantic POI markers.
 Those overlays are independent of text labels and visual order; physical elevation
 is an explicit field. See [semantic generation](semantic-generation.md).
+
+## Show or hide text labels
+
+Use **Hide text labels / Show text labels** beside **Text labels…** in the desktop
+Brush panel or mobile Tools sheet. This toggles text annotations across all maps
+and remembers the view preference in this browser. Hidden labels remain editable,
+saved in project JSON and included in HTML/text exports under their existing rules.
+The toggle does not change layer visibility, metadata/POI overlays or undo history.
+Canvas screenshots follow the displayed view.

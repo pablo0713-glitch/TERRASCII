@@ -44,6 +44,7 @@ language/direction/font controls. Layer visibility controls both symbols and lab
 | `metadata-model.js` | Typed fields, templates, safe shorthand/legacy parsing, metadata layers, validation and provenance resolution |
 | `progression-model.js` | Monotonic key/visit reachability, conditional POI masks and physical prerequisite cut checks |
 | `semantic-planner.js` | Pure bounded POI placement, cost-aware connections, shortest-path constraints and network topology |
+| `selection-model.js`, `selection-tools.js` | Exact cell masks, interpolated gestures, set operations and rectangle compression for metadata; transient selection state |
 | `semantic-tools.js` | Layer/rule UI, protection, staged terrain, atomic preview/apply, v4 persistence and resolved game exports |
 | `scene-model.js`, `scene-tools.js` | Annotation validation/rendering/clipboard/export, font preferences, placement inspector |
 

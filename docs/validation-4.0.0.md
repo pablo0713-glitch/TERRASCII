@@ -6,11 +6,14 @@ Application version remains 4.0.0; ordinary projects use v3 and semantic project
 
 ## Current complete check run
 
-The final complete `node scripts/check.mjs --browser` run passed **75 model/codec
-tests and all 18 browser suites** against the finished implementation. Environment:
-Node 24, Python 3.12, headless system Chromium on Linux. The checker validates JS
-syntax, runs the pure tests, builds the portable HTML and checks embedded
-dependencies. Browser suites reported no JavaScript page errors.
+Current verification passed **79 model/codec tests and all 19 browser suites**.
+The model/build checks and browser run used `node scripts/check.mjs --browser`.
+The run stopped on an ambiguous Symbol Library test selector after the map tools
+introduced another “Clear selection” button. The selector was scoped to its dialog;
+that suite and the remaining terrain/Unicode suites then passed. Final exact-selection
+checks cover source/portable builds and desktop/touch interaction. Environment:
+Node 24, Python 3.12, headless system Chromium on Linux. Browser suites reported no
+JavaScript page errors.
 
 Coverage includes source/portable builds, desktop/mobile controls, JSON migration,
 save/load, undo/redo, footprint editing, annotations, per-symbol/local fonts, ANSI,
@@ -21,7 +24,9 @@ universal field/template/weighted editing, metadata/height regions, additional
 visual layers, v4 authoring, resolved game export, POI constraints, staged terrain
 and connected roads with atomic preview/apply, reusable keys, locked POIs,
 prerequisite visits, physical shortcut detection, stale-proof handling and
-selected-map progression dependency checks.
+selected-map progression dependency checks, exact rectangle/line/freehand
+selections, disconnected add/remove/toggle, and metadata assignment preserving holes
+and individual cells inside larger tiles.
 The worked semantic POI project was generated, validated, reopened and visually
 reviewed, including a blocked cliff band, woodland composition, ownership/elevation
 and entrance/shop/boss roads. Exported generation status remained validated after
@@ -44,6 +49,7 @@ were also verified through targeted browser checks during the session.
 - `tests/rich_editor_smoke.py`
 - `tests/route_tools_smoke.py`
 - `tests/scene_tools_smoke.py`
+- `tests/selection_tools_smoke.py`
 - `tests/semantic_tools_smoke.py`
 - `tests/symbol_fonts_smoke.py`
 - `tests/symbol_library_smoke.py`
@@ -57,8 +63,8 @@ and 32 labels, with the complete expanded library loaded. Current observations:
 
 | Build | Palette | Render | Save + validate | Load + render | JSON bytes |
 |---|---:|---:|---:|---:|---:|
-| `/` | 21 ms | 342 ms | 120 ms | 945 ms | 1,050,410 |
-| `/dist/TERRASCII.html` | 21 ms | 394 ms | 103 ms | 1193 ms | 1,050,410 |
+| `/` | 22 ms | 390 ms | 107 ms | 975 ms | 1,050,410 |
+| `/dist/TERRASCII.html` | 46 ms | 501 ms | 165 ms | 1599 ms | 1,050,410 |
 
 These are baseline editing workload observations on this machine, not timings
 for the bounded semantic solver. Semantic workflows are covered by the dedicated
@@ -99,3 +105,12 @@ fonts/browser; successful model validation does not guarantee every glyph is dra
 
 See [release and migration notes](release-4.0.0.md) and the
 [documentation index](README.md) for supported workflows and limits.
+
+## Text label visibility follow-up
+
+Targeted browser checks verified the show/hide annotation control beside the label
+editor on desktop and mobile, in source and portable builds. The browser preference
+survives reload and grid rebuilding, while project data, undo history and exported
+labels remain unchanged. The existing scene browser suite was rerun for annotations,
+fonts, placement transforms, clipboard and exports. This small view-only update did
+not require another complete regression run.

@@ -1,6 +1,20 @@
 /* Text annotations and direct placement transforms. Labels overlay the symbol grid. */
 const sceneOriginal={buildProjectJSON,applyProjectJSON,initLayers,initMaps,refreshMapComposite,buildGrid,buildPalette,renderPalEd,clearActiveMap,clearAll,captureRegion,selectionCut,execPaste,buildSelectedMapJSON,mapToHtmlLayer,mapToHtmlComposite,buildProjectTextExport,buildSelectedMapTextExport,expandedRegion,openTileStyle,openSymbolDefaults,applyTileStyle,selectPaletteSymbol,pickBrushSymbol,refreshFontRendering,prepareAnsiExport,layerTileHasData};
 let editedLabelId=null,editingTile=null,brushFontOverride=null;
+let textLabelsVisible=true;
+try{textLabelsVisible=localStorage.getItem('terrascii-text-labels-visible')!=='false';}catch(_){}
+function syncTextLabelVisibility(){
+ document.body.classList.toggle('hide-text-labels',!textLabelsVisible);
+ for(const button of document.querySelectorAll('[data-toggle-text-labels]')){
+  button.textContent=textLabelsVisible?'Hide text labels':'Show text labels';
+  button.setAttribute('aria-pressed',String(!textLabelsVisible));
+ }
+}
+function toggleTextLabels(){
+ textLabelsVisible=!textLabelsVisible;syncTextLabelVisibility();
+ try{localStorage.setItem('terrascii-text-labels-visible',String(textLabelsVisible));}catch(_){}
+}
+
 function sceneBounds(){return {width:TILE_W,height:TILE_H,maps:GRID_COLS*GRID_ROWS};}
 function labelList(layer=activeLayer()){return layer.labels||(layer.labels=[]);}
 function fontPreferenceControls(prefix,value=''){
@@ -89,3 +103,5 @@ function applyPlacementTransform(){try{
  pushUndo();if(original.raw)setEditorCell(original.map,original.y,original.x,' ');else removeRichTile(activeLayer(),original);for(let y=updated.y;y<updated.y+updated.height;y++)for(let x=updated.x;x<updated.x+updated.width;x++)setEditorCell(updated.map,y,x,' ');insertRichTile(activeLayer(),updated);selectMap(updated.map);for(let mi=0;mi<GRID_COLS*GRID_ROWS;mi++)refreshMap(mi);scheduleAutosave();closeModal('modal-placement-inspector');return true;
  }catch(error){document.getElementById('placement-error').textContent=error.message;return false;}}
 document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;for(const id of ['modal-text-labels','modal-placement-inspector'])if(document.getElementById(id).classList.contains('open')){event.preventDefault();event.stopImmediatePropagation();closeModal(id);return;}},true);
+
+syncTextLabelVisibility();

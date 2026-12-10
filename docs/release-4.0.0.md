@@ -118,7 +118,7 @@ explicitly allowed and replace incompatible cell projections only when selected.
 
 ## Validation and practical limits
 
-The current session validation passed **75 model/codec tests and 18 browser suites**
+The current session validation passed **79 model/codec tests and 19 browser suites**
 using source/portable builds and desktop/mobile cases. Coverage includes the new
 Unicode/manual-entry and palette workflows alongside migration, fonts, labels,
 generation, universal metadata, additional layers, POI constraints, keys/locks,
@@ -144,3 +144,14 @@ Direct `file://` automation was blocked by this environment's browser policy, so
 portable behavior was verified over localhost with external requests blocked as
 well as normal local serving. Direct file opening still needs a manual check in
 the target browser; browser storage/download behavior varies by file-origin policy.
+
+## Precise metadata selection update
+
+Rectangle, line and freehand tools now build exact cell selections. Add/remove/toggle
+actions and Shift/Ctrl-or-Cmd/Alt modifiers combine disconnected cells, with shared
+controls for touch. Metadata template/value assignment preserves holes and individual
+cells inside larger tiles, compresses cells into ordinary regions, and applies as one
+undoable change. No project schema change is needed. Coordinate fields still support
+explicit rectangles. See [selection workflow](semantic-generation.md#layers-and-metadata-on-cells).
+Irregular visual copy/cut is explicitly refused; rectangle clipboard behavior retains
+complete tiles and labels.
