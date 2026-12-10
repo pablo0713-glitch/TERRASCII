@@ -41,7 +41,7 @@ language/direction/font controls. Layer visibility controls both symbols and lab
 | `ansi-codec.js`, `ansi-tools.js` | SGR parsing/encoding, CP437 interchange, previews, strict/lossy projections |
 | `terrain-planner.js`, `terrain-generation.js` | Seeded whole-footprint packing, regions, protected cells and portable presets |
 | `route-planner.js`, `route-tools.js` | Pure lattice A* routes, topology merge, connected pieces and staged lake transactions |
-| `metadata-model.js` | Typed fields, templates, safe shorthand/legacy parsing, metadata layers, validation and provenance resolution |
+| `metadata-model.js` | Typed fields/templates, cell-owner validation, strict single assignments, rectangle subtraction/replacement, safe shorthand and resolution |
 | `progression-model.js` | Monotonic key/visit reachability, conditional POI masks and physical prerequisite cut checks |
 | `semantic-planner.js` | Pure bounded POI placement, cost-aware connections, shortest-path constraints and network topology |
 | `selection-model.js`, `selection-tools.js` | World-coordinate cell masks, cross-sector interpolated gestures, set operations and sector-local rectangle compression for metadata; transient selection state |
@@ -108,15 +108,22 @@ recompute neighbors automatically.
 ## Semantic rules and generation
 
 Normal projects remain v3. Activating semantic data or additional visual layers
-emits v4 with root `semantic` configuration version 1, or version 2 for progression. Legacy v1/v2/v3 inputs still
+emits v4. Root semantic configuration v3 stores cell assignments with explicit
+`tilemapLayerId` ownership; basic/progression-only configurations retain versions 1/2. Legacy v1/v2/v3 inputs still
 load; v4 retains typed fields/templates, data layers/regions, POIs, connections,
 settings and generation summaries. Missing/invalid references and structured values
 reject before loading. Selected-map export filters/rebases semantic targets.
 
 Visual composition uses `compositingLayers()` rather than fixed array indices.
 Starter array positions remain compatible; added layers have stable IDs/order and
-are not augmented with starter symbols on load. Metadata layers resolve by priority
-independently of overlay visibility. Height is numeric metadata, not visual order.
+are not augmented with starter symbols on load. Every cell has one metadata
+assignment per tilemap layer across all metadata types, including disabled types.
+Assignments carry `tilemapLayerId`. Replacement subtracts targeted rectangles from
+old records, inserts the new assignment and validates the detached result before
+mutation. Type changes require explicit inline confirmation; cancellation has no
+history/data effect. Imports reject overlapping assignments and unknown owner IDs.
+Selected-layer inspection is separate from combined tilemap-order resolution.
+Overlay visibility remains independent of data inclusion. Height is numeric metadata.
 
 Symbol and placement values, enabled regions and POIs feed a typed resolver with
 provenance. Shorthand parses JSON values, never code; legacy weights map through a
@@ -140,7 +147,8 @@ visits. Conditional POI footprints remain blocked until prerequisites hold. Phys
 checks remove a prerequisite footprint and reject a target reachable without it.
 The solver shares the path-search budget, reports unreachable/deadlocked goals and
 keeps the existing atomic preview/apply semantics. Game exports with progression
-use format version 2 and include conditions, ports, movement and current proof status;
+use format version 3 when cell assignments are present, with metadata type/owner
+records, conditions, ports, movement and current proof status;
 static navigation fields alone do not implement runtime locks. See
 [progression](docs/progression.md).
 

@@ -79,10 +79,12 @@ placement define the terrain the current validator uses.
 
 ## Persistence and game integration
 
-Authoring project format stays v4. Progression data uses **semantic configuration
-v2**; configuration v1 remains readable. The resolved game export becomes
-`terrascii-game-map` **version 2** when configuration v2 is used. Older semantic
-builds reject configuration v2 rather than generate while ignoring locks.
+Authoring project format stays v4. Cell assignments use **semantic configuration
+v3**, including their tilemap owner; the worked progression example and its resolved
+game export use version 3. Basic/progression-only configurations without cell
+assignments can still use versions 1/2. Imports enforce the one-assignment-per-cell
+rule and reject overlapping assignments within a tilemap layer. Older builds reject
+configuration v3 rather than ignore ownership or gameplay conditions.
 
 Game exports include starting inventory/movement, grants/requirements/visit rules,
 physical-check flags, POI footprints/ports, and the progression report. Static
@@ -106,6 +108,6 @@ python3 tests/progression_tools_smoke.py
 ```
 
 Coverage includes key-before-lock waves, prerequisite cycles, self-locked keys,
-starting inventory, port-specific pickup, physical bypasses, config-v2 persistence,
+starting inventory, port-specific pickup, physical bypasses, config-v3 persistence,
 undo/redo, safe failure, game export and desktop/mobile source/portable interaction.
 See [semantic generation](semantic-generation.md) and [validation](validation-4.0.0.md).

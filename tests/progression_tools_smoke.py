@@ -8,14 +8,14 @@ with sync_playwright() as p:
         page.goto('http://127.0.0.1:3000'+path+('?ui=mobile' if mobile else '?ui=desktop'));page.wait_for_selector('.cell')
         def ev(js):return page.evaluate(js)
         ev('selectMap(0);openSemanticWorkbench("generate")');assert ev('loadSemanticProgressionDemo()');ev('setSemanticTab("generate")')
-        assert ev('semanticState.version')==2
+        assert ev('semanticState.version')==3
         assert page.locator('#sem-progression-enabled').is_checked()
         ev('setSemanticTab("pois")');page.locator('#sem-poi-choice').select_option('demo-gate');page.locator('#sem-poi-port-x').fill('0');page.locator('#sem-poi-port-y').fill('0');assert ev('saveSemanticPOI()');ev('setSemanticTab("generate")')
         before=ev('JSON.stringify(buildProjectJSON())');assert ev('previewSemanticGeneration()');assert ev('JSON.stringify(buildProjectJSON())')==before
         proof=ev('semanticPreview.result.progression');assert proof['validated'];assert len(proof['physicalChecks'])==1
         events={e['poiId']:e for e in proof['events']};assert events['demo-key']['wave']<events['demo-gate']['wave']<events['demo-boss']['wave']
         assert ev('applySemanticGeneration()');assert ev('semanticState.lastGeneration.progression.validated')
-        game=ev('buildSemanticGameExport()');assert game['generation']['progression']['current'];assert game['progression']['enabled'];assert game['version']==2
+        game=ev('buildSemanticGameExport()');assert game['generation']['progression']['current'];assert game['progression']['enabled'];assert game['version']==3
         assert next(p for p in game['pois'] if p['id']=='demo-gate')['requiresKeys']==['silver-key'];assert next(p for p in game['pois'] if p['id']=='demo-gate')['port']=={'x':0,'y':0}
         ev('undo()');assert ev('semanticState.lastGeneration===undefined');ev('redo()');assert ev('semanticState.lastGeneration.progression.validated')
         saved=ev('buildProjectExportJSON()');assert page.evaluate('(p)=>applyProjectJSON(p)',saved)
@@ -38,5 +38,5 @@ with sync_playwright() as p:
         assert ev("(()=>{try{buildSelectedMapJSON();return false;}catch(e){return e.message.includes('key source');}})()")
         assert not errors,errors
         if mobile:assert ev('document.documentElement.scrollWidth<=innerWidth')
-        print(json.dumps({'path':path,'mobile':mobile,'checks':'key-before-lock, physical prerequisites, config-v2/export, save/load/history, deadlock/bypass rejection and atomic failure','errors':errors}));page.close()
+        print(json.dumps({'path':path,'mobile':mobile,'checks':'key-before-lock, physical prerequisites, config-v3/export, save/load/history, deadlock/bypass rejection and atomic failure','errors':errors}));page.close()
     browser.close()
