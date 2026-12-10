@@ -118,7 +118,7 @@ explicitly allowed and replace incompatible cell projections only when selected.
 
 ## Validation and practical limits
 
-The current session validation passed **79 model/codec tests and 19 browser suites**
+The current session validation passed **82 model/codec tests and 20 browser suites**
 using source/portable builds and desktop/mobile cases. Coverage includes the new
 Unicode/manual-entry and palette workflows alongside migration, fonts, labels,
 generation, universal metadata, additional layers, POI constraints, keys/locks,
@@ -155,3 +155,12 @@ undoable change. No project schema change is needed. Coordinate fields still sup
 explicit rectangles. See [selection workflow](semantic-generation.md#layers-and-metadata-on-cells).
 Irregular visual copy/cut is explicitly refused; rectangle clipboard behavior retains
 complete tiles and labels.
+
+## Cross-sector selection update
+
+Rectangle, line and freehand selections now operate across the world grid. Additive
+strokes retain disconnected cells in other sectors. Metadata forms show sector
+index lists, split the exact selection into sector-local regions, and apply the batch
+as one undoable edit. The inspector lists every selected sector. POIs and visual
+clipboard operations retain single-sector constraints. See the
+[selection workflow](semantic-generation.md#layers-and-metadata-on-cells).

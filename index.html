@@ -168,8 +168,9 @@
 <label>Selection shape <select data-selection-shape onchange="setSelectionShape(this.value)"><option value="rectangle">Rectangle</option><option value="line">Line</option><option value="freehand">Freehand / cells</option></select></label>
 <label>Selection action <select data-selection-operation onchange="setSelectionOperation(this.value)"><option value="replace">Replace</option><option value="add">Add</option><option value="remove">Remove</option><option value="toggle">Toggle</option></select></label>
 <span data-selection-count role="status">0 cells selected</span>
+<button class="sbtn" onclick="inspectMapDataSelection()">Inspect selected cell data…</button>
 <button class="sbtn" onclick="clearSelection()">Clear selection</button>
-<p>In Select mode: Shift adds · Ctrl/Cmd toggles · Alt removes. Freehand joins cells as you drag. Selections stay within one map.</p>
+<p>In Select mode: Shift adds · Ctrl/Cmd toggles · Alt removes. Freehand joins cells as you drag. Drag across sectors, or add cells in other sectors.</p>
 </div>
       <button class="sbtn" onclick="openTileStyle()">Tile size &amp; colors…</button>
       <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="brush-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
@@ -178,7 +179,6 @@
       <button class="sbtn" onclick="openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="openSemanticWorkbench()">Metadata &amp; POIs…</button>
 <button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
-<button class="sbtn" onclick="inspectMapDataSelection()">Inspect selected cell data…</button>
 <div data-sem-overlay-legend class="semantic-overlay-legend" role="status"></div>
       <button class="sbtn" onclick="openTextLabels()">Text labels…</button>
       <button class="sbtn" data-toggle-text-labels aria-pressed="false" title="Show or hide text annotations on the canvas. Labels remain saved and included in exports." onclick="toggleTextLabels()">Hide text labels</button>
@@ -872,7 +872,6 @@
       <button class="sbtn" onclick="closeSheet('sheet-tools');openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openSemanticWorkbench()">Metadata &amp; POIs…</button>
 <button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
-<button class="sbtn" onclick="closeSheet('sheet-tools');inspectMapDataSelection()">Inspect selected cell data…</button>
 <div data-sem-overlay-legend class="semantic-overlay-legend" role="status"></div>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openTextLabels()">Text labels…</button>
       <button class="sbtn" data-toggle-text-labels aria-pressed="false" title="Show or hide text annotations on the canvas. Labels remain saved and included in exports." onclick="toggleTextLabels()">Hide text labels</button>
@@ -906,8 +905,9 @@
 <label>Selection shape <select data-selection-shape onchange="setSelectionShape(this.value)"><option value="rectangle">Rectangle</option><option value="line">Line</option><option value="freehand">Freehand / cells</option></select></label>
 <label>Selection action <select data-selection-operation onchange="setSelectionOperation(this.value)"><option value="replace">Replace</option><option value="add">Add</option><option value="remove">Remove</option><option value="toggle">Toggle</option></select></label>
 <span data-selection-count role="status">0 cells selected</span>
+<button class="sbtn" onclick="closeSheet('sheet-tools');inspectMapDataSelection()">Inspect selected cell data…</button>
 <button class="sbtn" onclick="clearSelection()">Clear selection</button>
-<p>In Select mode: Shift adds · Ctrl/Cmd toggles · Alt removes. Freehand joins cells as you drag. Selections stay within one map.</p>
+<p>In Select mode: Shift adds · Ctrl/Cmd toggles · Alt removes. Freehand joins cells as you drag. Drag across sectors, or add cells in other sectors.</p>
 </div>
       <!-- Copy / Cut / Paste -->
       <div class="tools-row">
@@ -1150,9 +1150,9 @@
  </section>
  <section data-sem-pane="regions" hidden>
   <h3>Attach data to selected cells, tiles or rectangles</h3><label>Edit region <select id="sem-region-choice" onchange="loadSemanticRegion()"></select></label><label>Name <input id="sem-region-name" value="Cell data"></label><label>Metadata layer <select id="sem-region-layer"></select></label>
-  <button class="sbtn" onclick="useSemanticSelection('sem-region')">Use current selection / tile</button><p id="sem-region-selection-status" role="status"></p>
+  <button class="sbtn" onclick="useSemanticSelection('sem-region')">Use current selection / tile</button><p id="sem-region-selection-status" role="status"></p><button class="sbtn" onclick="useSemanticRectangleTarget()">Use a single rectangle instead</button>
 <div class="semantic-grid"><label>Map index<input id="sem-region-map" type="number" step="1" value="0"></label><label>Column<input id="sem-region-x" type="number" step="1" value="0"></label><label>Row<input id="sem-region-y" type="number" step="1" value="0"></label><label>Width<input id="sem-region-width" type="number" step="1" value="1"></label><label>Height<input id="sem-region-height" type="number" step="1" value="1"></label></div>
-  <label>Templates (select any) <select id="sem-region-templates" multiple size="4"></select></label><div id="sem-region-values"></div>
+  <label>Templates (select any) <select id="sem-region-templates" multiple size="4" onchange="refreshSemanticRegionDefaults()"></select></label><p>Fields show the selected templates’ values, or field defaults where unspecified. Editing a value enables its override. Uncheck the override to inherit again; existing explicit overrides stay in place when changing templates.</p><div id="sem-region-values"></div>
   <label>Optional shorthand <textarea id="sem-region-syntax" rows="3" placeholder='Border | ownership.faction="North"; movement.cost=2'></textarea></label><button class="sbtn" onclick="parseSemanticForm('sem-region')">Preview shorthand in fields</button>
   <div data-sem-feedback role="status" aria-live="polite"></div><p>Save applies shorthand automatically. Checked field overrides take precedence over shorthand and templates.</p><button class="sbtn" onclick="saveSemanticRegion()">Save cell / region data</button><button class="sbtn red" onclick="deleteSemanticRegion()">Delete region</button>
  </section>
