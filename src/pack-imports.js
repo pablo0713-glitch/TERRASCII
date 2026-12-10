@@ -10,10 +10,7 @@ function rebuildLibraryCatalog(preferredPack) {
   for (const id of librarySelection) if (!libraryById.has(id)) librarySelection.delete(id);
   if (libraryFocus) libraryFocus = libraryById.get(libraryFocus.id) || null;
   const select = document.getElementById('library-pack'), previous = preferredPack || select.value;
-  select.replaceChildren();
-  for (const [value, label] of [['all','All packs'], ...symbolLibraryPacks.map(pack => [pack.id, pack.name])]) {
-    const option = document.createElement('option'); option.value = value; option.textContent = label; select.appendChild(option);
-  }
+  populateLibraryPacks(select);
   select.value = symbolLibraryPacks.some(pack => pack.id === previous) ? previous : 'all';
   if (document.getElementById('modal-symbol-ref').classList.contains('open')) renderSymbolLibrary(true);
   updatePackActions();
@@ -135,3 +132,44 @@ document.addEventListener('keydown', event => {
     event.preventDefault(); event.stopImmediatePropagation(); closeModal('modal-pack-import');
   }
 }, true);
+
+
+function readManualUnicode() {
+  const glyph = TerrasciiPackIO.parseUnicode(document.getElementById('manual-unicode-input').value, document.getElementById('manual-unicode-mode').value);
+  const supplied = document.getElementById('manual-unicode-name').value.trim();
+  const known = librarySymbols.find(symbol => symbol.glyph === glyph);
+  const name = supplied || known?.name || 'Unicode ' + symbolCodepoints({glyph});
+  const symbol = {id:'u-'+Array.from(glyph,c=>c.codePointAt(0).toString(16)).join('-'),glyph,name,
+    width:Number(document.getElementById('manual-unicode-width').value),height:Number(document.getElementById('manual-unicode-height').value)};
+  TerrasciiPackIO.normalize({format:'terrascii-symbol-pack',version:1,id:'manual-unicode',name:'Manual Unicode',symbols:[symbol]});
+  return symbol;
+}
+function previewManualUnicode() {
+  const host=document.getElementById('manual-unicode-preview'),report=document.getElementById('manual-unicode-report'),save=document.getElementById('manual-unicode-save');
+  host.replaceChildren();save.disabled=true;
+  try {
+    const symbol=readManualUnicode();host.textContent=/^\s+$/u.test(symbol.glyph)?'␠':symbol.glyph;
+    host.style.fontFamily=activeMapFontStack();host.style.color=document.getElementById('library-foreground').value;
+    report.textContent=`${symbol.name} · ${symbolCodepoints(symbol)} · ${symbol.width} × ${symbol.height}${/^\s+$/u.test(symbol.glyph)?' · spacing character (blank by design)':''}`;
+    save.disabled=false;
+  } catch(error) {report.textContent=error.message;}
+}
+function saveManualUnicode() {
+  try {
+    const symbol=readManualUnicode(),id='custom-manual-unicode';
+    const existing=customLibraryPacks.find(pack=>pack.id===id);
+    const data=existing?TerrasciiPackIO.toJSON(existing):{format:'terrascii-symbol-pack',version:1,id:'manual-unicode',name:'Manual Unicode',description:'Characters entered directly by typing, pasting, or Unicode code points.',symbols:[]};
+    const duplicate=data.symbols.find(entry=>entry.glyph===symbol.glyph);
+    if(!duplicate)data.symbols.push(symbol);
+    const prepared=TerrasciiPackIO.normalize(data);
+    const next=customLibraryPacks.filter(pack=>pack.id!==id).concat(prepared);
+    validateProjectPacks(next.map(pack=>TerrasciiPackIO.toJSON(pack)));
+    if(!duplicate){pushUndo();customLibraryPacks=next;rebuildLibraryCatalog(id);scheduleAutosave();}
+    else {document.getElementById('library-pack').value=id;}
+    const chosen=(duplicate?existing:prepared).symbols.find(entry=>entry.glyph===symbol.glyph);
+    librarySelection.clear();librarySelection.add(chosen.id);libraryFocus=libraryById.get(chosen.id);
+    document.getElementById('library-search').value='';renderSymbolLibrary(true);
+    document.getElementById('manual-unicode-report').textContent=(duplicate?'Already saved; selected existing entry.':'Saved and selected in Manual Unicode.')+' Use the library action below to add it.';
+    return true;
+  }catch(error){document.getElementById('manual-unicode-report').textContent=error.message;return false;}
+}

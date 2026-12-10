@@ -28,6 +28,24 @@
     model.symbol({ id: 'check', glyph });
     return glyph;
   }
+  function parseUnicode(value, mode = 'character') {
+    if (typeof value !== 'string' || value.length > 512) throw new Error('Use one symbol or a short code-point sequence');
+    let glyph = value;
+    if (mode === 'codepoints') {
+      const tokens = value.trim().split(/[\s,]+/u);
+      if (!value.trim() || tokens.length > 32) throw new Error('Enter code points such as U+1F332 or U+0065 U+0301');
+      const points = tokens.map(token => {
+        const match = /^(?:U\+|0x)?([0-9a-f]{1,6})$/i.exec(token);
+        if (!match) throw new Error('Use hexadecimal code points, separated by spaces or commas');
+        const point = parseInt(match[1],16);
+        if (point > 0x10ffff || point >= 0xd800 && point <= 0xdfff) throw new Error('Code points must be Unicode scalars (not surrogates)');
+        return point;
+      });
+      glyph = String.fromCodePoint(...points);
+    } else if (mode !== 'character') throw new Error('Unknown Unicode input mode');
+    if (/\p{Cs}/u.test(glyph)) throw new Error('Use a complete Unicode character, not an isolated surrogate');
+    return printable(glyph);
+  }
   function decodeUTF8(bytes) {
     if (bytes.byteLength > MAX_BYTES) throw new Error('Pack files must be at most 5 MiB');
     try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
@@ -105,6 +123,6 @@
         return result;
       }) };
   }
-  const api = Object.freeze({ MAX_BYTES, MAX_SYMBOLS, decodeUTF8, normalize, parseJSON, parseText, toJSON });
+  const api = Object.freeze({ MAX_BYTES, MAX_SYMBOLS, parseUnicode, decodeUTF8, normalize, parseJSON, parseText, toJSON });
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TerrasciiPackIO = api;
 })(globalThis);

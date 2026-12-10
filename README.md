@@ -29,8 +29,10 @@ web fonts fall back to system fonts; project fonts can be imported and embedded.
 ## Character and map tools
 
 - Browse the **Symbol library** from Symbols. Search ASCII, CP437 display positions,
-  box drawing, blocks, shading, arrows, and Unicode examples by name or code point.
-  Import language-specific UTF-8 text or JSON symbol packs.
+  box drawing, blocks, shading, and 35 substantial Unicode graphical categories by
+  name or code point, with over 15,000 entries and 11,000 distinct characters.
+  Import language-specific UTF-8 text or JSON symbol packs, or add custom Unicode
+  by pasting a glyph or entering code points such as `U+1F332`.
 - Save symbol dimensions, foreground/background colors, fonts, and biome metadata.
   Symbols occupy explicit rectangular cells; **Force 1×1** temporarily compacts them.
 - Paint, erase, fill, mix weighted brushes, and copy/cut/paste complete tiles.
@@ -51,6 +53,7 @@ browser storage is limited. See release notes for interchange limits and migrati
 ## Guides
 
 - [Release, migration, validation and limits](docs/release-4.0.0.md)
+- [Unicode collections and character coverage](docs/unicode-collections.md)
 - [Symbol library and saved defaults](docs/symbol-library.md)
 - [Importing language-specific packs](docs/symbol-pack-imports.md)
 - [Labels, fonts, and placement editing](docs/scene-editing.md)

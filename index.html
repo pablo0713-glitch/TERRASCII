@@ -314,7 +314,7 @@
 <!-- Symbol library viewer -->
 <div class="modal-bg" id="modal-symbol-ref">
   <div class="modal library-modal" role="dialog" aria-modal="true" aria-labelledby="symbol-library-title">
-    <div class="modal-hdr"><h2 id="symbol-library-title">Symbol library</h2><button class="modal-x" aria-label="Close symbol library" onclick="closeModal('modal-symbol-ref')">✕</button></div>
+    <div class="modal-hdr"><h2 id="symbol-library-title">Symbol library</h2><button class="modal-x" aria-label="Close symbol library" onclick="closeSymbolLibrary()">✕</button></div>
     <div class="modal-body">
       <div class="library-pack-actions">
         <button class="sbtn" onclick="openFontTools()">Map font…</button>
@@ -322,8 +322,20 @@
         <button class="sbtn" id="library-export-pack" onclick="exportLibraryPack()">Export pack JSON</button>
         <button class="sbtn" id="library-remove-pack" onclick="removeLibraryPack()">Remove imported pack</button>
       </div>
+      <details id="manual-unicode" class="manual-unicode">
+        <summary>Add custom Unicode…</summary>
+        <label>Input type <select id="manual-unicode-mode" onchange="previewManualUnicode()"><option value="character">Type or paste a character</option><option value="codepoints">Enter hexadecimal code points</option></select></label>
+        <label>Character or code <input id="manual-unicode-input" type="text" maxlength="512" placeholder="🌲 or U+1F332" oninput="previewManualUnicode()" autocomplete="off" spellcheck="false"></label>
+        <p>In code-point mode, use U+1F332, 0x1F332, or 1F332. Combine code points with spaces: U+0065 U+0301 makes é. Enter one complete symbol per entry.</p>
+        <label>Name (optional) <input id="manual-unicode-name" type="text" maxlength="200" oninput="previewManualUnicode()"></label>
+        <div class="manual-unicode-size"><label>Width <input id="manual-unicode-width" type="number" min="1" max="64" value="1" oninput="previewManualUnicode()"></label><label>Height <input id="manual-unicode-height" type="number" min="1" max="64" value="1" oninput="previewManualUnicode()"></label></div>
+        <div id="manual-unicode-preview" aria-label="Custom Unicode preview"></div>
+        <p id="manual-unicode-report" role="status" aria-live="polite">Type a character or switch to code-point mode to preview it.</p>
+        <button id="manual-unicode-save" class="sbtn" disabled onclick="saveManualUnicode()">Save to library</button>
+        <p>Saved entries appear in Manual Unicode. Use the library action below to add the selected entry to your palette or category.</p>
+      </details>
       <div class="library-filters">
-        <label>Pack <select id="library-pack" onchange="renderSymbolLibrary(true)"></select></label>
+        <label>Collection <select id="library-pack" onchange="renderSymbolLibrary(true)"></select></label>
         <label>Search <input id="library-search" type="search" placeholder="Name, symbol, U+2500, byte 179…" oninput="renderSymbolLibrary(true)"></label>
       </div>
       <p id="library-description"></p>
