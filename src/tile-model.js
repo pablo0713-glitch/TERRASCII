@@ -136,7 +136,7 @@
     for (const layer of project.layers) { occupancy(layer, boundsOf(project), project.symbols); scene.labels(layer.labels, boundsOf(project)); }
     if(project.version===4&&!project.semantic)throw new Error('Missing semantic project');
     if(project.version===4){const ids=new Set();for(const layer of project.layers){if(typeof layer.id!=='string'||!layer.id||ids.has(layer.id))throw new Error('Invalid or duplicate visual layer ID');ids.add(layer.id);if(layer.order!==undefined&&(!Number.isInteger(layer.order)||Math.abs(layer.order)>100000))throw new Error('Invalid visual layer order');}}
-    if(project.version===4||project.semantic){const state=metadata.normalize(project.semantic,boundsOf(project));for(const def of Object.values(project.symbols))if(def.semantic?.values)metadata.values(def.semantic.values,state.fields);for(const layer of project.layers)for(const tile of layer.placements)if(tile.semantic?.values)metadata.values(tile.semantic.values,state.fields);}
+    if(project.version===4||project.semantic){const state=metadata.normalize(project.semantic,{...boundsOf(project),tilemapLayerIds:project.layers.map(l=>l.id)});for(const def of Object.values(project.symbols))if(def.semantic?.values)metadata.values(def.semantic.values,state.fields);for(const layer of project.layers)for(const tile of layer.placements)if(tile.semantic?.values)metadata.values(tile.semantic.values,state.fields);}
     return project;
   }
   function serialize(project) { return JSON.stringify(validate(project)); }

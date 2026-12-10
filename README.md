@@ -7,7 +7,8 @@ other semantic metadata for downstream games and narrative tools.
 
 Use the desktop interface or mobile tools. Terrain, underground, and structures
 start as three independently editable visual layers. Add visual layers and
-metadata/height layers through **Metadata & POIs…**.
+cell metadata through **Metadata & POIs…**. Each tilemap-layer cell has one
+assignment; different cells can use different metadata types.
 
 ## Run
 
@@ -67,7 +68,10 @@ example. Preview, inspect the proposed locations/roads, then apply as one undoab
 operation. Optional weighted/Perlin terrain staging joins the same transaction.
 
 Define typed fields, weighted distributions and templates, attach data to cells or
-regions on additional data layers, and set fixed/required/optional POIs. Connections
+regions on the selected tilemap layer, and set fixed/required/optional POIs.
+Assigning another metadata type replaces existing data on those cells after confirmation.
+Other tilemap layers remain independent. Inspect and edit assignments by selecting
+their tilemap layer; a separate resolved view combines layers. Connections
 can be pairs, ordered itineraries or networks. Metadata defines blocked cells and
 travel costs; rules check reachability, footprint clearance and shortest-path distance.
 Generic shorthand such as `Owner | ownership.faction="North"; movement.cost=2`

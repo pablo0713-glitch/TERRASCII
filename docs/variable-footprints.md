@@ -34,7 +34,8 @@ mix controls remain in the symbol sheet.
   controls on desktop and mobile.
   Rectangle copy/cut expands to complete intersecting tiles and labels within one
   sector; irregular or multi-sector copy/cut is refused. Paste preserves rich data and rejects map-edge overflow.
-  See [metadata selection](semantic-generation.md#layers-and-metadata-on-cells).
+  Metadata replacement/erase targets exact cells on the selected tilemap layer,
+  preserving other layers and the visual glyphs. See [metadata selection](semantic-generation.md#layers-and-metadata-on-cells).
 - Fill captures the connected region, resolves covered cells to owners, and places
   only complete fitting footprints; remainders stay unchanged.
 - Background-colored blank tiles occupy cells and cover lower layers. Composition

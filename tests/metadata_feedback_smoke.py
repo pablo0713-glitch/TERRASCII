@@ -9,7 +9,7 @@ with sync_playwright() as p:
   def ev(s):return page.evaluate(s)
   ev("selectMap(0);sel=TerrasciiSelection.bounds(['0,0','2,2','2,3'],0);renderSelection();openSemanticWorkbench('regions');useSemanticSelection('sem-region')")
   page.get_by_role('button',name='Save cell / region data',exact=True).click()
-  assert 'Choose a metadata layer first' in page.locator('[data-sem-feedback]').inner_text();assert ev('semanticState.layers.length')==0
+  assert 'Choose a metadata type first' in page.locator('[data-sem-feedback]').inner_text();assert ev('semanticState.layers.length')==0
   page.wait_for_function("()=>{const r=document.querySelector('[data-sem-feedback]').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}")
   ev("setSemanticTab('layers')");page.locator('#sem-layer-name').fill('Movement data');assert ev('saveSemanticLayer()')
   ev("setSemanticTab('regions');useSemanticSelection('sem-region')");page.locator('#sem-region-templates').select_option('rough')

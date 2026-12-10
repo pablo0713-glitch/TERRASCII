@@ -6,9 +6,9 @@ Application version remains 4.0.0; ordinary projects use v3 and semantic project
 
 ## Current complete check run
 
-The complete `node scripts/check.mjs --browser` run passed **82 model/codec tests
-and all 20 browser suites**. Final focused cross-sector checks were repeated after
-navigation and synthetic-release test refinements. Environment: Node 24, Python 3.12,
+The complete `node scripts/check.mjs --browser` run passed **91 model/codec tests
+and all 21 browser suites**. Final focused cell-metadata, selection and feedback
+checks were repeated after inspector navigation refinements. Environment: Node 24, Python 3.12,
 headless system Chromium on Linux. Browser suites reported no JavaScript page errors.
 
 Coverage includes source/portable builds, desktop/mobile controls, JSON migration,
@@ -34,6 +34,7 @@ were also verified through targeted browser checks during the session.
 
 - `tests/ansi_tools_smoke.py`
 - `tests/browser_smoke.py`
+- `tests/cell_metadata_smoke.py`
 - `tests/compact_tiles_smoke.py`
 - `tests/default_palette_smoke.py`
 - `tests/font_tools_smoke.py`
@@ -60,8 +61,8 @@ and 32 labels, with the complete expanded library loaded. Current observations:
 
 | Build | Palette | Render | Save + validate | Load + render | JSON bytes |
 |---|---:|---:|---:|---:|---:|
-| `/` | 20 ms | 298 ms | 93 ms | 872 ms | 1,050,410 |
-| `/dist/TERRASCII.html` | 21 ms | 324 ms | 96 ms | 692 ms | 1,050,410 |
+| `/` | 22 ms | 300 ms | 98 ms | 804 ms | 1,050,410 |
+| `/dist/TERRASCII.html` | 21 ms | 304 ms | 96 ms | 822 ms | 1,050,410 |
 
 These are baseline editing workload observations on this machine, not timings
 for the bounded semantic solver. Semantic workflows are covered by the dedicated
@@ -121,7 +122,7 @@ and invalid-shorthand errors, keep feedback visible after scrolling, save pendin
 shorthand with typed overrides, preserve irregular gaps, and identify saved data
 through the legend, cell hover and explicit overlay state. Both failed-save cases
 verify unchanged data/history. Saved irregular overlays were visually reviewed
-after closing the form and clearing selection. There are now 20 browser suites in
+after closing the form and clearing selection. At that checkpoint there were 20 browser suites in
 the inventory; this follow-up reran the four affected suites rather than every suite.
 
 ## Template-derived region fields and selection inspector placement
@@ -145,3 +146,17 @@ clicks across sectors, selection preservation during sector activation/mobile pa
 inspector sector lists, single-rectangle fallback and safe clipboard/POI refusal.
 Multi-sector metadata retains the existing project schema and applies in one undo
 action; transient selections clear on project load.
+
+## Per-cell metadata ownership and replacement confirmation
+
+New model cases verify rectangle subtraction, complete type/value replacement,
+neighbor preservation, independent tilemap owners, disabled-type replacement,
+cross-sector edits, erasing, moving assignments, unique split IDs, owner-reference
+validation, overlap rejection and confirmation counts. Browser cases cover the
+selected-layer picker, direct cell/region editing, selected/combined inspection,
+confirmation/cancellation with unchanged data/history, pending-confirmation
+invalidation, undo/reload and v3 game exports. Selected-map exports retain only
+the selected tilemap layer's assignments. Both worked semantic examples were
+updated with explicit owners, regenerated, reopened and validated. The confirmation
+and inspector were visually reviewed. Inspector navigation was then refined and
+the three affected suites passed again across source/portable desktop/mobile.

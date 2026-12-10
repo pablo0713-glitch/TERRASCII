@@ -1585,3 +1585,11 @@ body.hide-text-labels .map-label-host { visibility:hidden; }
 [data-sem-feedback]:not(:empty) {scroll-margin-block:12px;padding:10px;margin:8px 0;border:1px solid var(--accent);color:var(--accent);overflow-wrap:anywhere;}
 [data-sem-feedback].error {border-color:#ff9090;color:#ff9090;}
 .semantic-overlay-legend {font-size:11px;line-height:1.5;color:var(--text2);display:grid;gap:5px;overflow-wrap:anywhere;}
+
+.semantic-owner-picker {padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;}
+.semantic-assignment-card {border:1px solid var(--border2);padding:10px;margin:8px 0;overflow-wrap:anywhere;}
+.semantic-assignment-card .sbtn {margin:4px 6px 0 0;}
+#sem-inspect-values {overflow-x:auto;}
+#sem-inspect-values td {padding:6px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere;}
+
+.semantic-replacement-confirm {border:1px solid #e4b46a;padding:12px;margin:8px 0;color:#e4b46a;scroll-margin-block:12px;}

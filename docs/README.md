@@ -21,7 +21,8 @@ The release notes distinguish the initial packaged checkpoint from later updates
   reachability proofs and shortcut detection.
 
 - [Universal metadata and semantic generation](semantic-generation.md): typed fields,
-  extra layers, POIs, staged terrain, roads and constraints.
+  per-cell tilemap ownership, confirmed replacement, layer-scoped editing, POIs,
+  staged terrain, roads and constraints.
 
 - [Variable footprints](variable-footprints.md): default compact painting, larger
   tiles, selection, clipboard, hover names and palette access.

@@ -74,15 +74,16 @@
     {id:'rough',name:'Difficult terrain',values:{'movement.cost':4}}
   ],layers:[],pois:[],connections:[],settings:{seed:42,attempts:20,blockedField:'navigation.blocked',costField:'movement.cost',protectedField:'generation.protected',elevationField:'terrain.elevation',legacyField:'ecology.trees'}};}
   function normalize(input=defaults(),area){
-    safe(input,0,24);const state=copy(object(input,'semantic project'));if(![1,2].includes(state.version)||typeof state.enabled!=='boolean')fail('Invalid semantic project version');state.fields=fields(state.fields);const ids=new Set();
+    safe(input,0,24);const state=copy(object(input,'semantic project'));if(![1,2,3].includes(state.version)||typeof state.enabled!=='boolean')fail('Invalid semantic project version');state.fields=fields(state.fields);const ids=new Set();
     const identity=(item,kind)=>{text(item.id,kind+' ID',120);if(ids.has(kind+':'+item.id))fail('Duplicate '+kind+' ID');ids.add(kind+':'+item.id);item.name=item.name||item.id;text(item.name,kind+' name');};
     for(const [name,max]of [['templates',256],['layers',64],['pois',256],['connections',256]])if(!Array.isArray(state[name])||state[name].length>max)fail('Too many or invalid '+name);
     for(const template of state.templates){identity(template,'template');template.values=values(template.values,state.fields);}
     const tids=new Set(state.templates.map(t=>t.id));
     const payload=item=>{item.values=values(item.values||{},state.fields);if(!Array.isArray(item.templateIds||[])||(item.templateIds||[]).some(id=>!tids.has(id)))fail('Unknown metadata template');item.templateIds=item.templateIds||[];};
     let regions=0;for(const layer of state.layers){identity(layer,'metadata layer');if(!['metadata','height'].includes(layer.kind)||typeof layer.enabled!=='boolean'||typeof layer.visible!=='boolean')fail('Invalid metadata layer');integer(layer.priority,-100000,100000,'layer priority');if(!Array.isArray(layer.regions)||(regions+=layer.regions.length)>10000)fail('Too many metadata regions');if(!/^#[\da-f]{6}$/i.test(layer.color||''))fail('Invalid layer color');
-      for(const region of layer.regions){identity(region,'region');rect(region,area);payload(region);}
+      for(const region of layer.regions){identity(region,'region');rect(region,area);payload(region);if(region.templateIds.length>1)fail('Use one template preset per cell metadata assignment');region.tilemapLayerId=region.tilemapLayerId||'terrain';text(region.tilemapLayerId,'tilemap layer ID',120);if(area.tilemapLayerIds&&!area.tilemapLayerIds.includes(region.tilemapLayerId))fail('Unknown tilemap layer '+region.tilemapLayerId);}
     }
+    validateAssignments(state);if(regions)state.version=3;
     for(const poi of state.pois){identity(poi,'POI');rect(poi,area);if(!['fixed','required','optional'].includes(poi.mode))fail('Invalid POI placement mode');if(!['any','north','south','east','west'].includes(poi.edge||'any'))fail('Invalid boundary constraint');poi.edge=poi.edge||'any';payload(poi);
       if(poi.allowed)rect(poi.allowed,area);if(poi.position)rect({...poi,...poi.position},area);
       if(poi.port){integer(poi.port.x,0,poi.width-1,'port column');integer(poi.port.y,0,poi.height-1,'port row');if(poi.port.x!==0&&poi.port.y!==0&&poi.port.x!==poi.width-1&&poi.port.y!==poi.height-1)fail('POI port must be a boundary cell');}
@@ -98,7 +99,7 @@
     if(state.progression!==undefined){const config=object(state.progression,'progression rules');if(typeof config.enabled!=='boolean'||!['cardinal','diagonal'].includes(config.movement))fail('Invalid progression rules');tokens(config.goalPoiIds,'progression goals',120);tokens(config.initialKeys,'starting keys');config.initialKeys.forEach(k=>allKeys.add(k));
       if(config.enabled&&(!pids.has(config.startPoiId)||!config.goalPoiIds.length||config.goalPoiIds.some(id=>!pids.has(id))))fail('Progression requires a placed start and known goals');if(config.enabled||config.initialKeys.length)gated=true;
     }
-    if(allKeys.size>64)fail('Use at most 64 distinct progression keys');if(gated)state.version=2;
+    if(allKeys.size>64)fail('Use at most 64 distinct progression keys');if(gated)state.version=Math.max(state.version,2);
     object(state.settings,'semantic settings');integer(state.settings.seed,-2147483648,2147483647,'seed');integer(state.settings.attempts,1,100,'attempts');
     for(const [setting,type]of [['blockedField','boolean'],['costField','number'],['protectedField','boolean'],['elevationField','number'],['legacyField','weighted']])if(!state.fields.some(f=>f.key===state.settings[setting]&&f.type===type))fail('Select a '+type+' field for '+setting);
     if(!state.enabled&&(state.layers.length||state.pois.length||state.connections.length))fail('Enable semantic data before adding layers, POIs or connections');
@@ -120,6 +121,21 @@
   }
   function overlap(a,b){return a.map===b.map&&a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;}
   function covers(region,map,x,y){return region.map===map&&x>=region.x&&y>=region.y&&x<region.x+region.width&&y<region.y+region.height;}
-  function regionSources(state,map,x,y){return state.layers.filter(l=>l.enabled).sort((a,b)=>a.priority-b.priority).flatMap(layer=>layer.regions.filter(r=>covers(r,map,x,y)).flatMap(r=>sourcesFor(r,state).map(s=>({...s,name:layer.name+' / '+s.name}))));}
-  const api={copy,key,fields,fieldValue,values,parse,defaults,normalize,sourcesFor,resolve,rect,overlap,covers,regionSources};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TerrasciiMetadata=api;
+  function regionSources(state,map,x,y,tilemapLayerId){return state.layers.filter(l=>l.enabled).sort((a,b)=>a.priority-b.priority).flatMap(layer=>layer.regions.filter(r=>covers(r,map,x,y)&&(!tilemapLayerId||(r.tilemapLayerId||'terrain')===tilemapLayerId)).flatMap(r=>sourcesFor(r,state).map(s=>({...s,name:layer.name+' / '+s.name}))));}
+  function validateAssignments(state){const groups=new Map();for(const layer of state.layers)for(const region of layer.regions){const key=(region.tilemapLayerId||'terrain')+':'+region.map;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(region);}for(const records of groups.values()){let active=[];for(const region of records.sort((a,b)=>a.x-b.x)){active=active.filter(r=>r.x+r.width>region.x);if(active.some(r=>overlap(r,region)))fail('A cell can have only one metadata assignment per tilemap layer: '+(region.tilemapLayerId||'terrain')+', sector '+region.map);active.push(region);}}}
+  function subtractRect(region,cut){if(!overlap(region,cut))return [region];const x=Math.max(region.x,cut.x),y=Math.max(region.y,cut.y),right=Math.min(region.x+region.width,cut.x+cut.width),bottom=Math.min(region.y+region.height,cut.y+cut.height),out=[];
+    const add=(x,y,width,height)=>{if(width>0&&height>0)out.push({...region,x,y,width,height});};
+    add(region.x,region.y,region.width,y-region.y);add(region.x,bottom,region.width,region.y+region.height-bottom);add(region.x,y,x-region.x,bottom-y);add(right,y,region.x+region.width-right,bottom-y);return out;
+  }
+  function assignmentConflicts(state,tilemapLayerId,metadataLayerId,rectangles){let cells=0;const types=new Set();for(const type of state.layers)if(type.id!==metadataLayerId)for(const region of type.regions)if((region.tilemapLayerId||'terrain')===tilemapLayerId)for(const rect of rectangles)if(overlap(region,rect)){cells+=(Math.min(region.x+region.width,rect.x+rect.width)-Math.max(region.x,rect.x))*(Math.min(region.y+region.height,rect.y+rect.height)-Math.max(region.y,rect.y));types.add(type.name);}return {cells,types:[...types]};}
+  function replaceAssignments(input,tilemapLayerId,metadataLayerId,newRegions,eraseRects=[]){
+    const state=copy(input),target=state.layers.find(l=>l.id===metadataLayerId);if(newRegions.length&&!target)fail('Choose a metadata type first');
+    const cuts=[...newRegions,...eraseRects],byMap=new Map();for(const rect of cuts){if(!byMap.has(rect.map))byMap.set(rect.map,[]);byMap.get(rect.map).push(rect);}
+    const replacingIds=new Set(newRegions.map(r=>r.id)),used=new Set(state.layers.flatMap(l=>l.regions.map(r=>r.id)).concat([...replacingIds]));let serial=0,budget=0;
+    const fresh=base=>{let id;do{id=base.slice(0,85)+'-part-'+(++serial);}while(used.has(id));used.add(id);return id;};
+    for(const layer of state.layers){const out=[];for(const region of layer.regions){if((region.tilemapLayerId||'terrain')!==tilemapLayerId){out.push(region);continue;}if(replacingIds.has(region.id))continue;let pieces=[region];for(const cut of byMap.get(region.map)||[]){const remaining=[];for(const piece of pieces){if(++budget>2000000)fail('Metadata replacement search budget exhausted');remaining.push(...subtractRect(piece,cut));}pieces=remaining;}pieces.forEach((piece,index)=>out.push({...piece,id:index?fresh(region.id):region.id}));}layer.regions=out;}
+    if(target)target.regions.push(...newRegions.map(r=>({...copy(r),tilemapLayerId})));validateAssignments(state);return state;
+  }
+
+  const api={copy,key,fields,fieldValue,values,parse,defaults,normalize,sourcesFor,resolve,rect,overlap,covers,regionSources,subtractRect,replaceAssignments,validateAssignments,assignmentConflicts};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TerrasciiMetadata=api;
 })(globalThis);

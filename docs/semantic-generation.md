@@ -22,7 +22,9 @@ For a richer map, open
 [semantic-poi-world.project.json](../examples/semantic-poi-world.project.json) using
 Open. It includes a cliff obstacle, costly woodland with oak/pine composition,
 ownership and elevation layers, a fixed entrance, required shop/boss, and generated
-roads. The example was generated and reopened successfully; it is a full project,
+roads. World/forest assignments belong to Terrain, ownership to Structures, and
+elevation to Underground. Select those tilemap layers to inspect their data.
+The example was generated and reopened successfully; it is a full project,
 not a rules-only JSON file.
 
 ## User-defined fields and templates
@@ -53,7 +55,7 @@ Templates group field values and can be applied to regions and POIs. The inspect
 provides typed inputs and weighted-item rows. In Cell / region data, selecting a
 template immediately fills inherited fields with its values, including protection,
 traversal cost and weighted distributions. Unspecified fields show their field
-defaults. Multiple templates follow the same ordered merge rules as saved metadata.
+defaults. Cell assignments use one template preset; POIs can still compose templates.
 
 Editing a value enables its explicit override; existing overrides remain when
 switching templates. Unchecking an override immediately restores the inherited
@@ -89,85 +91,82 @@ weighted field's distribution rules.
 
 ## Layers and metadata on cells
 
-**Layers** manages the three starter visual layers plus additional visual layers.
+**Layers** manages the three starter tilemap layers plus additional tilemap layers.
 Add a layer, optionally copy the active palette, rename it, change its stacking
-order, or delete an added layer. Starter layers remain present for compatibility.
-Visual order affects composition; it does not imply physical elevation.
+order, or delete an added layer. Each cell on each tilemap layer has **at most one
+metadata assignment**. Different cells on the same tilemap layer can use different
+metadata types. The same coordinates on another tilemap layer have an independent
+assignment. A whole tilemap layer is not restricted to a single metadata type.
 
-Metadata/height layers have independent names, priorities, enabled state, overlay
-visibility and colors. **Enabled** affects effective values/generation; **Show
-overlay** affects inspection only. Height layers store numeric elevation through
-fields and show region outlines; they do not create 3D surfaces or automatic stairs.
+Metadata/height **types** provide names, colors and enabled/overlay controls. They
+are reusable across cells and tilemap layers. Height values remain ordinary numeric
+metadata; they do not create 3D surfaces or automatic stairs. A cell assignment has
+one type, an optional single template preset, and explicit values. Regions are a
+compact way to store cells sharing that assignment, not independently overlapping
+layers of data within a tilemap layer.
 
-In **Cell / region data**, choose a data layer, templates and overrides. In Select
-mode, choose **Rectangle**, **Line**, or **Freehand / cells** in the Brush panel
-(desktop) or Tools sheet (mobile). Click individual cells or drag a shape. Use the
-**Add**, **Remove**, or **Toggle** action to combine disconnected strokes. Keyboard
-modifiers override the action for one gesture: **Shift** adds, **Ctrl/Cmd** toggles,
-and **Alt** removes. Drag shapes across sector boundaries, or use additive gestures
-on cells in other sectors. Activating another sector or navigating with mobile Pan
-mode preserves the selection while Select mode is active. Selection counts list every
-included sector. Gestures use
-the logical world grid; visual gaps between sectors do not add cells. Escape or
-**Clear selection** clears the selection.
+Choose **Tilemap layer to inspect and edit** at the top of the workbench, or select
+a layer in the normal layer panel. **Cell / region data** shows this target layer
+and lists its regions only. Choose a metadata type and template preset, then edit
+values. Template values appear as inherited defaults; editing enables an override,
+and unchecking an override restores inheritance.
 
-Choose **Use current selection / tile** in the metadata form. The cell count
-confirms the exact selection has been captured. Saving applies the selected templates
-and explicit values to those cells only, including individual cells inside larger
-visual tiles. Unselected gaps are preserved. The selection becomes compact rectangular
-regions in the selected data layer, split at sector boundaries and saved together as
-one undoable edit. Each region retains its own sector index and local coordinates.
-For multi-sector selections, **Map index** shows a read-only list such as
-`0, 1, 3, 4`; shared coordinate fields are disabled because each sector has different
-local bounds. **Use a single rectangle instead** switches back to editable numeric
-coordinates. Existing
-regions remain in place; the new regions participate in ordinary priority/merge rules.
-They can be inspected/edited individually afterward. The existing 10,000-region limit
-still applies, and an oversized batch fails without changing data.
+In Select mode, choose **Rectangle**, **Line**, or **Freehand / cells** in the Brush
+panel or mobile Tools sheet. **Add**, **Remove**, and **Toggle** combine disconnected
+strokes; Shift adds, Ctrl/Cmd toggles, and Alt removes. Shapes and additive strokes
+can cross sector boundaries. Activating another sector or using mobile Pan preserves
+the selection while Select mode is active. Gestures use the logical world grid;
+visual gaps between sectors do not add cells. Escape or **Clear selection** clears
+it. Loading a project clears transient selections.
 
-Changing coordinate fields switches the form back to one rectangle. Editing an
-existing region also uses its rectangle; capturing a selection creates new regions.
-With no selection, **Use current selection / tile** retains whole-tile targeting.
-POIs require one rectangular footprint within a single sector, so irregular or
-multi-sector selections are rejected there.
-Selections are transient and are not saved as project data; assigned metadata is.
-Loading another project clears the transient selection.
-The cell inspector reports the total selection count and sector list, and inspects
-its first selected cell,
-so a gap at the bounding corner is never mistaken for a selected cell.
+Choose **Use current selection / tile** to capture the exact cells. Multi-sector
+selections display a read-only sector-index list; shared coordinate fields are
+disabled because local bounds differ. **Use a single rectangle instead** restores
+editable numeric coordinates. With no selection, the capture button can target a
+whole visual tile. POIs and visual copy/cut still require a single-sector rectangle.
 
-Visual copy/cut/paste retains complete-tile and label behavior for rectangles.
-Irregular or multi-sector copy/cut is refused with an explanation instead of
-including unselected cells. Use a rectangle within one sector for visual clipboard
-operations. Metadata selection never expands to visual tile boundaries.
+### Replace, confirm, erase and edit
 
-Resolution order is:
+Saving replaces the complete previous assignment on the targeted cells of the
+selected tilemap layer. It does not accumulate regions or retain fields from the
+previous metadata type. Neighboring cells, gaps and other tilemap layers remain
+unchanged. Old regions are split around the replacement as needed, with all changes
+saved in one undo action. The 10,000-region and existing configuration limits apply;
+invalid or oversized changes fail without partially saving.
 
-1. Field defaults.
-2. Visible visual layers in display order: symbol defaults, then placement values.
-3. Enabled data layers in increasing priority; regions in their stored order,
-   template values before explicit region overrides.
-4. Fixed or applied POI values, template values before explicit overrides.
+When another metadata type already occupies targeted cells, an inline confirmation
+names the old/new types, target tilemap layer and affected-cell count. Choose
+**Replace metadata** or **Cancel replacement**. Nothing changes before confirmation;
+cancellation leaves data/history intact. Editing the form invalidates its pending
+confirmation. First assignments and ordinary edits within the same type save directly.
 
-Each field chooses override, numeric addition, list union, or conflicting-value
-error. Weighted distributions use explicit override/error policies, never automatic
-addition or normalization. **Inspect current selection / cell** shows effective
-values and their contributing sources. **Hide / Show map data overlays** is available beside Metadata & POIs on desktop
-and mobile, and inside the workbench. Its label and pressed state identify the
-current view. The map-side legend lists saved-region counts, layer colors, template
-names, and hidden/disabled layer status. Saved regions have tinted fills and outlines;
-hover a cell for its saved region/template identities, or choose **Inspect selected
-cell data…** above **Clear selection** in the desktop/mobile selection controls for
-effective values and provenance. Turning overlays off changes the
-view only. A layer's **Show overlay** and **Include data** remain independent.
+The assignment card identifies the metadata type, template and explicit overrides
+at the first selected cell. **Edit this cell** edits only that location, even when
+it belongs to a larger region. **Edit entire region** deliberately edits all cells
+in that stored rectangle. **Erase metadata on target cells** removes assignments
+only from the targeted cells on the selected tilemap layer. **Delete entire region**
+removes the selected stored region. Undo/redo applies to each completed operation.
 
-Save results and validation errors appear beside the region save button and in a
-persistent report above the scrolling form. A successful save selects the first
-saved region for inspection. With an irregular selection, all compressed regions
-are saved together; the confirmation reports the exact selected-cell and region
-counts. Missing metadata layers, malformed shorthand and invalid values produce
-visible errors without partially saving. Hidden overlays or disabled layers are
-explicitly called out after saving.
+### Inspection and resolution
+
+**Inspect selected cell data…**, above **Clear selection**, defaults to the selected
+tilemap layer. It shows that cell's assignment card, readable values and sources,
+and JSON with the owner layer identity and assignment. Values use field defaults,
+that layer's symbol/placement values, then its enabled assignment's template and
+explicit values. A disabled type remains listed but does not contribute values.
+
+**Resolved all tilemap layers** is a separate combined view. In tilemap stacking
+order, it includes visible symbol/placement values and enabled cell assignments;
+fixed/applied POI values follow. Enabled cell metadata contributes even if the visual
+layer is hidden; type **Include data** controls that contribution. Field policies
+can override, add numbers, union lists or report conflicts across tilemap layers.
+Such resolution never creates multiple cell assignments within one tilemap layer.
+
+**Hide / Show map data overlays** changes the view only. Overlays, hover identities
+and the legend follow the selected tilemap layer, so editing another layer reveals
+its own assignments at the same coordinates. Type overlay visibility and data
+inclusion remain independent. Save confirmations/errors remain above the scrolling
+form and beside its save button; hidden overlays and disabled types are called out.
 
 ## Fixed, required and optional POIs
 
@@ -242,19 +241,23 @@ export. Overlay compilation allows 2,000,000 covered-cell associations.
 
 Ordinary projects without these features continue saving schema v3. Activating
 semantic data or additional visual layers saves **v4**, with a root `semantic`
-configuration. Its configuration version is 1 for basic semantic rules and 2
-when keys/progression are used. The advanced **Project rules
+configuration. Cell assignments use configuration version **3**, with a
+`tilemapLayerId` on every stored region. Basic rules without cell assignments can
+still use version 1, and progression-only rules version 2. The advanced **Project rules
 JSON** tab edits that semantic object, not an entire project.
 
 v1/v2/v3 projects still load. v4 preserves fields, templates, data layers/regions,
 POIs, connection requirements, settings and generation reports, along with existing
 palettes, fonts, labels, forest metadata and visual placements. Added visual layers
 are not populated with starter defaults on reload. Selected-map JSON filters/rebases
-regions and POIs and keeps only connections whose POIs remain in that map. Older
+regions to the active tilemap layer and selected sector, rebases POIs, and keeps
+only connections whose POIs remain in that sector. Imported metadata must satisfy
+the one-assignment rule; conflicting overlaps and unknown owner layers are rejected. Older
 editors cannot read v4; legacy export rejects semantic projects rather than losing data.
 
-**Export resolved game JSON** outputs `terrascii-game-map` version 1 for basic
-semantic data, or version 2 for progression: field definitions,
+**Export resolved game JSON** outputs `terrascii-game-map` version **3** for cell
+assignments, including `metadataTypes` and each region’s tilemap owner; versions 1
+and 2 remain for basic/progression-only data without cell assignments. It includes: field definitions,
 effective per-cell values, placed/unresolved POI status and positions, connections,
 and generation summaries. `visualLayers` carries expanded placement glyphs, styles,
 original symbol metadata and route topology, so an engine can reconstruct the map
@@ -296,8 +299,8 @@ scope below. These features work together in the source editor and portable buil
 | Requested outcome | Delivered workflow |
 |---|---|
 | User-defined meaning beyond forests | Typed fields, weighted distributions, templates and safe shorthand |
-| Layer data on one or many cells | Independent metadata/height layers, overlapping rectangles and cell provenance |
-| Expand beyond three layers | Additional visual layers with explicit order, separate from data priority |
+| Layer data on one or many cells | One assignment per cell per tilemap layer, reusable types, exact replacement and provenance |
+| Expand beyond three layers | Additional tilemap layers with independently editable cell metadata |
 | Place entrances, shops, bosses or other roles | Fixed, required and optional POIs with footprints, ports and constraints |
 | Connect two or more locations | Pair, ordered and network connections; visible roads or reachability checks |
 | Enforce semantic progression | Reusable keys, prerequisite visits and optional physical shortcut checks |

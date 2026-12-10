@@ -5736,7 +5736,7 @@
       "categories": [],
       "placements": [
         {
-          "id": "tile-98cc3afb-da44-463c-8c9e-5915ee06ba6b",
+          "id": "tile-073b922c-c639-4567-ba54-33932caa2e11",
           "map": 0,
           "x": 2,
           "y": 1,
@@ -5761,7 +5761,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-1c68fc96-a372-4983-9f08-95e4d729ddfd",
+          "id": "tile-4997ad0d-aec4-4b72-8934-a0831ff69294",
           "map": 0,
           "x": 3,
           "y": 1,
@@ -5787,7 +5787,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-994e8756-e2b5-4240-a7b4-b90fbd320729",
+          "id": "tile-fba24fda-4d90-40ba-a4cc-3a4fcd9eb41a",
           "map": 0,
           "x": 4,
           "y": 1,
@@ -5813,7 +5813,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-0f08e9be-74d2-4691-a9cf-5ae9e6f20566",
+          "id": "tile-2f91abcb-b0f6-4bfa-9eb0-76735691a978",
           "map": 0,
           "x": 5,
           "y": 1,
@@ -5839,7 +5839,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-b05f4a2b-f766-4a67-84c4-9b306a6cd7aa",
+          "id": "tile-d03bf155-5f4d-4547-b652-667a0b10321b",
           "map": 0,
           "x": 6,
           "y": 1,
@@ -5865,7 +5865,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-56293045-898b-4202-b051-e801d1765b14",
+          "id": "tile-889c699a-d2de-4316-b978-c8a2cc8f799a",
           "map": 0,
           "x": 7,
           "y": 1,
@@ -5891,7 +5891,7 @@
           "symbolId": "symbol-2f2f5c43"
         },
         {
-          "id": "tile-b6c68669-3886-4342-b329-c903cfdda3ec",
+          "id": "tile-4f864ef6-1a34-448f-b846-71166fd10f74",
           "map": 0,
           "x": 7,
           "y": 2,
@@ -5917,7 +5917,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-0778dc45-3937-497a-b330-11fbe53e36d1",
+          "id": "tile-1574463b-852f-4d9d-a70a-131578f1181e",
           "map": 0,
           "x": 7,
           "y": 3,
@@ -5943,7 +5943,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-2246b2dd-a650-4d80-9484-921f60a310d3",
+          "id": "tile-5ccadda5-3e80-4bbd-a4c4-4af28b7026d3",
           "map": 0,
           "x": 7,
           "y": 4,
@@ -5969,7 +5969,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-93d60fe9-82c6-451c-bfb4-334cdcdc7b54",
+          "id": "tile-e9c21cff-0edb-4769-b094-ab94810da3c2",
           "map": 0,
           "x": 7,
           "y": 5,
@@ -5995,7 +5995,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-bec520a9-930f-4506-a0eb-887b69755309",
+          "id": "tile-431dc130-7e15-4e52-99b7-6c96dc1b2310",
           "map": 0,
           "x": 7,
           "y": 6,
@@ -6021,7 +6021,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-6a709112-f111-4d16-be71-b313f5dd451b",
+          "id": "tile-34e39e1a-4ae5-41f6-92c5-3ccbbd51dab6",
           "map": 0,
           "x": 7,
           "y": 7,
@@ -6047,7 +6047,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-b718cb5c-1c52-4948-9be7-a1814c8611ab",
+          "id": "tile-3a41518a-5da0-40eb-a569-3d40586652b0",
           "map": 0,
           "x": 7,
           "y": 8,
@@ -6073,7 +6073,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-c024eb0b-3bed-46a8-87a8-cbc24cc48116",
+          "id": "tile-37694ed5-6237-4306-b43a-e26fe698a5f7",
           "map": 0,
           "x": 7,
           "y": 9,
@@ -6099,7 +6099,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-b7557d60-0e81-4b2d-a457-c328857e2e28",
+          "id": "tile-5c83e126-c577-484b-a9d6-ad5c770bea3a",
           "map": 0,
           "x": 7,
           "y": 10,
@@ -6125,7 +6125,7 @@
           "symbolId": "symbol-982fa4ae"
         },
         {
-          "id": "tile-b74c085b-b505-4c5c-ae58-02498ef80918",
+          "id": "tile-08add6d1-215b-458e-a6f3-9210129ec49a",
           "map": 0,
           "x": 8,
           "y": 10,
@@ -6151,7 +6151,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-6ab5b589-fc0a-4d0d-bcf6-dd59e3bef36f",
+          "id": "tile-e09924bf-97f5-4f11-a92e-dae2749368a2",
           "map": 0,
           "x": 9,
           "y": 10,
@@ -6177,7 +6177,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-42b7f338-89e1-4848-9ad6-09dc20acdfb2",
+          "id": "tile-3f71ff3c-17dc-4691-8bf0-45f1f92017c4",
           "map": 0,
           "x": 10,
           "y": 10,
@@ -6203,7 +6203,7 @@
           "symbolId": "symbol-ca86d519"
         },
         {
-          "id": "tile-508161ce-1dc7-47a0-8372-e70e771eb4c5",
+          "id": "tile-3836e59d-baa9-4e8c-b453-bb3f96b5ffea",
           "map": 0,
           "x": 10,
           "y": 9,
@@ -6229,7 +6229,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-dab0ae44-7b73-445c-88b1-3b1ede6612e0",
+          "id": "tile-664976f4-557a-4967-9228-c5c029cb26bc",
           "map": 0,
           "x": 10,
           "y": 8,
@@ -6255,7 +6255,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-125b1626-1d56-4e3d-a09c-564ad9d1ee89",
+          "id": "tile-8ae700e0-e046-42ad-8a23-fe1c659e9f66",
           "map": 0,
           "x": 10,
           "y": 7,
@@ -6281,7 +6281,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-da167161-5f5a-4ea7-a15b-6c6bbe2243f4",
+          "id": "tile-fceab421-7497-423c-b79b-da878fa63894",
           "map": 0,
           "x": 10,
           "y": 6,
@@ -6307,7 +6307,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-41875f97-064c-4184-979b-8689c2808d78",
+          "id": "tile-7246ffe4-f424-4883-acad-0a452845ae6b",
           "map": 0,
           "x": 10,
           "y": 5,
@@ -6333,7 +6333,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-72479728-6f64-49d0-a75f-b852e3f84c19",
+          "id": "tile-aa0c2175-b30a-4b12-aca1-71a8c413ada3",
           "map": 0,
           "x": 10,
           "y": 4,
@@ -6359,7 +6359,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-513a37ed-ca1c-4152-a9fa-34fe15f724fb",
+          "id": "tile-c7ce82a0-3326-45c1-b71d-a5c87193c7a0",
           "map": 0,
           "x": 10,
           "y": 3,
@@ -6385,7 +6385,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-80ade413-cdd7-405e-9cf9-9a2d282f5f4c",
+          "id": "tile-0cb1cf27-498a-4908-a7ed-cb5dba78b703",
           "map": 0,
           "x": 10,
           "y": 2,
@@ -6411,7 +6411,7 @@
           "symbolId": "symbol-81124008"
         },
         {
-          "id": "tile-e79034a7-13d9-4424-b867-91f861190cc0",
+          "id": "tile-a14b6f8a-268b-4048-873d-1b0719b4912a",
           "map": 0,
           "x": 11,
           "y": 2,
@@ -6437,7 +6437,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-9935dc79-480b-4e1e-8669-1779c4ef35d2",
+          "id": "tile-daba58d9-cb18-43ad-bf6d-3e3602b0a88e",
           "map": 0,
           "x": 12,
           "y": 2,
@@ -6462,7 +6462,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-0c400949-41e6-4824-a7f5-5574abc4aa4a",
+          "id": "tile-c9d71f84-ce46-4257-8255-eaa5f12dcc64",
           "map": 0,
           "x": 14,
           "y": 2,
@@ -6487,7 +6487,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-0fb21c23-1ced-4d04-82ef-0005b5608dfa",
+          "id": "tile-759c13eb-b151-4ff1-9802-69be1e027afa",
           "map": 0,
           "x": 15,
           "y": 2,
@@ -6513,7 +6513,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-046bd609-a265-402b-b643-2ec461783553",
+          "id": "tile-d9dfe536-f16c-42e6-b2e7-3e50fda3b618",
           "map": 0,
           "x": 16,
           "y": 2,
@@ -6539,7 +6539,7 @@
           "symbolId": "symbol-3313649c"
         },
         {
-          "id": "tile-49ec94e2-4331-498f-98e4-17c047d75594",
+          "id": "tile-edfca5a0-5eb1-42ae-85b0-c95159824e93",
           "map": 0,
           "x": 17,
           "y": 2,
@@ -6565,7 +6565,7 @@
           "symbolId": "symbol-2f2f5c43"
         },
         {
-          "id": "tile-2205070f-7129-4b59-950e-ee2f9c39941f",
+          "id": "tile-15875b78-c8aa-4182-bfa6-09b7df7220c3",
           "map": 0,
           "x": 17,
           "y": 3,
@@ -6591,7 +6591,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-23bf1350-59ab-40dd-8784-92600a2903d6",
+          "id": "tile-aeafb49c-db72-4418-8183-66a50243eb47",
           "map": 0,
           "x": 17,
           "y": 4,
@@ -6617,7 +6617,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-c027043f-7e59-4c56-95eb-a5264d57ab0e",
+          "id": "tile-20b76154-fc0a-4b64-9e7f-1fa79e027b6d",
           "map": 0,
           "x": 17,
           "y": 5,
@@ -6643,7 +6643,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-a1ba01ed-7b29-403e-ad0c-87a9aabebb53",
+          "id": "tile-d6aeb3c1-f8b0-4acd-bc7b-a83fcff1d433",
           "map": 0,
           "x": 17,
           "y": 6,
@@ -6669,7 +6669,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-a54c44cf-02e3-47ab-bc16-5c2dbe73b1c3",
+          "id": "tile-d05767d9-6954-4b6a-a732-f15f67c4e091",
           "map": 0,
           "x": 17,
           "y": 7,
@@ -6695,7 +6695,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-3e4f7ba0-75f2-4bfd-beb3-925d520e3cfe",
+          "id": "tile-1d00cd5d-6620-44ca-8e8d-443a1474392f",
           "map": 0,
           "x": 17,
           "y": 8,
@@ -6721,7 +6721,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-04296f0d-880e-40cd-8ebb-5968cdd0d61a",
+          "id": "tile-fae2fbe6-9cd8-465e-bcfa-0852ab6427c6",
           "map": 0,
           "x": 17,
           "y": 9,
@@ -6747,7 +6747,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-4ba81586-a938-48ff-a42c-6a6650cce464",
+          "id": "tile-312cecf6-b3d4-40ea-861a-c2983c4cb5b7",
           "map": 0,
           "x": 17,
           "y": 10,
@@ -6773,7 +6773,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-6106f266-f9b6-44e9-bb4f-96482444ee63",
+          "id": "tile-b22065dc-72d6-49ea-845a-bbe3cda8c0a4",
           "map": 0,
           "x": 17,
           "y": 11,
@@ -6799,7 +6799,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-4e944d8c-7fa0-4f7e-97dc-b3cc0b674c39",
+          "id": "tile-c517ec69-379c-4c43-aee0-3bb5fd7103d0",
           "map": 0,
           "x": 17,
           "y": 12,
@@ -6825,7 +6825,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-aa20eb9f-47f6-4165-bba5-8d479e9ec406",
+          "id": "tile-2308b78f-6292-4eec-8650-5ad2a073b61a",
           "map": 0,
           "x": 17,
           "y": 13,
@@ -6851,7 +6851,7 @@
           "symbolId": "symbol-712e4be5"
         },
         {
-          "id": "tile-a831c606-88b1-413b-878e-f44d4a08630c",
+          "id": "tile-1cca70f3-e2a6-4b68-95e0-5d3f058da158",
           "map": 0,
           "x": 17,
           "y": 14,
@@ -7010,7 +7010,7 @@
     "fontFamily": ""
   },
   "semantic": {
-    "version": 1,
+    "version": 3,
     "enabled": true,
     "fields": [
       {
@@ -7143,7 +7143,8 @@
             "templateIds": [
               "blocked"
             ],
-            "values": {}
+            "values": {},
+            "tilemapLayerId": "terrain"
           },
           {
             "id": "forest",
@@ -7160,7 +7161,8 @@
                 "pine": 30
               },
               "movement.cost": 3
-            }
+            },
+            "tilemapLayerId": "terrain"
           }
         ]
       },
@@ -7184,7 +7186,8 @@
             "templateIds": [],
             "values": {
               "ownership.faction": "North Kingdom"
-            }
+            },
+            "tilemapLayerId": "structures"
           }
         ]
       },
@@ -7208,7 +7211,8 @@
             "templateIds": [],
             "values": {
               "terrain.elevation": 240
-            }
+            },
+            "tilemapLayerId": "underground"
           }
         ]
       }
@@ -7349,7 +7353,8 @@
         }
       ],
       "omitted": [],
-      "signature": "94735-18c2417"
+      "progression": null,
+      "signature": "94850-a1768061"
     }
   }
 }

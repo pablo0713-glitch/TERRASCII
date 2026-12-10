@@ -120,9 +120,12 @@ This describes the current implementation, including the session updates on
 - User-defined text, number/unit, boolean, choice, list, object and weighted fields.
   Reusable templates, typed inputs/weighted rows, optional `field=JSON` shorthand,
   and legacy forest syntax. No executable expressions.
-- Additional metadata/height layers (up to 64), priorities, enabled/visible controls,
-  colored region overlays, selection/tile/rectangle targets, and cell inspection
-  with effective values and provenance. Elevation remains independent of display order.
+- Reusable metadata/height types (up to 64), with enabled/overlay controls. Each cell
+  has one assignment per tilemap layer; different cells can use different types.
+  Reassignment replaces the old type/values, preserves neighboring cells and other
+  tilemap layers, and is undoable. Type changes require explicit confirmation.
+- Selected-layer overlays, assignment cards, Edit this cell / Edit entire region,
+  targeted metadata erase, and separate selected-layer/combined inspection.
 - Override, numeric sum, list union, and explicit conflict policies. Weighted fields
   use relative or percentage modes with override/error rather than implicit merging.
 - Fixed, required and optional POIs with footprints, allowed rectangles, boundary
@@ -137,7 +140,7 @@ This describes the current implementation, including the session updates on
   POIs, expanded visual placements/route topology and validated/stale/not-generated status. Ordinary projects stay v3.
 - Progression rules validate reusable keys/locks, prior POI visits, required goals
   and physical prerequisite cuts that reject shortcuts. Acquisition waves and
-  stale/current proof status are exported. Configuration v2/game export v2 prevent
+  stale/current proof status are exported. Configuration/game export v3 carry cell-owner identities and prevent
   older builds from silently ignoring the rules.
 - The solver does not implement automatic room carving, bridges, elevation
   transitions, consumable keys or destructive puzzle mechanics. Ordered roads alone

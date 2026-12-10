@@ -101,7 +101,8 @@ old cells become 1×1 placements and existing palettes, colors, routes, presets,
 layers and biome data remain available. Saved terrain palettes are not augmented
 with the refreshed defaults; adopting them is an explicit palette reset. Existing v3 projects default to no annotations,
 1×1 route settings, and honoring specific font preferences. Ordinary saves use v3;
-semantic projects use v4 and include a root `semantic` configuration version 1, or version 2 for progression rules.
+semantic projects use v4. Cell assignments use root semantic configuration v3
+with explicit tilemap-layer ownership; basic/progression-only rules can use v1/v2.
 The legacy export API rejects data it cannot preserve, including labels and rich
 placements. Older editors cannot fully read these projects.
 
@@ -118,7 +119,7 @@ explicitly allowed and replace incompatible cell projections only when selected.
 
 ## Validation and practical limits
 
-The current session validation passed **82 model/codec tests and 20 browser suites**
+The current session validation passed **91 model/codec tests and 21 browser suites**
 using source/portable builds and desktop/mobile cases. Coverage includes the new
 Unicode/manual-entry and palette workflows alongside migration, fonts, labels,
 generation, universal metadata, additional layers, POI constraints, keys/locks,
@@ -164,3 +165,13 @@ index lists, split the exact selection into sector-local regions, and apply the 
 as one undoable edit. The inspector lists every selected sector. POIs and visual
 clipboard operations retain single-sector constraints. See the
 [selection workflow](semantic-generation.md#layers-and-metadata-on-cells).
+
+## Per-cell metadata ownership update
+
+A cell has at most one metadata assignment per tilemap layer. Different cells on
+one tilemap layer may use different metadata types. Applying a different type
+requires confirmation and replaces the complete prior assignment only on targeted
+cells. Other tilemap layers and neighboring cells remain intact. Selected-layer
+inspection, direct cell editing and targeted metadata erase replace same-layer
+priority stacking. Combined resolution is explicitly available as a separate view.
+Project schema remains v4; cell metadata configuration and game exports use v3.
