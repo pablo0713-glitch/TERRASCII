@@ -38,7 +38,7 @@ function labelElement(label){
 }
 function fitTextLabel(node,label){if(!label.fit)return;let size=label.fontSize;for(let i=0;i<12&&size>6&&(node.scrollWidth>node.clientWidth+1||node.scrollHeight>node.clientHeight+1);i++){size=Math.max(6,size*Math.min(.9,node.clientHeight/Math.max(1,node.scrollHeight),node.clientWidth/Math.max(1,node.scrollWidth)));node.style.fontSize=size+'px';}}
 function renderMapLabels(mi){const tile=document.querySelector(`.map-tile[data-mi="${mi}"]`);if(!tile)return;tile.querySelectorAll('.map-label-host').forEach(node=>node.remove());const host=document.createElement('div');host.className='map-label-host';const fitting=[];
- for(const layer of [layers[1],layers[0],layers[2]])if(layer?.visible)for(const label of labelList(layer))if(label.map===mi){const node=labelElement(label);host.appendChild(node);fitting.push([node,label]);}
+ for(const layer of compositingLayers())if(layer?.visible)for(const label of labelList(layer))if(label.map===mi){const node=labelElement(label);host.appendChild(node);fitting.push([node,label]);}
  tile.appendChild(host);for(const [node,label]of fitting)fitTextLabel(node,label);
 }
 refreshMapComposite=function(mi){sceneOriginal.refreshMapComposite(mi);renderMapLabels(mi);};refreshMap=refreshMapComposite;
@@ -51,7 +51,7 @@ selectionCut=function(){if(activeMap<0)return;sceneOriginal.selectionCut();const
 function applyClipboardLabels(mi,r,c,cb){const area={map:mi,x:c,y:r,width:cb.rows[0].length,height:cb.rows.length};activeLayer().labels=labelList().filter(label=>!TerrasciiScene.overlaps(label,area));for(const label of cb.labels||[])activeLayer().labels.push({...deepClone(label),id:'label-'+uid(),map:mi,x:c+label.x,y:r+label.y});}
 execPaste=function(mode){if(clipboard?.labels?.length+labelList().length>1000){toast('Too many text labels');return false;}return sceneOriginal.execPaste(mode);};
 buildSelectedMapJSON=function(){const project=sceneOriginal.buildSelectedMapJSON();project.layers[0].labels=labelList().filter(label=>label.map===activeMap).map(label=>({...deepClone(label),map:0}));return project;};
-function labelsHtml(mi,layer){return (layer?[layer]:[layers[1],layers[0],layers[2]].filter(item=>item?.visible)).flatMap(item=>labelList(item).filter(label=>label.map===mi).map(label=>{
+function labelsHtml(mi,layer){return (layer?[layer]:compositingLayers().filter(item=>item?.visible)).flatMap(item=>labelList(item).filter(label=>label.map===mi).map(label=>{
  const node=labelElement(label);Object.assign(node.style,{position:'absolute',overflow:'hidden',whiteSpace:'pre-wrap',overflowWrap:'anywhere',unicodeBidi:'plaintext',fontWeight:'600',lineHeight:'1.2',boxSizing:'border-box'});
  if(label.fit){node.style.visibility='hidden';document.body.appendChild(node);fitTextLabel(node,label);node.remove();node.style.removeProperty('visibility');}return node.outerHTML;
 })).join('');}

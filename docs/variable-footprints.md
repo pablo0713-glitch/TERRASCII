@@ -1,101 +1,84 @@
-# Variable-footprint editing: review checkpoint
+# Variable-footprint editing
 
-## Try the workflow
+A tile occupies an explicit rectangle of regular grid cells. Width and height are
+integer cell counts; neither Unicode code points nor fonts determine occupancy.
 
-Serve the source folder, or build `dist/TERRASCII.html` with `node scripts/build.mjs`.
-In the desktop Brush panel or mobile Tools sheet, choose **Tile size & colors…**.
-Enter one visible Unicode grapheme, set its footprint in grid cells, choose the
-foreground and optional background, and click **Use tile**. Paint on the map.
+## Compact painting and larger symbols
 
-Try `林` at 2 × 1, `█` at 2 × 2, or `░` over a colored background. Combining
-characters and emoji sequences remain a single stored symbol. Rendering still
-depends on installed fonts; the library/font compatibility viewer is a later milestone.
+**Paint all symbols at 1 × 1** is enabled by default in a new session or project.
+The desktop Brush panel and mobile Tools sheet explain that turning it off uses
+saved dimensions. This affects new brush/fill stamps, preserves saved defaults and
+existing placements, and remains enabled when you select another palette symbol.
+Generation and ANSI import use their own footprints and ignore the brush toggle.
 
-## Editing rules
+For a larger tile, turn that option off, then either select a symbol with saved
+larger dimensions or choose **Tile size & colors…**. Enter a complete glyph, width/
+height, foreground and optional background, then **Use tile**. Try `林` at 2×1,
+`█` at 2×2, or shaded `░` with a background. Font fitting can reduce drawing inside
+the rectangle; glyph coverage and emoji appearance still depend on fonts.
 
-- The underlying grid and coordinates stay regular. Footprints are explicit
-  positive integer widths/heights; font changes never resize occupancy.
-- Painting over any part of another placement removes that whole placement.
-  During one drag stroke, new stamps do not overwrite each other.
-- Erasing a covered cell removes the complete placement, including its background.
-- Selection expands to include complete intersecting placements. Copy/cut/paste
-  retain their dimensions, colors, symbol metadata, and placement semantics.
-- Move a tile using Cut and Paste, or use **Edit placed tile…** to move, resize,
-  recolor, and change its font with collision checks. See [scene editing](scene-editing.md).
-- Placement and paste cannot cross map boundaries. A paste that does not fit is
-  rejected as a whole. An individual stamp that does not fit leaves the map intact.
-- Fill captures the connected region first, resolving covered cells to their owner.
-  It lays out complete footprints that fit; any remainder stays unchanged.
-- Background-only space tiles occupy their footprint and cover lower layers.
-- Layer compositing clips each covered portion of a larger glyph independently,
-  allowing an upper-layer tile to cover part without modifying the lower placement.
+Palette selection loads saved size/colors/font preferences. **Tile…** in the Palette
+Builder edits those defaults; **Tile size & colors…** is a temporary next-stroke
+override. Brush Mix uses one shared footprint/background for a stroke, rather than
+individual mix-entry sizes. Its desktop controls are in Brush, not Symbols; mobile
+mix controls remain in the symbol sheet.
 
-Tile controls affect the next stroke. Palette selection now loads each symbol’s saved footprint and colors; see the
-[subsequent library milestone](symbol-library.md). Brush Mix samples its
-symbols with the same footprint/background. Opening a project retains these
-session brush settings; a new project resets them.
+## Editing and palette access
 
-## Saves and metadata
+- Painting or erasing any covered cell replaces/removes its complete placement.
+  New stamps in a single drag stroke do not overwrite each other.
+- Selection expands to whole intersecting tiles and labels. Internal copy/cut/paste
+  preserves geometry, styles and semantics. A paste crossing a map edge is rejected.
+- Fill captures the connected region, resolves covered cells to owners, and places
+  only complete fitting footprints; remainders stay unchanged.
+- Background-colored blank tiles occupy cells and cover lower layers. Composition
+  clips individual covered portions when an upper layer partially covers a tile.
+- **Edit placed tile…** moves, resizes, recolors, changes glyph/font, and preserves
+  placement identity/semantics. Collisions reject unless replacement is enabled.
+- Cell hover text shows the symbol's name; rich tiles also show dimensions and anchor
+  coordinates. Covered cells identify the same owner. Linked palette renames update
+  the hover name.
+- **Edit palette…** appears at the bottom of desktop Symbols and the mobile symbol
+  sheet. The builder retains type/paste input and provides **Library…** replacement
+  and **Add from library…** category selection. See [the library guide](symbol-library.md).
 
-Project JSON, manual saves, autosave, undo, and redo now store v3 symbol definitions
-and placements. Opening v1/v2 projects migrates their character maps without
-changing the original file. New saves require this editor; older TERRASCII builds
-cannot read v3 files. Keep original files when reviewing migration.
+## Saves, semantics and generation
 
-Symbol IDs remain stable when unrelated symbols are added. Every placement has
-an anchor and an explicit footprint; occupancy is derived, rather than persisted
-as another editable layer. Existing character arrays are an internal projection
-used by the 1 × 1 generators, not the saved format.
+JSON saves, autosave and history use v3 symbols/placements or semantic v4. v1/v2 maps migrate to
+1×1 without changing the original file. Forest/biome semantics remain separate from
+geometry, and linked defaults and placement overrides survive round-trips.
+New projects reset session brush settings to compact painting; opening a project
+keeps the session's current brush override.
 
-Forest composition is kept separately from layout. Existing palette biome names
-remain editable; new symbol definitions carry parsed `semantic.biomeData` defaults.
-Symbols linked to the palette follow later forest-default edits, including after
-saving and reopening. Per-placement semantic overrides survive copy/paste, saving,
-and history.
-There is no new semantic-metadata editing UI in this milestone.
+Selected-map JSON rebases placements/labels to map 0 and includes the active layer.
+HTML retains rectangular drawing, backgrounds, labels and local fonts. TXT and
+system-clipboard text project anchor glyphs into rows; they cannot preserve all
+rich layout. [ANSI export](ansi-interchange.md) checks terminal compatibility and
+requires explicit replacement/label omission where necessary.
 
-Selected-map JSON contains one map and the active layer, with coordinates rebased
-to map 0. HTML map exports preserve footprints and backgrounds. Plain text and
-system-clipboard text are an anchor-and-space projection: arbitrary rectangular
-layouts and colors require JSON or HTML for faithful preservation. The subsequent [ANSI interchange milestone](ansi-interchange.md) adds color-art
-export with explicit compatibility checks and fallback.
+[Weighted/Perlin generation](terrain-generation.md) uses saved dimensions, colors,
+identities and semantics. [Road/water routes](connected-routes.md) use connected
+rectangular pieces; lake rings remain single-cell regions. All have whole-tile
+protection/replacement rules.
 
-## Generators
-
-The subsequent [terrain-generation milestone](terrain-generation.md) makes Weighted
-and Perlin output footprint-aware, including colors, biome defaults, and independent
-settings for same-glyph variants. Water and road generation still use 1 × 1 output
-and remove complete intersecting placements.
-
-## Validation and review
-
-Run:
+## Checks
 
 ```sh
-node tests/tile-model.test.cjs
-node scripts/build.mjs
-# With the repository served on port 3000:
-python3 tests/browser_smoke.py
+node scripts/check.mjs
+# With a server on port 3000, Playwright and system Chromium:
+python3 tests/compact_tiles_smoke.py
 python3 tests/rich_editor_smoke.py
+python3 tests/scene_tools_smoke.py
+python3 tests/default_palette_smoke.py
 ```
 
-The model checks include malformed metadata, grapheme boundaries, occupancy,
-collisions, boundaries, and legacy conversion. Browser checks cover both modular
-and portable HTTP editions, plus touch controls on mobile. They exercise editing,
-autosave, actual project-file loading, HTML export rendering, whole-tile selection,
-cut/paste movement, rejected pastes, layer compositing, generation, emoji sequences,
-biome migration, stable symbol IDs, and rollback after invalid loads.
+These cover default compact mode/reset, opting into larger tiles, whole-tile editing,
+clipboard, compositing, annotations, history and persistence. Named hover labels
+were also verified through targeted browser checks; see the validation report.
+For overall evidence and manual file-origin limits, see [validation](validation-4.0.0.md).
 
-For manual review, try an existing project, the example footprints above, a cut/paste
-move, erase/undo, saving and reopening, and a colored HTML export. Direct `file://`
-validation remains unavailable under this environment's browser policy.
-
-The subsequent [symbol-library milestone](symbol-library.md) replaces the reference
-modal and adds bundled CP437 and geometry packs. Broader pack imports, font tooling,
-and ANSI interoperability follow.
-
-**Paint all symbols at 1 × 1** is enabled by default for new editor sessions and
-new projects. Turn it off to paint each symbol at its saved width and height.
-The toggle affects brush painting/fill, not saved defaults or existing placements.
-The Symbols panel and mobile symbol sheet have an **Edit palette…** link at the
-bottom for opening the Palette Builder.
+[Universal metadata and POI generation](semantic-generation.md) extends this model
+with typed fields/templates, additional visual/data layers, cell/region assignments,
+protected POIs, connection rules and resolved game exports. Existing projects still
+load; using semantic features/additional layers saves v4, which older editors cannot
+read. Normal projects without those features continue saving v3.

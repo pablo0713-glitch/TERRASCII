@@ -9,7 +9,7 @@
   const jitter=i=>{let n=(i^seed)>>>0;n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296;};
   for(const pair of pairs){
    const point=p=>{if(!p||!Number.isInteger(p.wx)||!Number.isInteger(p.wy)||p.wx<0||p.wy<0||p.wx>=width||p.wy>=height)throw Error('Route endpoint is outside the world');return Math.floor(p.wy/pieceHeight)*w+Math.floor(p.wx/pieceWidth);};
-   const start=point(pair.src),goal=point(pair.dst);if(mask[start]||mask[goal])throw Error('Route endpoint is occupied in Skip mode');
+   const start=point(pair.src),goal=point(pair.dst);if(mask[start]||mask[goal])throw Error('Route endpoint is occupied or protected');
    const diagonal=['path','stream'].includes(pair.type),steps=diagonal?[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1]];
    const heuristic=i=>{const dx=Math.abs(i%w-goal%w),dy=Math.abs(Math.floor(i/w)-Math.floor(goal/w));return diagonal?Math.max(dx,dy)+(Math.SQRT2-1)*Math.min(dx,dy):dx+dy;};
    const heap=[],distance=new Float64Array(w*h).fill(Infinity),parent=new Int32Array(w*h).fill(-1);

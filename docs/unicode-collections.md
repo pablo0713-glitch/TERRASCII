@@ -71,9 +71,21 @@ A newer Python Unicode database may add assigned characters; the generator embed
 
 Model tests verify category coverage, assigned printable graphemes, stable IDs, widths, spacing policy, and independent JSON pack export. Browser checks cover every new category, pagination, supplementary-character search, spacing previews, CJK painting, project reload, and Palette Builder integration on desktop/mobile.
 
-The expanded catalog passed **52 model/codec tests and all 14 browser suites**.
-The generated data was regenerated twice with matching SHA-256 hashes. With the
-expanded library loaded, the 4,096-placement / 1,000-palette-symbol / 32-label
-workload rendered in approximately 0.3–0.4 seconds and reloaded in 0.7–0.8 seconds
-in this environment. These timings describe the measured workload, not a
-maximum-size guarantee.
+See [current validation](validation-4.0.0.md) for the latest test inventory and
+measured workload results rather than the earlier category-expansion checkpoint.
+
+For characters outside these bundled selections, **Add custom Unicode…** accepts
+pasted glyphs or hexadecimal scalar sequences and saves them to Manual Unicode.
+That project-owned collection supports names, dimensions, history and pack export;
+private-use scalars can be used with a suitable custom font. See
+[manual entry](symbol-library.md#manually-entering-unicode).
+
+The [refreshed terrain defaults](default-terrain-palette.md) select 48 library glyphs
+plus Clear, retaining map names, colors, stable palette IDs and suggested dimensions.
+**Paint all symbols at 1 × 1** starts enabled for brush use, while generation uses
+saved sizes. Existing saved terrain palettes are preserved unless reset explicitly.
+
+These catalog counts are unchanged by the semantic-generation extension. Library
+entries can supply visual glyphs while user-defined fields/templates independently
+define navigation, ownership, encounters or elevation. See
+[semantic generation](semantic-generation.md).

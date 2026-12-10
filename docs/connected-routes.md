@@ -33,3 +33,26 @@ Project JSON and presets persist piece settings. Placements store
 e.g. `"1,0"`. This is the generation topology, not a live routing constraint: manual
 painting, erasing, or moving route pieces does not automatically reroute neighbors.
 Regenerate to rebuild the network after manual structural edits.
+
+The **Paint all symbols at 1 × 1** brush setting defaults on but does not change
+route generation dimensions. The refreshed terrain palette keeps recognizable river
+channel marks; existing saved palettes and route styles remain project-owned.
+
+For a reusable settings example, import
+[connected-routes.preset.json](../examples/connected-routes.preset.json).
+Run `node tests/route-planner.test.cjs` and, with the app served on port 3000,
+`python3 tests/route_tools_smoke.py`. See [validation](validation-4.0.0.md) for the
+complete source/portable and desktop/mobile checks.
+
+## Semantic POI connections
+
+**Metadata & POIs…** adds named-POI pairs, ordered itineraries and connected networks,
+with metadata-defined blocked/cost/protection fields and shortest-path constraints.
+That workflow can stage terrain and apply POIs/roads together after a valid preview.
+The existing Generate road/water controls retain their coordinate-based route pairs;
+they now respect semantic protection, while cost-aware POI constraints use the new
+workbench. See [the semantic generation guide](semantic-generation.md).
+
+For routes that must obey gameplay order, configure [progression rules](progression.md):
+keys/locks and prerequisite visits can make the intended sequence mandatory. Physical
+prerequisite checks reject routes around a gate; a drawn itinerary alone does not.

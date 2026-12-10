@@ -1,4 +1,4 @@
-# Map font tooling: review checkpoint
+# Map and per-symbol font tools
 
 Choose **Map font…** in the desktop Brush panel, the mobile Tools sheet, or the
 symbol library. The setting applies to the map and glyph previews, while interface
@@ -28,8 +28,8 @@ be embedded, with a 2 MiB limit per font and a 4 MiB total binary limit. Larger
 families require a smaller font/subset or an installed system font for now.
 
 Applied fonts are embedded in project JSON and autosave. Their bytes travel with
-the project and are restored asynchronously when it opens. The selected local font
-is also embedded in standalone HTML map exports. System fonts and fonts used only
+the project and are restored asynchronously when it opens. All local font assets, including those used only by specific symbols or labels,
+are also embedded in standalone HTML map exports. System fonts and fonts used only
 as browser fallbacks are not embedded. Share embedded font files only where their
 license permits redistribution.
 
@@ -53,7 +53,9 @@ it off uses the normal editor font size and can cause clipping.
 This complements **Paint all symbols at 1 × 1**: that brush option changes the footprint of new
 placements; font fitting adjusts drawing size within a placement. Combining marks
 and emoji sequences are still stored as whole graphemes. Font choice does not
-solve contextual joining across separate script tiles; text labels remain later work.
+solve contextual joining across separate script tiles; use [whole-text labels](scene-editing.md)
+for browser shaping across a word or sentence. The compact brush option starts
+enabled for new sessions/projects; font fitting and occupancy remain separate.
 
 ## Validate and review
 
@@ -62,6 +64,7 @@ node tests/font-settings.test.cjs
 node scripts/build.mjs
 # Serve repository on port 3000:
 python3 tests/font_tools_smoke.py
+python3 tests/symbol_fonts_smoke.py
 ```
 
 The browser font test uses the installed DejaVu Sans Mono TTF by default. Set
@@ -79,5 +82,10 @@ the preview, paint with both 1 × 1 and larger footprints, save and reopen, and 
 an exported HTML map. Direct `file://` automation remains blocked by this cloud
 browser policy; both modular and portable editions are checked over HTTP.
 
-The subsequent [ANSI milestone](ansi-interchange.md) adds color-art interchange.
-Per-symbol font activation remains later work.
+[ANSI interchange](ansi-interchange.md) supports color art but does not carry font
+assets. Named system fonts and missing local asset references use browser/map fallback;
+JSON/HTML are the formats for retaining embedded fonts and rich placement layout.
+
+Additional visual layers use the same font system. Metadata/POI overlays are
+inspection markers; font choice does not define blocked cells, traversal cost or
+elevation. Those come from [semantic fields and rules](semantic-generation.md).

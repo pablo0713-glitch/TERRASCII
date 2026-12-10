@@ -9,7 +9,7 @@ the same browser suites.
 
 ## Data and geometry
 
-The pure `tile-model.js` defines project schema v3: shared symbol definitions and
+The pure `tile-model.js` defines v3 placements and the extended v4 semantic project format: shared symbol definitions and
 per-layer placements. A placement owns an explicit map-local rectangular footprint,
 style overrides, and semantic metadata. An occupancy index derives covered cells
 from anchors, detects overlaps, and preserves one source of truth for geometry.
@@ -33,18 +33,23 @@ language/direction/font controls. Layer visibility controls both symbols and lab
 |---|---|
 | `editor.js` | Original UI, layer/grid state, maps, palettes, dialogs, history, imports/exports |
 | `tile-model.js`, `rich-editor.js` | Pure placement model, migrations, runtime occupancy, whole-tile editing, clipped rendering and HTML |
-| `symbol-reference.js`, `symbol-packs.js` | Curated names and bundled display-symbol data |
-| `symbol-library.js` | Paginated viewer, previews, palette identity, saved symbol defaults |
-| `pack-io.js`, `pack-imports.js` | Validated UTF-8/JSON language packs, preview and embedded project catalogs |
+| `symbol-reference.js`, `symbol-packs.js` | Curated names and generated Unicode 15.0 display collections |
+| `default-palette.js` | Pure library-backed terrain starter factory, stable palette IDs and map-role semantics |
+| `symbol-library.js` | Grouped/paginated viewer, cached search, palette identity/defaults and category-aware builder pickers |
+| `pack-io.js`, `pack-imports.js` | Validated UTF-8/JSON packs, manual scalar/grapheme input, previews and embedded project catalogs |
 | `font-settings.js`, `font-tools.js` | Font validation, bounded embedded assets, activation, metrics and fallback preferences |
 | `ansi-codec.js`, `ansi-tools.js` | SGR parsing/encoding, CP437 interchange, previews, strict/lossy projections |
 | `terrain-planner.js`, `terrain-generation.js` | Seeded whole-footprint packing, regions, protected cells and portable presets |
 | `route-planner.js`, `route-tools.js` | Pure lattice A* routes, topology merge, connected pieces and staged lake transactions |
+| `metadata-model.js` | Typed fields, templates, safe shorthand/legacy parsing, metadata layers, validation and provenance resolution |
+| `progression-model.js` | Monotonic key/visit reachability, conditional POI masks and physical prerequisite cut checks |
+| `semantic-planner.js` | Pure bounded POI placement, cost-aware connections, shortest-path constraints and network topology |
+| `semantic-tools.js` | Layer/rule UI, protection, staged terrain, atomic preview/apply, v4 persistence and resolved game exports |
 | `scene-model.js`, `scene-tools.js` | Annotation validation/rendering/clipboard/export, font preferences, placement inspector |
 
 Browser adapters wrap project construction/loading and initialization in script
 order. New settings validate before delegating so failed loads preserve existing
-state. History records complete v3 snapshots; undo/redo follows the same loader.
+state. History records complete v3/v4 snapshots; undo/redo follows the same loader.
 Local font decoding is asynchronous and uses an activation generation to avoid stale
 completion. Autosave catches storage failures; embedded assets can exceed quota.
 
@@ -54,6 +59,37 @@ for shaped text. HTML exports reproduce these surfaces and embed font assets.
 Plain text projects anchor glyphs and provides annotation summaries. ANSI export
 requires representable terminal widths; incompatible projections and label omission
 require explicit selection. JSON carries the complete model.
+
+## Library, defaults and interface state
+
+The bundled catalog has 15,474 entries / 11,693 distinct characters across 40
+collections. `scripts/unicode-categories.py` defines the 34 new graphical categories;
+`scripts/generate-symbol-packs.py` uses Unicode 15.0 names/properties and the CP437
+codec to regenerate stable data. Printable ASCII supplies the 35th requested category.
+Collection selectors group core, Unicode and custom packs and show entry counts.
+Search caches immutable catalog-entry text in a WeakMap; results render 96 per page.
+
+`default-palette.js` selects 48 glyphs plus Clear from the catalog and creates
+independent terrain palettes with stable IDs, `libraryId`, colors, library dimensions
+and map-role semantics. New projects use it. Terrain palettes loaded from projects
+are preserved, while existing Underground/Structures starter augmentation continues.
+An explicit palette reset records history and retains painted data.
+
+The builder keeps type/paste fields and uses the library with a destination category
+and optional replacement target. Cancellation restores the builder without rerendering
+unfinished inputs; replacement keeps palette identity. Manual input validates Unicode
+scalars/one grapheme through `pack-io.js`, then stores entries in the project-owned
+Manual Unicode pack. Custom/manual packs share project limits and undo/load paths.
+
+The compact brush override starts enabled and resets enabled for new projects.
+It is session state rather than a project geometry rewrite. New brush/fill stamps
+use 1×1; turning it off restores configured dimensions. Generation and ANSI import
+ignore it. Glyph fitting separately adjusts drawing inside a footprint.
+
+Desktop Brush Mix controls live only in Brush; Symbols still supplies selectable
+mix entries. Mobile retains mix controls in its symbol sheet. Both symbol views
+have bottom edit-palette access. Cell tooltips resolve palette-linked names by
+symbol identity, preserving distinctions between entries with the same glyph.
 
 ## Generation and transactions
 
@@ -68,6 +104,45 @@ suppressed. Only a complete lake/route plan replaces the original layer and crea
 one undo action. Routes persist topology as semantic data; manual edits do not
 recompute neighbors automatically.
 
+## Semantic rules and generation
+
+Normal projects remain v3. Activating semantic data or additional visual layers
+emits v4 with root `semantic` configuration version 1, or version 2 for progression. Legacy v1/v2/v3 inputs still
+load; v4 retains typed fields/templates, data layers/regions, POIs, connections,
+settings and generation summaries. Missing/invalid references and structured values
+reject before loading. Selected-map export filters/rebases semantic targets.
+
+Visual composition uses `compositingLayers()` rather than fixed array indices.
+Starter array positions remain compatible; added layers have stable IDs/order and
+are not augmented with starter symbols on load. Metadata layers resolve by priority
+independently of overlay visibility. Height is numeric metadata, not visual order.
+
+Symbol and placement values, enabled regions and POIs feed a typed resolver with
+provenance. Shorthand parses JSON values, never code; legacy weights map through a
+configurable field binding. Cleaned-name exports retain parsed structured values.
+Regions and POIs provide protected generation masks, expanded to complete owner tiles.
+
+The semantic planner validates fixed footprints, seeds required/optional placement,
+resolves blocked/cost fields, checks shortest traversable distances and plans visible
+roads or reachability-only links. Pair/ordered/network modes have explicit semantics;
+network edges use POI proximity, not global network optimization. Search has bounded
+attempt/candidate/node budgets and reports failures without claiming exhaustive proof.
+
+Optional terrain staging runs the existing weighted/Perlin adapter on detached
+layers with rendering/history/storage suppressed. Only a complete validated preview
+is committed with POI positions/roads as one undo action. Output collisions and a
+project fingerprint protect manual edits and reject stale previews. Resolved game
+exports include effective per-cell values and explicit POI/generation status.
+
+Progression uses monotonic acquisition waves with reusable keys and persistent
+visits. Conditional POI footprints remain blocked until prerequisites hold. Physical
+checks remove a prerequisite footprint and reject a target reachable without it.
+The solver shares the path-search budget, reports unreachable/deadlocked goals and
+keeps the existing atomic preview/apply semantics. Game exports with progression
+use format version 2 and include conditions, ports, movement and current proof status;
+static navigation fields alone do not implement runtime locks. See
+[progression](docs/progression.md).
+
 ## Verification and release
 
 `node scripts/check.mjs` checks JS syntax, pure model/codec tests and portable
@@ -76,7 +151,8 @@ suites on localhost:3000. The performance suite records a bounded larger workloa
 `python3 scripts/release.py` creates a deterministic archive with source, portable
 HTML, docs, examples, tests and a verified per-entry SHA-256 manifest.
 
-Application release 4.0.0 retains project schema 3. Optional new fields default for
+Application version remains 4.0.0; ordinary projects use v3 and semantic projects use v4. Optional new fields default for
 older projects. [Release notes](docs/release-4.0.0.md) describe migration and supported
-limits. Historical milestone docs explain the earlier stages; the release and
-scene/route guides describe the complete behavior.
+limits. [The documentation index](docs/README.md) links all current workflows;
+[current validation](docs/validation-4.0.0.md) distinguishes session checks from
+the original packaged checkpoint. Generated artifacts are ignored and must be rebuilt.

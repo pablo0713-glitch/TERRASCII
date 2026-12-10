@@ -13,7 +13,7 @@ function stageLakes(layer){
  const saved={pushUndo,refreshMap,refreshMapComposite,persistAutosave,scheduleAutosave,toast,riverPairs,worldSet};
  const previous=layers[activeLayerIdx];layers[activeLayerIdx]=layer;syncLayerRefs();
  try{pushUndo=refreshMap=refreshMapComposite=persistAutosave=scheduleAutosave=toast=()=>{};riverPairs=[];
-  worldSet=function(wx,wy,glyph){if(!isMapGlyph(glyph))throw Error('Lake rings require one printable grapheme');const info=worldGet(wx,wy);if(!info||!genTiles.has(info.mi))return;if(genFill==='skip'&&(richTileAt(layer,info.mi,info.r,info.c)||info.ch!==' '||cellColors[`${info.mi},${info.r},${info.c}`]))return;setEditorCell(info.mi,info.r,info.c,glyph);};
+  worldSet=function(wx,wy,glyph){if(!isMapGlyph(glyph))throw Error('Lake rings require one printable grapheme');const info=worldGet(wx,wy);if(!info||!genTiles.has(info.mi))return;if(typeof isSemanticProtected==='function'&&isSemanticProtected(info.mi,info.r,info.c))return;if(genFill==='skip'&&(richTileAt(layer,info.mi,info.r,info.c)||info.ch!==' '||cellColors[`${info.mi},${info.r},${info.c}`]))return;setEditorCell(info.mi,info.r,info.c,glyph);};
   routeOriginal.runWaterGen();
  }finally{({pushUndo,refreshMap,refreshMapComposite,persistAutosave,scheduleAutosave,toast,riverPairs,worldSet}=saved);layers[activeLayerIdx]=previous;syncLayerRefs();}
 }
@@ -25,7 +25,7 @@ function runConnectedRoutes(water=false){try{
  const args={width:worldW,height:worldH,mapWidth:TILE_W,mapHeight:TILE_H,pieceWidth:settings.width,pieceHeight:settings.height,pairs,seed:Number(document.getElementById(water?'wtr-seed':'roads-seed').value),meander:Number(document.getElementById(water?'wtr-meander':'roads-meander').value)};
  TerrasciiRoutes.plan(args);
  if(water)stageLakes(shadow);
- const blocked=Array.from({length:worldW*worldH},(_,i)=>{const x=i%worldW,y=Math.floor(i/worldW),mi=Math.floor(y/TILE_H)*GRID_COLS+Math.floor(x/TILE_W),r=y%TILE_H,c=x%TILE_W;return genFill==='skip'&&!!(richTileAt(shadow,mi,r,c)||shadow.maps[mi][r][c]!==' '||shadow.cellColors[`${mi},${r},${c}`]);});
+ const blocked=Array.from({length:worldW*worldH},(_,i)=>{const x=i%worldW,y=Math.floor(i/worldW),mi=Math.floor(y/TILE_H)*GRID_COLS+Math.floor(x/TILE_W),r=y%TILE_H,c=x%TILE_W;return (typeof isSemanticProtected==='function'&&isSemanticProtected(mi,r,c))||genFill==='skip'&&!!(richTileAt(shadow,mi,r,c)||shadow.maps[mi][r][c]!==' '||shadow.cellColors[`${mi},${r},${c}`]);});
  const plan=TerrasciiRoutes.plan({...args,blocked}),styles={};for(const node of plan){const kind=node.kind;if(!['road','path','river','stream'].includes(kind))throw Error('Invalid route type');if(!styles[kind]){styles[kind]=readRouteStyle(kind);for(const glyph of Object.values(styles[kind].symbols))if(!isMapGlyph(glyph))throw Error('Each route symbol must be one printable grapheme');}}
  pushUndo();isPainting=false;routeSettings=settings;layers[activeLayerIdx]=shadow;syncLayerRefs();
  for(const node of plan){const mi=Math.floor(node.y/TILE_H)*GRID_COLS+Math.floor(node.x/TILE_W),x=node.x%TILE_W,y=node.y%TILE_H,style=styles[node.kind],glyph=routeSymbolFromDirs(style,new Set(node.connections));

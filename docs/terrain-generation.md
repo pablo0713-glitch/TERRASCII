@@ -1,4 +1,4 @@
-# Footprint-aware terrain generation: review checkpoint
+# Footprint-aware terrain generation
 
 Weighted and Perlin terrain generation now place complete symbols with their saved
 width, height, foreground/background, and semantic defaults. Two symbols using the
@@ -79,10 +79,16 @@ edit the map. Undo restores the previous map and metadata.
 
 ## Scope and checks
 
-Water, rivers, roads, and paths still generate 1 × 1 route/depth cells. They retain
-the earlier whole-placement replacement safeguards; variable-size route generation
-is outside this milestone. Per-symbol font activation and contextual text labels
-also remain separate work.
+Roads, paths, rivers and streams now use [connected rectangular route pieces](connected-routes.md).
+Lake depth rings remain single-cell regions, staged transactionally with water
+routes. [Per-symbol fonts and shaped text labels](scene-editing.md) are also available.
+
+New projects use the [library-backed terrain palette](default-terrain-palette.md),
+including saved dimensions and map-role semantics. Compact brush mode starts enabled
+but generation still uses saved sizes. Existing saved terrain palettes remain intact;
+adopt the refreshed palette using **Edit palette… → Reset to Default**. Water flow
+categories are excluded from weighted/Perlin candidates, while Land, Elevation,
+Vegetation and Features remain eligible.
 
 ```sh
 node tests/terrain-planner.test.cjs
@@ -96,3 +102,15 @@ compatible border variants, duplicate-glyph identity, colors/biomes, selected ma
 invalid/no-op runs, legacy/portable presets, settings reload, paging, exact band
 editing, and mobile generation. The modular and portable editions are checked over
 HTTP; direct `file://` automation remains unavailable.
+
+## Generate around protected POIs
+
+Fixed/applied POIs and `generation.protected` values protect their cells during
+Overwrite as well as Skip. Protection expands to an entire existing tile when any
+covered cell is protected. A blocked-navigation value alone describes movement;
+use generation protection too when the painted obstacle must be retained.
+
+**Metadata & POIs… → Inspect & generate** can stage current weighted/Perlin settings
+on a selected visual layer, then place required POIs and plan constrained roads.
+Only the combined valid preview is committed, as one undo action. Failure leaves
+terrain and history unchanged. See [semantic generation](semantic-generation.md).

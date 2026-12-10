@@ -1,4 +1,4 @@
-# ANSI color interchange: review checkpoint
+# ANSI color interchange
 
 Open **ANSI colors…** in the desktop Brush panel or mobile Tools sheet. The tool
 works on the current map. Try [the UTF-8 color-art example](../examples/ansi-color-demo.ans).
@@ -96,4 +96,12 @@ portable editions are tested over HTTP; direct `file://` automation remains unav
 
 Footprint-aware terrain/routes, text labels, and per-symbol fonts are included in
 4.0. ANSI requires explicit omission of text labels; JSON/HTML preserve them.
+Compact brush mode starts enabled, so CJK imported from the library can be painted
+at 1×1 unless you turn it off; that compact projection is not terminal-width compatible.
+ANSI import itself always preserves validated source dimensions.
 ANSI cursor emulation remains outside the supported SGR color-art subset.
+
+Semantic v4 fields, regions, POIs and connection rules require project/game JSON.
+ANSI exports visible map glyphs/colors, not metadata/POI overlays. Road tiles
+generated on additional visual layers can appear in a composite ANSI projection
+when their footprints meet the existing terminal-width rules.

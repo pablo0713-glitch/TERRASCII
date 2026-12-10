@@ -1,24 +1,72 @@
 # TERRASCII 4.0.0
 
-December 9, 2026. Completes the character-system roadmap. Project schema remains
-version 3; the application release version is 4.0.0.
+The initial local packaging checkpoint was December 9, 2026. This guide also
+covers the subsequent session changes on `work`. Application version remains
+4.0.0; ordinary projects use v3 and semantic projects use v4; no additional public release is implied.
 
 ## Included
 
 - Modular source and a generated portable HTML editor with desktop/mobile controls.
 - A searchable, paginated symbol-library viewer replacing the static reference.
-  ASCII, CP437 display conventions, box drawing, blocks, shading, arrows, and
-  Unicode samples are included. Search shows code points and byte positions.
+  There are 15,474 entries / 11,693 distinct characters in 40 collections, covering
+  all 35 requested graphical categories. Grouped filters show counts; search supports
+  Unicode names/code points and CP437 byte positions.
+- Custom Unicode entry by pasted grapheme or hexadecimal code-point sequence,
+  live preview, optional name/dimensions, private-use scalars, duplicate reuse and
+  a persistent Manual Unicode collection.
 - Custom UTF-8 text and JSON symbol packs, language metadata, font preferences,
   saved per-symbol dimensions, colors, and biome semantics.
 - Grapheme-safe symbols, rectangular occupancy, whole-tile selection and clipboard,
-  collision-aware editing, a compact 1×1 override, and preserved layer composition.
+  collision-aware editing, preserved layer composition and default-on compact
+  brush painting labeled **Paint all symbols at 1 × 1**.
 - Foreground/background shading, local and per-symbol fonts, whole text annotations
   for connected scripts, and a direct placement inspector.
 - ANSI SGR import/export in 16, 256, and RGB color, UTF-8 and CP437 interchange,
   strict compatibility checks and explicit lossy export options.
 - Footprint-aware weighted/Perlin generation, identity-aware presets, and connected
   rectangular road/water pieces with transactional lake generation.
+
+## Session follow-ups
+
+- **Library…** replacement and **Add from library…** category selection integrate
+  the Palette Builder with the library while retaining type/paste input. Picker
+  cancellation preserves unfinished inputs; replacements keep palette identity.
+- Cell hover labels show symbol names, with size/anchor information for rich tiles.
+- Desktop Brush Mix controls now live only in Brush. Mobile retains its mix controls
+  in the symbol sheet. Both Symbols views have a bottom **Edit palette…** link.
+- New terrain palettes use 48 library-linked map glyphs plus Clear across Land,
+  Water, Elevation, Vegetation, Features and Empty. They retain library dimensions,
+  stable IDs, map-specific colors/names and map-role semantics.
+- Existing terrain palettes stay intact on load. **Reset to Default** adopts the
+  refreshed starter and supports undo while preserving map data. Underground and
+  Structures retain their starter palettes/upgrade behavior.
+- Compact brush mode starts enabled for new sessions/projects. Turning it off uses
+  configured dimensions; generation and ANSI import keep their own footprints.
+
+See the [default palette legend](default-terrain-palette.md),
+[Unicode coverage](unicode-collections.md), and [library guide](symbol-library.md).
+
+## Semantic-generation extension
+
+The work branch now includes **Metadata & POIs…**: universal typed fields and
+weighted distributions, reusable templates/shorthand, additional visual and
+metadata/height layers, cell/region assignments with provenance, fixed/required/
+optional POIs, and pair/ordered/network road/path connections. Metadata defines
+blocked cells, costs and protection; rules validate footprint placement, boundary
+access, reachability and shortest-path distance.
+
+Optional weighted/Perlin terrain staging, POI placement and route drawing share a
+preview/apply transaction with one undo action. Failed/stale plans leave the map
+unchanged. Resolved game JSON distinguishes placed/unresolved POIs and current/stale
+generation results. Search is bounded; this initial vocabulary does not implement
+automatic bridges, 3D transitions or destructive/consumable puzzle mechanics.
+[Progression validation](progression.md) now supports reusable keys/locks, visit
+prerequisites and physical shortcut detection.
+
+See [the guide](semantic-generation.md) and
+[the worked project](../examples/semantic-poi-world.project.json). Existing v1/v2/v3
+projects still load. Activating semantic data/additional layers saves v4; older
+editors cannot read that format. Normal projects remain v3.
 
 ## Run and reproduce
 
@@ -40,14 +88,20 @@ python3 scripts/release.py
 The archive contains source, docs, examples, tests, a portable build, and a SHA-256
 manifest. Packaging uses sorted entries and fixed timestamps. A companion checksum
 covers the archive. The release script rebuilds and verifies every archived entry.
-No release has been published or pushed by this packaging process.
+Packaging does not publish a GitHub release or push a branch. `dist/` is ignored
+by Git, and previously generated ZIPs/HTML do not gain later edits automatically.
+Rebuild after checking out current source. If a chat-client artifact download fails,
+get the [work branch source](https://github.com/pablo0713-glitch/TERRASCII/tree/work)
+and run the build/package commands locally.
 
 ## Migration and data safety
 
 Save a backup JSON from the previous editor first. Open v1/v2 projects normally;
-old cells become 1×1 placements and existing palette, colors, routes, presets, layers,
-and biome data remain available. Existing v3 projects default to no annotations,
-1×1 route settings, and honoring specific font preferences. Saving writes v3 JSON.
+old cells become 1×1 placements and existing palettes, colors, routes, presets,
+layers and biome data remain available. Saved terrain palettes are not augmented
+with the refreshed defaults; adopting them is an explicit palette reset. Existing v3 projects default to no annotations,
+1×1 route settings, and honoring specific font preferences. Ordinary saves use v3;
+semantic projects use v4 and include a root `semantic` configuration version 1, or version 2 for progression rules.
 The legacy export API rejects data it cannot preserve, including labels and rich
 placements. Older editors cannot fully read these projects.
 
@@ -64,15 +118,18 @@ explicitly allowed and replace incompatible cell projections only when selected.
 
 ## Validation and practical limits
 
-Release verification covers 49 Node model/codec tests and 12 browser suites using
-source and portable builds, with desktop/mobile interactions, font decoding, JSON
-migration, save/load, undo/redo, generated routes, labels, imports and exports.
-The archive is separately checked for dependency embedding, corruption and hashes.
+The current session validation passed **75 model/codec tests and 18 browser suites**
+using source/portable builds and desktop/mobile cases. Coverage includes the new
+Unicode/manual-entry and palette workflows alongside migration, fonts, labels,
+generation, universal metadata, additional layers, POI constraints, keys/locks,
+physical prerequisite validation and interchange. The initial package checkpoint had 49 tests/12 suites;
+see [validation](validation-4.0.0.md) for current evidence and historical results.
+The release script verifies ZIP integrity and hashes whenever packaging is run.
 
-A measured workload of 4,096 placed tiles, 1,000 palette symbols, and 32 labels took
-about 0.3 seconds to render and 1.0–1.1 seconds to reload here; saving plus validation
-took about 0.1 seconds. `tests/performance_smoke.py` records fresh observations in
-`dist/performance.json`. These are workload measurements, not maximum-size promises.
+The performance suite measures 4,096 placements, 1,000 added palette symbols and
+32 labels, recording observations in `dist/performance.json`. The
+[validation report](validation-4.0.0.md) has the latest timings; these describe a
+bounded workload, not maximum-size performance guarantees.
 The editor still uses DOM cells and full-project undo snapshots; very large projects
 and embedded fonts increase memory and save costs. Browser storage has a finite
 quota: save JSON files regularly, especially after importing fonts or large packs.

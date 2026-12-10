@@ -1,34 +1,101 @@
-# Release verification — 4.0.0
+# Current verification — TERRASCII 4.0
 
-December 9, 2026. Node 24, Python 3.12, headless system Chromium on Linux.
+This report covers the current work-branch implementation and the documentation
+refresh, including changes after the original local 4.0.0 packaging checkpoint.
+Application version remains 4.0.0; ordinary projects use v3 and semantic projects use v4.
 
-- `node scripts/check.mjs --browser`: passed; 49 model/codec tests, 12 browser
-  suites, source and portable builds, desktop and mobile cases.
-- `node scripts/check.mjs`: repeated final syntax/model/build checks; passed.
-- Browser checks reported no JavaScript page errors.
-- Portable editor works over localhost with external requests blocked.
-- Independent HTML exports decode embedded per-symbol font assets.
-- Complete multilingual example project validates and loads successfully.
-- Desktop visual review checked shaped Arabic/Indic labels, emoji trees, block
-  shading, rectangular connected routes and editor controls.
+## Current complete check run
 
-The performance suite used 4,096 rich placements, 1,000 palette entries, and 32
-labels; the serialized project was 1,046,666 bytes. Observed timings in the full
-release run:
+The final complete `node scripts/check.mjs --browser` run passed **75 model/codec
+tests and all 18 browser suites** against the finished implementation. Environment:
+Node 24, Python 3.12, headless system Chromium on Linux. The checker validates JS
+syntax, runs the pure tests, builds the portable HTML and checks embedded
+dependencies. Browser suites reported no JavaScript page errors.
 
-| Build | Palette | Render | Save + validate | Load + render |
-|---|---:|---:|---:|---:|
-| / | 22 ms | 320 ms | 146 ms | 729 ms |
-| /dist/TERRASCII.html | 20 ms | 358 ms | 94 ms | 717 ms |
+Coverage includes source/portable builds, desktop/mobile controls, JSON migration,
+save/load, undo/redo, footprint editing, annotations, per-symbol/local fonts, ANSI,
+terrain/routes, custom packs, Unicode category browsing, manual scalar/grapheme
+entry, Palette Builder pickers, compact brush defaults, edit-palette links, and
+refreshed terrain defaults/reset with preservation of saved custom palettes,
+universal field/template/weighted editing, metadata/height regions, additional
+visual layers, v4 authoring, resolved game export, POI constraints, staged terrain
+and connected roads with atomic preview/apply, reusable keys, locked POIs,
+prerequisite visits, physical shortcut detection, stale-proof handling and
+selected-map progression dependency checks.
+The worked semantic POI project was generated, validated, reopened and visually
+reviewed, including a blocked cliff band, woodland composition, ownership/elevation
+and entrance/shop/boss roads. Exported generation status remained validated after
+reopening.
+The source and portable cell hover names and retained Brush-panel mix selection
+were also verified through targeted browser checks during the session.
 
-These timings measure this workload and environment only. Earlier runs ranged
-from about 0.7–1.1 seconds for loading. Full-project history and DOM rendering still
-have costs on larger projects; no claim is made about maximum-size performance.
+## Browser suite inventory
 
-`python3 scripts/release.py` rebuilds the portable editor, verifies ZIP integrity
-and every entry against its SHA-256 manifest. Repeating packaging produces the same
-archive checksum. The generated archive and companion checksum are in `dist/`.
+- `tests/ansi_tools_smoke.py`
+- `tests/browser_smoke.py`
+- `tests/compact_tiles_smoke.py`
+- `tests/default_palette_smoke.py`
+- `tests/font_tools_smoke.py`
+- `tests/manual_unicode_smoke.py`
+- `tests/pack_imports_smoke.py`
+- `tests/palette_library_smoke.py`
+- `tests/performance_smoke.py`
+- `tests/progression_tools_smoke.py`
+- `tests/rich_editor_smoke.py`
+- `tests/route_tools_smoke.py`
+- `tests/scene_tools_smoke.py`
+- `tests/semantic_tools_smoke.py`
+- `tests/symbol_fonts_smoke.py`
+- `tests/symbol_library_smoke.py`
+- `tests/terrain_generation_smoke.py`
+- `tests/unicode_library_smoke.py`
 
-Direct file-origin browser automation was blocked by environment policy. Testing
-used localhost; manually check direct file opening in your intended browser.
-See [release notes](release-4.0.0.md) for supported formats and practical limits.
+## Measured workload
+
+The performance suite uses 4,096 rich placements, 1,000 added palette entries,
+and 32 labels, with the complete expanded library loaded. Current observations:
+
+| Build | Palette | Render | Save + validate | Load + render | JSON bytes |
+|---|---:|---:|---:|---:|---:|
+| `/` | 21 ms | 342 ms | 120 ms | 945 ms | 1,050,410 |
+| `/dist/TERRASCII.html` | 21 ms | 394 ms | 103 ms | 1193 ms | 1,050,410 |
+
+These are baseline editing workload observations on this machine, not timings
+for the bounded semantic solver. Semantic workflows are covered by the dedicated
+model/browser cases and worked example. Full-project undo, embedded assets
+and DOM rendering cost more memory/time on larger projects; no maximum-size claim
+is made. Save JSON regularly because browser storage has a finite quota.
+
+## Documentation and data audit
+
+Root README, feature inventory and architecture plus every guide in `docs/` were
+reviewed against the current implementation. Outdated milestone statements were
+replaced with current workflows. Relative Markdown links/section anchors and
+Unicode/default-palette counts were checked. The project license was retained.
+Generated Unicode data previously reproduced with identical SHA-256 hashes using
+Python's Unicode 15.0 database; newer Unicode databases can change coverage counts.
+
+## Original package checkpoint and artifact scope
+
+The initial local package, verified December 9, 2026, passed 49 model tests and 12
+browser suites. Its ZIP integrity, per-entry SHA-256 manifest and reproducible
+packaging were checked twice. Those results describe that checkpoint, rather than
+asserting that an old archive includes newer work-branch changes.
+
+The completion pass rebuilt the portable editor and the local release ZIP from the
+finished checkout, including both semantic worked projects and the updated guides.
+Archive integrity, per-entry hashes and reproducibility were verified. No GitHub
+release was published. Run `python3 scripts/release.py` to reproduce the package;
+generated `dist/` outputs are ignored by Git. Chat artifact downloads depend on
+client support; source checkout plus local packaging is an alternative.
+
+## Remaining manual coverage
+
+Direct `file://` browser automation is blocked by this environment's policy. Both
+builds were tested over localhost, including the portable editor with external
+requests blocked. Check direct file opening/storage/download behavior in the target
+browser. Glyph availability, emoji rendering and system-font portability depend on
+fonts/browser; successful model validation does not guarantee every glyph is drawn.
+
+See [release and migration notes](release-4.0.0.md) and the
+[documentation index](README.md) for supported workflows and limits.

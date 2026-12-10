@@ -5,6 +5,7 @@
 (function (root) {
   'use strict';
   const scene = typeof module !== 'undefined' && module.exports ? require('./scene-model.js') : root.TerrasciiScene;
+  const metadata = typeof module !== 'undefined' && module.exports ? require('./metadata-model.js') : root.TerrasciiMetadata;
   const clone = value => JSON.parse(JSON.stringify(value));
   function integer(value, minimum, name) {
     if (!Number.isSafeInteger(value) || value < minimum) throw new Error(`Invalid ${name}`);
@@ -125,7 +126,7 @@
     return { ...metadata, version: 3, symbols, layers };
   }
   function validate(project) {
-    if (project?.version !== 3 || !Array.isArray(project.layers) || !project.symbols) throw new Error('Expected a v3 project');
+    if (![3,4].includes(project?.version) || !Array.isArray(project.layers) || !project.symbols) throw new Error('Expected a v3/v4 project');
     if (!project.layers.length) throw new Error('Missing layers');
     integer(project.gridCols, 1, 'grid columns'); integer(project.gridRows, 1, 'grid rows');
     for (const [id, data] of Object.entries(project.symbols)) {
@@ -133,6 +134,9 @@
       symbol(data);
     }
     for (const layer of project.layers) { occupancy(layer, boundsOf(project), project.symbols); scene.labels(layer.labels, boundsOf(project)); }
+    if(project.version===4&&!project.semantic)throw new Error('Missing semantic project');
+    if(project.version===4){const ids=new Set();for(const layer of project.layers){if(typeof layer.id!=='string'||!layer.id||ids.has(layer.id))throw new Error('Invalid or duplicate visual layer ID');ids.add(layer.id);if(layer.order!==undefined&&(!Number.isInteger(layer.order)||Math.abs(layer.order)>100000))throw new Error('Invalid visual layer order');}}
+    if(project.version===4||project.semantic){const state=metadata.normalize(project.semantic,boundsOf(project));for(const def of Object.values(project.symbols))if(def.semantic?.values)metadata.values(def.semantic.values,state.fields);for(const layer of project.layers)for(const tile of layer.placements)if(tile.semantic?.values)metadata.values(tile.semantic.values,state.fields);}
     return project;
   }
   function serialize(project) { return JSON.stringify(validate(project)); }
@@ -141,6 +145,7 @@
   // graphemes silently into a format incapable of preserving them.
   function toLegacy(project) {
     validate(project);
+    if(project.version===4||project.semantic?.enabled)throw new Error('Semantic projects cannot be exported as legacy maps');
     const bounds = boundsOf(project);
     const layers = project.layers.map(layer => {
       if (layer.labels?.length) throw new Error('Labels require the v3 format');

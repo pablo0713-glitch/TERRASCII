@@ -73,8 +73,8 @@
   · Pure HTML + CSS + vanilla JS — no frameworks or runtime dependencies
   · Modular source; scripts/build.mjs produces a self-contained distribution
   · All mutable state is module-level variables (see STATE section)
-  · Project schema: JSON v3 placements, symbol definitions, styles, semantics, presets
-  · Undo/redo: full v3 project snapshots on an array stack (50 max)
+  · Project schema: JSON v3 placements; v4 adds metadata layers, POIs and generation rules
+  · Undo/redo: full project snapshots on an array stack (50 max)
   · Brush painting: square radius applied to all cells within brushRadii[brushSize]
   · Flood fill: 4-connected or 8-connected (diagonal), switchable via fillConn
   · Generation algorithms are fully self-contained:
@@ -169,6 +169,7 @@
       <p id="brush-single-cell-help" class="single-cell-help">Turn off to paint using each symbol’s saved width and height.</p>
       <button class="sbtn" onclick="openFontTools()">Map font…</button>
       <button class="sbtn" onclick="openAnsiTools()">ANSI colors…</button>
+      <button class="sbtn" onclick="openSemanticWorkbench()">Metadata &amp; POIs…</button>
       <button class="sbtn" onclick="openTextLabels()">Text labels…</button>
       <button class="sbtn" onclick="openPlacementInspector()">Edit placed tile…</button>
       <div data-map-font-status class="tile-style-summary">Map font: default</div>
@@ -858,6 +859,7 @@
       <p id="mobile-single-cell-help" class="single-cell-help">Turn off to paint using each symbol’s saved width and height.</p>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openFontTools()">Map font…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openAnsiTools()">ANSI colors…</button>
+      <button class="sbtn" onclick="closeSheet('sheet-tools');openSemanticWorkbench()">Metadata &amp; POIs…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openTextLabels()">Text labels…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openPlacementInspector()">Edit placed tile…</button>
       <div data-map-font-status class="tile-style-summary">Map font: default</div>
@@ -1096,7 +1098,83 @@
  <label>Foreground (blank inherits) <input id="placement-foreground" type="text"></label><label><input id="placement-background-enabled" type="checkbox"> Background</label><input id="placement-background" type="text" aria-label="Tile background">
  <label>Font <select id="placement-font" onchange="updateFontPreferenceField('placement')"></select></label><input id="placement-font-name" type="text" maxlength="120" placeholder="System font family" aria-label="Named font" hidden><label><input id="placement-replace" type="checkbox"> Replace complete overlapping tiles</label><div id="placement-error" role="alert"></div><p>Move, resize, or recolor this placement. Its biome metadata is preserved. Labels are edited separately.</p></div>
  <div class="modal-foot"><button class="sbtn" onclick="closeModal('modal-placement-inspector')">Cancel</button><button class="sbtn green" onclick="applyPlacementTransform()">Apply tile changes</button></div></div></div>
+
+<div class="modal-bg" id="modal-semantics"><div class="modal semantic-modal" role="dialog" aria-modal="true" aria-labelledby="semantic-title">
+ <div class="modal-hdr"><h2 id="semantic-title">Metadata & POI generation</h2><button class="modal-x" aria-label="Close metadata tools" onclick="closeSemanticWorkbench()">✕</button></div>
+ <div class="semantic-tabs">
+<button class="sbtn" data-sem-tab="layers" onclick="setSemanticTab('layers')">Layers</button><button class="sbtn" data-sem-tab="fields" onclick="setSemanticTab('fields')">Fields & templates</button><button class="sbtn" data-sem-tab="regions" onclick="setSemanticTab('regions')">Cell / region data</button><button class="sbtn" data-sem-tab="pois" onclick="setSemanticTab('pois')">POIs</button><button class="sbtn" data-sem-tab="connections" onclick="setSemanticTab('connections')">Connections</button><button class="sbtn" data-sem-tab="generate" onclick="setSemanticTab('generate')">Inspect & generate</button><button class="sbtn" data-sem-tab="json" onclick="setSemanticTab('json')">Project rules JSON</button></div><div class="modal-body">
+ <p>Define data, reserve locations, then preview connections before applying. Coordinates start at zero; map indices follow the world grid. Edits save to the project and support undo.</p>
+ <div id="semantic-report" role="status" aria-live="polite"></div><button class="sbtn" onclick="toggleSemanticOverlays()">Show / hide map data overlays</button>
+ <section data-sem-pane="layers">
+  <h3>Visual layers</h3><p>Display order is bottom to top. Elevation is an explicit metadata value, independent of this order.</p><div id="semantic-visual-list"></div>
+  <label>New visual layer <input id="sem-visual-name" placeholder="Roads, second floor, decorations…"></label><label><input id="sem-copy-palette" type="checkbox" checked> Copy the active palette</label><button class="sbtn" onclick="addSemanticVisualLayer()">Add visual layer</button>
+  <h3>Metadata / height layers</h3><div id="semantic-data-layer-list"></div>
+  <label>Edit layer <select id="sem-layer-choice" onchange="loadSemanticLayer()"></select></label><label>Name <input id="sem-layer-name" value="World data"></label>
+  <label>Kind <select id="sem-layer-kind"><option value="metadata">Metadata</option><option value="height">Height field</option></select></label>
+  <label>Priority <input id="sem-layer-priority" type="number" value="0" step="1"></label><label>Overlay color <input id="sem-layer-color" type="color" value="#88bbff"></label>
+  <label><input id="sem-layer-enabled" type="checkbox" checked> Include data in resolution and generation</label><label><input id="sem-layer-visible" type="checkbox" checked> Show overlay</label>
+  <button class="sbtn" onclick="saveSemanticLayer()">Save metadata layer</button><button class="sbtn red" onclick="deleteSemanticLayer()">Delete metadata layer</button>
+ </section>
+ <section data-sem-pane="fields" hidden>
+  <h3>User-defined fields</h3><label>Edit field <select id="sem-field-choice" onchange="loadSemanticField()"></select></label><label>Key / namespace <input id="sem-field-key" placeholder="ownership.faction"></label><label>Display name <input id="sem-field-name" placeholder="Owner"></label>
+  <label>Type <select id="sem-field-type"><option value="text">Text</option><option value="number">Number</option><option value="boolean">Boolean</option><option value="choice">Choice</option><option value="list">List</option><option value="object">JSON object</option><option value="weighted">Weighted distribution</option></select></label>
+  <label>Merge policy <select id="sem-field-merge"><option value="override">Override by priority</option><option value="sum">Add numbers</option><option value="union">Combine lists</option><option value="error">Report conflicting values</option></select></label>
+  <label>Weight interpretation <select id="sem-field-weight-mode"><option value="relative">Relative likelihood</option><option value="percent">Percentages (total 100)</option></select></label>
+  <label>Unit (optional) <input id="sem-field-unit" placeholder="m"></label><div class="semantic-grid"><label>Minimum (optional) <input id="sem-field-min" type="number" step="any"></label><label>Maximum (optional) <input id="sem-field-max" type="number" step="any"></label></div>
+  <label>Choices, one per line <textarea id="sem-field-choices" rows="3"></textarea></label><label>Default value as JSON (blank = no default) <textarea id="sem-field-default" rows="2" placeholder='"Unclaimed"'></textarea></label>
+  <button class="sbtn" onclick="saveSemanticField()">Save field</button><button class="sbtn red" onclick="deleteSemanticField()">Delete field</button>
+  <h3>Reusable templates</h3><label>Edit template <select id="sem-template-choice" onchange="loadSemanticTemplate()"></select></label><label>Name <input id="sem-template-name" placeholder="Northern forest"></label><div id="sem-template-values"></div>
+  <button class="sbtn" onclick="saveSemanticTemplate()">Save template</button><button class="sbtn red" onclick="deleteSemanticTemplate()">Delete template</button>
+ </section>
+ <section data-sem-pane="regions" hidden>
+  <h3>Attach data to cells, tiles or rectangles</h3><label>Edit region <select id="sem-region-choice" onchange="loadSemanticRegion()"></select></label><label>Name <input id="sem-region-name" value="Cell data"></label><label>Metadata layer <select id="sem-region-layer"></select></label>
+  <button class="sbtn" onclick="useSemanticSelection('sem-region')">Use current selection / tile</button>
+<div class="semantic-grid"><label>Map index<input id="sem-region-map" type="number" step="1" value="0"></label><label>Column<input id="sem-region-x" type="number" step="1" value="0"></label><label>Row<input id="sem-region-y" type="number" step="1" value="0"></label><label>Width<input id="sem-region-width" type="number" step="1" value="1"></label><label>Height<input id="sem-region-height" type="number" step="1" value="1"></label></div>
+  <label>Templates (select any) <select id="sem-region-templates" multiple size="4"></select></label><div id="sem-region-values"></div>
+  <label>Optional shorthand <textarea id="sem-region-syntax" rows="3" placeholder='Border | ownership.faction="North"; movement.cost=2'></textarea></label><button class="sbtn" onclick="parseSemanticForm('sem-region')">Preview shorthand in fields</button>
+  <button class="sbtn" onclick="saveSemanticRegion()">Save cell / region data</button><button class="sbtn red" onclick="deleteSemanticRegion()">Delete region</button>
+ </section>
+ <section data-sem-pane="pois" hidden>
+  <h3>Points of interest</h3><label>Edit POI <select id="sem-poi-choice" onchange="loadSemanticPOI()"></select></label><label>Name <input id="sem-poi-name" value="Entrance"></label><label>Marker glyph <input id="sem-poi-glyph" value="⚑"></label>
+  <label>Placement <select id="sem-poi-mode"><option value="fixed">Fixed location</option><option value="required">Required — find a location</option><option value="optional">Optional — place when possible</option></select></label>
+  <button class="sbtn" onclick="useSemanticSelection('sem-poi')">Use current selection / tile</button><button class="sbtn" onclick="pickSemanticPOICell()">Pick location on map</button>
+<div class="semantic-grid"><label>Map index<input id="sem-poi-map" type="number" step="1" value="0"></label><label>Column<input id="sem-poi-x" type="number" step="1" value="0"></label><label>Row<input id="sem-poi-y" type="number" step="1" value="0"></label><label>Width<input id="sem-poi-width" type="number" step="1" value="1"></label><label>Height<input id="sem-poi-height" type="number" step="1" value="1"></label></div>
+  <p>Fixed POIs use the location above. Required/optional POIs use its map and size, searching the allowed rectangle below. Their resolved position is shown after preview/apply.</p>
+  <div class="semantic-grid"><label>Allowed column <input id="sem-poi-allowed-x" type="number" value="0"></label><label>Allowed row <input id="sem-poi-allowed-y" type="number" value="0"></label><label>Allowed width <input id="sem-poi-allowed-width" type="number"></label><label>Allowed height <input id="sem-poi-allowed-height" type="number"></label></div>
+  <label>Boundary constraint <select id="sem-poi-edge"><option value="any">Anywhere in allowed area</option><option value="north">North edge of selected map</option><option value="south">South edge of selected map</option><option value="west">West edge of selected map</option><option value="east">East edge of selected map</option></select></label>
+  <div class="semantic-grid"><label>Entrance column within footprint (optional) <input id="sem-poi-port-x" type="number" placeholder="Automatic"></label><label>Entrance row within footprint (optional) <input id="sem-poi-port-y" type="number" placeholder="Automatic"></label></div>
+  <h3>Keys, locks and prerequisites</h3><label>Keys granted here (one per line) <textarea id="sem-poi-grants" rows="2" placeholder="silver-key"></textarea></label><label>Keys required to enter (one per line) <textarea id="sem-poi-requires" rows="2" placeholder="silver-key"></textarea></label><label>POIs that must be visited first <select id="sem-poi-visits" multiple size="4"></select></label><label><input id="sem-poi-physical" type="checkbox"> Terrain must force those visits — reject shortcuts around prerequisites</label><p>Keys are reusable and not consumed. Set the progression start and goals in Inspect &amp; generate. Locked POIs block their entire footprint until requirements are met.</p>
+  <label>Templates <select id="sem-poi-templates" multiple size="4"></select></label><div id="sem-poi-values"></div>
+  <label>Optional shorthand <textarea id="sem-poi-syntax" rows="3" placeholder='Shop | poi.kind="shop"; navigation.blocked=false'></textarea></label><button class="sbtn" onclick="parseSemanticForm('sem-poi')">Preview shorthand in fields</button>
+  <button class="sbtn" onclick="saveSemanticPOI()">Save POI</button><button class="sbtn red" onclick="deleteSemanticPOI()">Delete POI and its connections</button>
+ </section>
+ <section data-sem-pane="connections" hidden>
+  <h3>POI roads, paths and reachability</h3><label>Edit connection <select id="sem-link-choice" onchange="loadSemanticConnection()"></select></label><label>Name <input id="sem-link-name" value="Entrance to boss"></label>
+  <label>Mode <select id="sem-link-mode"><option value="pair">Between two POIs</option><option value="ordered">Ordered itinerary</option><option value="network">Connected network</option></select></label>
+  <label>Add a POI <select id="sem-link-add-poi"></select></label><button class="sbtn" onclick="appendSemanticConnectionPOI()">Append to connection</button><ol id="sem-link-order"></ol>
+  <label>Style <select id="sem-link-style"><option value="road">Road (cardinal)</option><option value="path">Path (diagonals allowed)</option></select></label><label><input id="sem-link-draw" type="checkbox" checked> Draw visible route tiles (off = reachability only)</label>
+  <div class="semantic-grid"><label>Piece width <input id="sem-link-width" type="number" value="1" min="1" max="8"></label><label>Piece height <input id="sem-link-height" type="number" value="1" min="1" max="8"></label><label>Minimum shortest-path steps <input id="sem-link-min" type="number" value="0" min="0"></label><label>Maximum steps (optional) <input id="sem-link-max" type="number" min="0"></label><label>Extra network links <input id="sem-link-loops" type="number" value="0" min="0" max="100"></label></div>
+<label>Foreground <input id="sem-link-foreground" type="color" value="#d0b868"></label><label>Background (optional #RRGGBB) <input id="sem-link-background" type="text" placeholder="None"></label>
+  <p>Distances are measured on the traversable cell graph. Ordered routes do not prevent shortcuts or implement keys/locks. Networks build a spanning tree by POI proximity, with optional extra links.</p>
+  <button class="sbtn" onclick="saveSemanticConnection()">Save connection</button><button class="sbtn red" onclick="deleteSemanticConnection()">Delete connection</button>
+ </section>
+ <section data-sem-pane="generate" hidden>
+  <h3>Resolve cell data</h3><button class="sbtn" onclick="inspectSemanticSelection()">Inspect current selection / cell</button><pre id="sem-inspection"></pre>
+  <h3>Progression validation</h3><label><input id="sem-progression-enabled" type="checkbox"> Validate keys, locks and prerequisite visits</label><label>Start POI <select id="sem-progression-start"></select></label><label>Required goals <select id="sem-progression-goals" multiple size="4"></select></label><label>Starting keys, one per line <textarea id="sem-progression-keys" rows="2"></textarea></label><label>Game movement <select id="sem-progression-movement"><option value="cardinal">Cardinal (4-connected)</option><option value="diagonal">Diagonal (8-connected, no corner cutting)</option></select></label><button class="sbtn" onclick="saveSemanticProgression()">Save progression rules</button><button class="sbtn" onclick="loadSemanticProgressionDemo()">Load key → gate → boss example</button>
+  <h3>Plan POIs and connections</h3><div class="semantic-grid"><label>Seed <input id="sem-seed" type="number" value="42"></label><label>Placement attempt limit <input id="sem-attempts" type="number" value="20" min="1" max="100"></label></div>
+  <label>Blocked field <select id="sem-blocked-field"></select></label><label>Traversal-cost field <select id="sem-cost-field"></select></label><label>Generation-protection field <select id="sem-protected-field"></select></label><label>Elevation field <select id="sem-elevation-field"></select></label><label>Legacy weighted-syntax field <select id="sem-legacy-field"></select></label>
+  <label>Route output <select id="sem-output-layer"></select></label><label><input id="sem-replace-output" type="checkbox"> Replace complete manually placed tiles on the output layer</label>
+  <label><input id="sem-stage-terrain" type="checkbox"> Stage weighted / Perlin terrain before connecting POIs</label><label>Terrain target layer <select id="sem-terrain-layer"></select></label><p>Uses the current Generate settings, preserving fixed/protected footprints. Terrain, POIs and routes apply together only after validation.</p>
+  <button class="sbtn" onclick="saveSemanticSettings()">Save field bindings / settings</button><button class="sbtn" onclick="loadSemanticDemo()">Load entrance → shop → boss example</button>
+  <button class="sbtn green" onclick="previewSemanticGeneration()">Preview generation</button><button class="sbtn green" id="sem-apply-plan" disabled onclick="applySemanticGeneration()">Apply preview</button><button class="sbtn" onclick="showSemanticPreviewOnMap()">View preview on map</button><pre id="sem-plan-report"></pre>
+  <label><input id="sem-export-provenance" type="checkbox"> Include value provenance in game export</label><button class="sbtn" onclick="downloadSemanticGameExport()">Export resolved game JSON</button>
+ </section>
+ <section data-sem-pane="json" hidden><h3>Project semantic rules</h3><p>Advanced JSON for fields, templates, metadata layers, regions, POIs, connections and settings. Changes validate before applying. No code is executed.</p><button class="sbtn" onclick="refreshSemanticJSON()">Refresh from project</button><textarea id="sem-json" rows="20" spellcheck="false"></textarea><button class="sbtn" onclick="applySemanticJSON()">Apply rules JSON</button></section>
+ </div></div></div>
 <script src="src/scene-model.js"></script>
+<script src="src/metadata-model.js"></script>
+<script src="src/progression-model.js"></script>
+<script src="src/semantic-planner.js"></script>
 <script src="src/tile-model.js"></script>
 <script src="src/symbol-reference.js"></script>
 <script src="src/symbol-packs.js"></script>
@@ -1115,6 +1193,7 @@
 <script src="src/terrain-generation.js"></script>
 <script src="src/route-tools.js"></script>
 <script src="src/scene-tools.js"></script>
+<script src="src/semantic-tools.js"></script>
 <script>boot();</script>
 </body>
 </html>

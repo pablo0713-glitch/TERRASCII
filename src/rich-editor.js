@@ -200,9 +200,9 @@ applyProjectJSON = function (input, preserveHistory = false) {
   let prepared, rich;
   const previous = { layers, activeLayerIdx, GRID_COLS, GRID_ROWS, TILE_W, TILE_H, CELL_PX, activeMap, projectName, genPresets, riverPairs, roadPairs };
   try {
-    if (input?.version === 3) {
+    if ([3,4].includes(input?.version)) {
       const project = TerrasciiTiles.deserialize(JSON.stringify(input));
-      if (project.gridCols > 10 || project.gridRows > 10 || project.tileW > 64 || project.tileH > 64 || project.layers.length > 3 || !project.layers.length) return false;
+      if (project.gridCols > 10 || project.gridRows > 10 || project.tileW > 64 || project.tileH > 64 || project.layers.length > 64 || !project.layers.length) return false;
       prepared = { ...project, version: 2, layers: project.layers.map(layer => ({ ...layer,
         maps: Array.from({ length: project.gridCols * project.gridRows }, () => Array.from({ length: project.tileH }, () => ' '.repeat(project.tileW))), cellColors: {} })) };
       rich = project.layers.map(layer => layer.placements.map(tile => ({ ...tile,
@@ -255,7 +255,7 @@ getLayerCell = function (layer, mi, r, c) {
 };
 getCompositeCell = function (mi, r, c) {
   let result = { ch: ' ', color: '', background: '', occupied: false };
-  for (const layer of [layers[1], layers[0], layers[2]]) {
+  for (const layer of compositingLayers()) {
     if (!layer?.visible) continue;
     const value = getLayerCell(layer, mi, r, c);
     if (value.occupied) result = value;

@@ -1538,3 +1538,37 @@ body.screenshot-mode { padding-bottom: 0 !important; }
 .palette-footer {flex-shrink:0;padding:12px 14px;border-top:1px solid var(--border);}
 .palette-edit-link {background:none;border:0;padding:4px 0;color:var(--accent);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;}
 .palette-edit-link:hover {color:var(--text);}
+
+.semantic-modal {width:1040px;max-width:calc(100vw - 24px);}
+.semantic-tabs {display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);}
+.semantic-modal [hidden] {display:none!important;}
+.semantic-modal section {font-size:12px;line-height:1.5;}
+.semantic-modal h3 {margin:14px 0 10px;color:var(--accent);}
+.semantic-modal label {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.semantic-modal input:not([type=checkbox]):not([type=color]),.semantic-modal select,.semantic-modal textarea {min-width:0;max-width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border2);padding:6px;font-family:var(--mono);}
+.semantic-modal label>input:not([type=checkbox]):not([type=color]),.semantic-modal label>select,.semantic-modal textarea {flex:1;}
+.semantic-modal textarea {width:100%;min-height:50px;}
+.semantic-grid {display:flex;flex-wrap:wrap;gap:12px;}
+.semantic-grid label {flex:1 1 110px;}
+.semantic-grid input {width:75px;}
+.semantic-layer-row {display:flex;gap:6px;align-items:center;margin:6px 0;}
+.semantic-layer-row input {flex:1;width:120px;}
+.semantic-value {border-top:1px solid var(--border);padding:6px 0;}
+.semantic-value>input,.semantic-value>select {width:100%;}
+.semantic-weight-row {display:flex;gap:6px;margin:4px 0;}
+.semantic-weight-row input:first-child {flex:1;width:100px;}
+.semantic-weight-row input[type=number] {width:85px;}
+.semantic-modal pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;background:#090b10;padding:10px;}
+#semantic-report {color:var(--accent);overflow-wrap:anywhere;}
+#semantic-report.error {color:#ff9090;}
+#semantic-data-layer-list {white-space:pre-wrap;}
+#sem-link-order li {margin:8px 0;overflow-wrap:anywhere;}
+#sem-link-order button {margin-left:6px;}
+.semantic-overlay {position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+.semantic-map-box {position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.semantic-region {border:1px solid;opacity:.5;background:color-mix(in srgb,currentColor 10%,transparent);}
+.semantic-poi {border:1px dashed;background:#201b0caa;z-index:2;}
+.semantic-poi-name {position:absolute;top:100%;left:0;white-space:nowrap;font-size:10px;background:#16130be6;padding:1px 3px;}
+.semantic-route-preview {border:1px dotted;background:#18352dcc;opacity:.8;font-size:14px;}
+
+.semantic-modal .sbtn:disabled {opacity:.45;cursor:default;}

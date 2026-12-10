@@ -1,0 +1,6946 @@
+{
+  "version": 4,
+  "name": "Progression — silver key, gate and boss",
+  "gridCols": 1,
+  "gridRows": 1,
+  "tileW": 18,
+  "tileH": 18,
+  "cellPx": 22,
+  "activeLayerIdx": 0,
+  "layers": [
+    {
+      "semanticGenerated": false,
+      "id": "terrain",
+      "name": "Terrain",
+      "visible": true,
+      "categories": [
+        {
+          "id": "terrain-land",
+          "name": "Land",
+          "color": "#82c860",
+          "symbols": [
+            {
+              "id": "terrain-land-grassland",
+              "libraryId": "unicode-punctuation-U+002E",
+              "char": ".",
+              "name": "Grassland",
+              "color": "#78c85a",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "grassland"
+              }
+            },
+            {
+              "id": "terrain-land-plains",
+              "libraryId": "unicode-punctuation-U+00B7",
+              "char": "·",
+              "name": "Open plains",
+              "color": "#c5bb75",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "plains"
+              }
+            },
+            {
+              "id": "terrain-land-sand",
+              "libraryId": "unicode-boxdrawing-U+2591",
+              "char": "░",
+              "name": "Sand / dunes",
+              "color": "#d8bc82",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "sand"
+              }
+            },
+            {
+              "id": "terrain-land-gravel",
+              "libraryId": "unicode-boxdrawing-U+2592",
+              "char": "▒",
+              "name": "Gravel / stony ground",
+              "color": "#aaa398",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "gravel"
+              }
+            },
+            {
+              "id": "terrain-land-soil",
+              "libraryId": "braille-U+2804",
+              "char": "⠄",
+              "name": "Bare soil",
+              "color": "#bc966b",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "soil"
+              }
+            },
+            {
+              "id": "terrain-land-rough-ground",
+              "libraryId": "braille-U+283F",
+              "char": "⠿",
+              "name": "Rough ground",
+              "color": "#ba9b78",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "rough-ground"
+              }
+            },
+            {
+              "id": "terrain-land-badlands",
+              "libraryId": "unicode-math-U+2234",
+              "char": "∴",
+              "name": "Badlands",
+              "color": "#d38760",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "badlands"
+              }
+            },
+            {
+              "id": "terrain-land-farmland",
+              "libraryId": "unicode-shapes-U+25A4",
+              "char": "▤",
+              "name": "Cultivated fields",
+              "color": "#b6c66d",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "land",
+                "mapFeature": "farmland"
+              }
+            }
+          ]
+        },
+        {
+          "id": "terrain-water",
+          "name": "Water",
+          "color": "#5aaee8",
+          "symbols": [
+            {
+              "id": "terrain-water-shallow",
+              "libraryId": "unicode-math-U+007E",
+              "char": "~",
+              "name": "Shallow water",
+              "color": "#7bcdf2",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "shallow"
+              }
+            },
+            {
+              "id": "terrain-water-deep",
+              "libraryId": "unicode-math-U+2248",
+              "char": "≈",
+              "name": "Deep water",
+              "color": "#438fc7",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "deep"
+              }
+            },
+            {
+              "id": "terrain-water-open-water",
+              "libraryId": "unicode-math-U+224B",
+              "char": "≋",
+              "name": "Open water / waves",
+              "color": "#56b8df",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "open-water"
+              }
+            },
+            {
+              "id": "terrain-water-stream",
+              "libraryId": "unicode-math-U+223F",
+              "char": "∿",
+              "name": "Stream",
+              "color": "#8bd5e8",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "stream"
+              }
+            },
+            {
+              "id": "terrain-water-current",
+              "libraryId": "unicode-arrows-U+219D",
+              "char": "↝",
+              "name": "Water current",
+              "color": "#69bddd",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "current"
+              }
+            },
+            {
+              "id": "terrain-water-river-horizontal",
+              "libraryId": "unicode-boxdrawing-U+2550",
+              "char": "═",
+              "name": "River — east / west",
+              "color": "#65b3df",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "river-horizontal"
+              }
+            },
+            {
+              "id": "terrain-water-river-vertical",
+              "libraryId": "unicode-boxdrawing-U+2551",
+              "char": "║",
+              "name": "River — north / south",
+              "color": "#65b3df",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "river-vertical"
+              }
+            },
+            {
+              "id": "terrain-water-spring",
+              "libraryId": "unicode-math-U+2299",
+              "char": "⊙",
+              "name": "Spring / water source",
+              "color": "#9edfe9",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "spring"
+              }
+            },
+            {
+              "id": "terrain-water-hot-spring",
+              "libraryId": "unicode-misc-U+2668",
+              "char": "♨",
+              "name": "Hot springs",
+              "color": "#80c9d5",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "water",
+                "mapFeature": "hot-spring"
+              }
+            }
+          ]
+        },
+        {
+          "id": "terrain-elevation",
+          "name": "Elevation",
+          "color": "#c8b898",
+          "symbols": [
+            {
+              "id": "terrain-elevation-foothills",
+              "libraryId": "unicode-shapes-U+25B3",
+              "char": "△",
+              "name": "Foothills",
+              "color": "#b9a57e",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "foothills"
+              }
+            },
+            {
+              "id": "terrain-elevation-peak",
+              "libraryId": "unicode-shapes-U+25B2",
+              "char": "▲",
+              "name": "Mountain peak",
+              "color": "#e4dfd3",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "peak"
+              }
+            },
+            {
+              "id": "terrain-elevation-mountain-range",
+              "libraryId": "unicode-misc-U+26F0",
+              "char": "⛰",
+              "name": "Mountain range",
+              "color": "#c3beb0",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "mountain-range"
+              }
+            },
+            {
+              "id": "terrain-elevation-ridge",
+              "libraryId": "unicode-math-U+2227",
+              "char": "∧",
+              "name": "Ridge",
+              "color": "#c0a383",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "ridge"
+              }
+            },
+            {
+              "id": "terrain-elevation-cliff",
+              "libraryId": "unicode-math-U+2293",
+              "char": "⊓",
+              "name": "Cliff / escarpment",
+              "color": "#a8927c",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "cliff"
+              }
+            },
+            {
+              "id": "terrain-elevation-basin",
+              "libraryId": "unicode-shapes-U+25BC",
+              "char": "▼",
+              "name": "Basin / depression",
+              "color": "#a38d76",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "basin"
+              }
+            },
+            {
+              "id": "terrain-elevation-boulder",
+              "libraryId": "unicode-shapes-U+25CF",
+              "char": "●",
+              "name": "Boulder",
+              "color": "#b5b0a7",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "boulder"
+              }
+            },
+            {
+              "id": "terrain-elevation-scree",
+              "libraryId": "unicode-shapes-U+25CC",
+              "char": "◌",
+              "name": "Scree / scattered stone",
+              "color": "#c3b9a8",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "scree"
+              }
+            },
+            {
+              "id": "terrain-elevation-outcrop",
+              "libraryId": "unicode-shapes-U+2B22",
+              "char": "⬢",
+              "name": "Rock outcrop",
+              "color": "#aaa69e",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "outcrop"
+              }
+            },
+            {
+              "id": "terrain-elevation-solid-rock",
+              "libraryId": "unicode-boxdrawing-U+2588",
+              "char": "█",
+              "name": "Impassable rock",
+              "color": "#867e73",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "elevation",
+                "mapFeature": "solid-rock"
+              }
+            }
+          ]
+        },
+        {
+          "id": "terrain-vegetation",
+          "name": "Vegetation",
+          "color": "#4ade78",
+          "symbols": [
+            {
+              "id": "terrain-vegetation-woodland",
+              "libraryId": "unicode-misc-U+2663",
+              "char": "♣",
+              "name": "Broadleaf woodland",
+              "color": "#66b85b",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "woodland"
+              }
+            },
+            {
+              "id": "terrain-vegetation-conifer-woodland",
+              "libraryId": "unicode-misc-U+2660",
+              "char": "♠",
+              "name": "Conifer woodland",
+              "color": "#4da37a",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "conifer-woodland"
+              }
+            },
+            {
+              "id": "terrain-vegetation-open-woodland",
+              "libraryId": "unicode-misc-U+2667",
+              "char": "♧",
+              "name": "Open woodland / brush",
+              "color": "#9ace79",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "open-woodland"
+              }
+            },
+            {
+              "id": "terrain-vegetation-deciduous-tree",
+              "libraryId": "unicode-weather-U+1F333",
+              "char": "🌳",
+              "name": "Deciduous tree",
+              "color": "#7bc85c",
+              "width": 2,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "deciduous-tree"
+              }
+            },
+            {
+              "id": "terrain-vegetation-evergreen-tree",
+              "libraryId": "unicode-weather-U+1F332",
+              "char": "🌲",
+              "name": "Evergreen tree",
+              "color": "#5ab78a",
+              "width": 2,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "evergreen-tree"
+              }
+            },
+            {
+              "id": "terrain-vegetation-palm",
+              "libraryId": "unicode-weather-U+1F334",
+              "char": "🌴",
+              "name": "Palm / tropical grove",
+              "color": "#7ccd78",
+              "width": 2,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "palm"
+              }
+            },
+            {
+              "id": "terrain-vegetation-cactus",
+              "libraryId": "unicode-weather-U+1F335",
+              "char": "🌵",
+              "name": "Cactus / desert vegetation",
+              "color": "#9bc66d",
+              "width": 2,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "cactus"
+              }
+            },
+            {
+              "id": "terrain-vegetation-seedling",
+              "libraryId": "unicode-weather-U+1F331",
+              "char": "🌱",
+              "name": "Seedling / new growth",
+              "color": "#b4df7b",
+              "width": 2,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "seedling"
+              }
+            },
+            {
+              "id": "terrain-vegetation-groundcover",
+              "libraryId": "unicode-misc-U+2618",
+              "char": "☘",
+              "name": "Groundcover / clover",
+              "color": "#86ce73",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "groundcover"
+              }
+            },
+            {
+              "id": "terrain-vegetation-flowers",
+              "libraryId": "unicode-misc-U+2698",
+              "char": "⚘",
+              "name": "Flowers / meadow",
+              "color": "#d2b87c",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "vegetation",
+                "mapFeature": "flowers"
+              }
+            }
+          ]
+        },
+        {
+          "id": "terrain-features",
+          "name": "Features",
+          "color": "#f0b858",
+          "symbols": [
+            {
+              "id": "terrain-features-village",
+              "libraryId": "unicode-technical-U+2302",
+              "char": "⌂",
+              "name": "Village / dwelling",
+              "color": "#e8b474",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "village"
+              }
+            },
+            {
+              "id": "terrain-features-town",
+              "libraryId": "unicode-shapes-U+25A3",
+              "char": "▣",
+              "name": "Town / settlement",
+              "color": "#e5bd87",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "town"
+              }
+            },
+            {
+              "id": "terrain-features-fort",
+              "libraryId": "unicode-misc-U+26EB",
+              "char": "⛫",
+              "name": "Castle / fort",
+              "color": "#cdbda6",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "fort"
+              }
+            },
+            {
+              "id": "terrain-features-tower",
+              "libraryId": "unicode-misc-U+265C",
+              "char": "♜",
+              "name": "Watchtower",
+              "color": "#c8b69c",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "tower"
+              }
+            },
+            {
+              "id": "terrain-features-camp",
+              "libraryId": "unicode-misc-U+26FA",
+              "char": "⛺",
+              "name": "Campsite",
+              "color": "#e5c484",
+              "width": 2,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "camp"
+              }
+            },
+            {
+              "id": "terrain-features-landmark",
+              "libraryId": "unicode-misc-U+2691",
+              "char": "⚑",
+              "name": "Landmark",
+              "color": "#efcf75",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "landmark"
+              }
+            },
+            {
+              "id": "terrain-features-interest",
+              "libraryId": "unicode-shapes-U+25CE",
+              "char": "◎",
+              "name": "Point of interest",
+              "color": "#8bd2e2",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "interest"
+              }
+            },
+            {
+              "id": "terrain-features-hazard",
+              "libraryId": "unicode-misc-U+26A0",
+              "char": "⚠",
+              "name": "Hazard / warning",
+              "color": "#edaa70",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "hazard"
+              }
+            },
+            {
+              "id": "terrain-features-resource",
+              "libraryId": "unicode-shapes-U+25C6",
+              "char": "◆",
+              "name": "Resource deposit",
+              "color": "#d7bd7b",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "resource"
+              }
+            },
+            {
+              "id": "terrain-features-mine",
+              "libraryId": "unicode-misc-U+2692",
+              "char": "⚒",
+              "name": "Mine / quarry",
+              "color": "#baa9a0",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "mine"
+              }
+            },
+            {
+              "id": "terrain-features-grave",
+              "libraryId": "unicode-punctuation-U+2020",
+              "char": "†",
+              "name": "Grave / memorial",
+              "color": "#c4bbd4",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "features",
+                "mapFeature": "grave"
+              }
+            }
+          ]
+        },
+        {
+          "id": "terrain-empty",
+          "name": "Empty",
+          "color": "#505878",
+          "symbols": [
+            {
+              "id": "terrain-empty-clear",
+              "libraryId": "unicode-spaces-U+0020",
+              "char": " ",
+              "name": "Clear",
+              "color": "",
+              "width": 1,
+              "height": 1,
+              "background": "",
+              "semantic": {
+                "mapCategory": "empty",
+                "mapFeature": "clear"
+              }
+            }
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "id": "tile-2da00765-bf1c-4dfb-854a-cdaa3418651d",
+          "map": 0,
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4210001d-c09f-4d9c-bc52-0a7e20a71c9b",
+          "map": 0,
+          "x": 1,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-1d0ce52c-e41c-4ee8-bd2b-9fd50b33fcc1",
+          "map": 0,
+          "x": 2,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f7a6bd14-ccc6-426c-8fb9-05abfc27ee74",
+          "map": 0,
+          "x": 3,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-73b8653d-f93a-40fe-953b-8baafbdd1d25",
+          "map": 0,
+          "x": 4,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-97a04126-03df-4fc2-b5d7-e614c05a0dda",
+          "map": 0,
+          "x": 5,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-ff2efef1-8af2-4d3b-8c07-4319a4ebb405",
+          "map": 0,
+          "x": 6,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-946641b8-2fea-40dc-8872-65dc8d83a836",
+          "map": 0,
+          "x": 7,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7f69b9b9-abb9-46ef-8841-cbad46613721",
+          "map": 0,
+          "x": 8,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-359686bb-a8eb-4210-ad9d-caaf634b67b0",
+          "map": 0,
+          "x": 10,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2670a824-c558-4bef-9a73-8fe9d468b898",
+          "map": 0,
+          "x": 11,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3dc0cfc0-c0e6-42d2-8eda-9b488ec35541",
+          "map": 0,
+          "x": 12,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-21790dc1-9f03-4ecb-a6e6-0da89c65a3d4",
+          "map": 0,
+          "x": 13,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-82291c5c-83cc-4cf9-9fc6-445a937da423",
+          "map": 0,
+          "x": 14,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-267bd0d3-7343-4ba0-8845-911a1b2a20ce",
+          "map": 0,
+          "x": 15,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-5db1e2a5-dcb5-4742-beb0-162f614aafd4",
+          "map": 0,
+          "x": 16,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0eae0d37-973b-4130-a213-1bad3bb90967",
+          "map": 0,
+          "x": 17,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-80583042-9891-49a5-bf8c-9c6af89b635c",
+          "map": 0,
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e649ac96-14b9-464d-83e0-2e5e394d23f7",
+          "map": 0,
+          "x": 1,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-00308029-6a12-477b-9eac-febe05f07a8e",
+          "map": 0,
+          "x": 2,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-171e8363-d2ad-4ed1-9900-2eb6c09ee501",
+          "map": 0,
+          "x": 3,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8e377af6-7112-48f5-83d0-174426b44fce",
+          "map": 0,
+          "x": 4,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e8ac173e-9fe4-4619-accb-1cdbefae4e03",
+          "map": 0,
+          "x": 5,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c229c4f9-c0aa-4c4a-a7d5-5fbf8bb3cde7",
+          "map": 0,
+          "x": 6,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-15c1196e-f4a7-482e-9cad-28cf330fdf01",
+          "map": 0,
+          "x": 7,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6af5613f-0943-46e2-932c-f256c7b2b558",
+          "map": 0,
+          "x": 8,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9a527754-4a58-47ba-aec7-42fc9017038b",
+          "map": 0,
+          "x": 10,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f2b2db35-1eda-48b6-a786-e9acadf1250d",
+          "map": 0,
+          "x": 11,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e3a9a606-eb02-4954-bb89-ced2ac088615",
+          "map": 0,
+          "x": 12,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-00e1fea5-2ea4-40b2-a362-ff0b4a719748",
+          "map": 0,
+          "x": 13,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7dcb727f-c64f-4ef4-884e-682c4c3d177e",
+          "map": 0,
+          "x": 14,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-ab622376-9ef6-4d40-993c-3a51b19adff3",
+          "map": 0,
+          "x": 15,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b74baa5a-8799-4a7a-b088-9d42b27bbcc1",
+          "map": 0,
+          "x": 16,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-243ef04c-686f-4126-96f4-40a76f1a021a",
+          "map": 0,
+          "x": 17,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7606e87e-ee19-4c63-ac85-439fd793690b",
+          "map": 0,
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c33fe9bb-bbaa-4f33-8075-f3a538b498d6",
+          "map": 0,
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0236ac2d-8af5-4e16-8437-7e1f2a337b00",
+          "map": 0,
+          "x": 2,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7218a651-15ec-4e2a-9b42-d4151a3fb369",
+          "map": 0,
+          "x": 3,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6d82a776-67e2-4266-a43b-9c4631420cc1",
+          "map": 0,
+          "x": 4,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a16b5438-0fda-440d-bff7-d9c7fb2e0b47",
+          "map": 0,
+          "x": 5,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-54ea68d0-cae0-4023-a254-36c42d1a7a89",
+          "map": 0,
+          "x": 6,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2c697e58-7bc1-42cf-8a85-e6bb37434893",
+          "map": 0,
+          "x": 7,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3ae0492a-9622-4c6a-be53-6c5ebf07fef1",
+          "map": 0,
+          "x": 8,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7851ea2a-ec52-4bf6-90ef-d93a9755d655",
+          "map": 0,
+          "x": 10,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-ab1ddf3f-1ca9-4d04-bac9-237aa1e94724",
+          "map": 0,
+          "x": 11,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d4fbb278-5886-44a1-bdd4-44f23091a14a",
+          "map": 0,
+          "x": 12,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c430400f-6b23-4b93-8841-3b07c548ceb1",
+          "map": 0,
+          "x": 13,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-31fa484d-93a2-4b9b-a1cf-dc938ccd8630",
+          "map": 0,
+          "x": 14,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-fc8aa9cc-c2da-4172-9e57-aff5a48372df",
+          "map": 0,
+          "x": 15,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f5640f32-3b55-4e6d-94c3-07953b4fba71",
+          "map": 0,
+          "x": 16,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4c22e35f-da17-4b77-86a4-66f85c10331c",
+          "map": 0,
+          "x": 17,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2529cd7a-e134-4922-98db-dabd01a77d74",
+          "map": 0,
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c683d33a-73fd-4d5b-a60c-5fb816571dc7",
+          "map": 0,
+          "x": 1,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-420ac79c-87e0-4e88-9de0-c7e08071b84f",
+          "map": 0,
+          "x": 2,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-1789dd33-6aaf-4ead-9c65-62056ea36ef6",
+          "map": 0,
+          "x": 3,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-688ad249-2be6-4442-87b4-ad5cb2609032",
+          "map": 0,
+          "x": 4,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-65493152-82d4-4596-a6d6-60371c45364d",
+          "map": 0,
+          "x": 5,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-aea5f3a0-b20c-4a5c-87a7-ecd96cd9b0e0",
+          "map": 0,
+          "x": 6,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-26342d7a-af82-4b9c-bfdc-87a6c3df0a88",
+          "map": 0,
+          "x": 7,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b35db046-396d-46f5-b950-fe80b076f16b",
+          "map": 0,
+          "x": 8,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a653aa1f-a617-46b1-9447-86cc9b141946",
+          "map": 0,
+          "x": 10,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6c60927e-ae10-4170-b21b-5e45bf2ba23e",
+          "map": 0,
+          "x": 11,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a34eb19f-ca30-4b67-9393-b2791f74b409",
+          "map": 0,
+          "x": 12,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-adcd06c6-4187-4826-aa17-7abedaad744f",
+          "map": 0,
+          "x": 13,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3ce74138-30ec-4840-8289-ed5cef9f1ba8",
+          "map": 0,
+          "x": 14,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-112f7b35-d438-49c4-b31c-81ca09c6ef71",
+          "map": 0,
+          "x": 15,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-30553502-5554-4d60-ae86-af91e76d75ba",
+          "map": 0,
+          "x": 16,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-125a0246-096e-4e9a-9d20-30a2afbc5695",
+          "map": 0,
+          "x": 17,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-05c50441-5623-4da6-9f7a-5c8700afe670",
+          "map": 0,
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b441100d-d24e-430a-926e-f303e3202f3c",
+          "map": 0,
+          "x": 1,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-69c30b5e-c95f-4270-8f0e-434203927f1e",
+          "map": 0,
+          "x": 2,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-670ed1da-6161-4970-ab05-fe871247885c",
+          "map": 0,
+          "x": 3,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-90575396-2263-4f16-b7de-76e578e0c745",
+          "map": 0,
+          "x": 4,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-90ad84b7-eae8-490f-b3ad-f9a643275c20",
+          "map": 0,
+          "x": 5,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3c54b7fd-4783-4090-8dde-df90f80c8b6d",
+          "map": 0,
+          "x": 6,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b396637a-e4e8-452e-acb0-e79f5f55d5bb",
+          "map": 0,
+          "x": 7,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-5d3eddfa-4849-4ef9-a519-62c620b43367",
+          "map": 0,
+          "x": 8,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a5d46013-9acf-431c-8d46-9117723754bf",
+          "map": 0,
+          "x": 10,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-dc24d2ac-6ffd-4955-a9f5-a42ee2a72780",
+          "map": 0,
+          "x": 11,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-774e8a4f-f51c-4ae9-80d3-32020dcacc3a",
+          "map": 0,
+          "x": 12,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-441c64d3-11d7-4d6d-8f04-47981042bbf9",
+          "map": 0,
+          "x": 13,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e9a876b2-9294-46c6-9a5e-8f3738566fe4",
+          "map": 0,
+          "x": 14,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-690e4ca3-1f86-45b0-ae0d-fb0406151f9d",
+          "map": 0,
+          "x": 15,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-de27a02d-03bc-4755-b733-38cb5b66496f",
+          "map": 0,
+          "x": 16,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b2ac3860-c9a6-4064-8bf0-a3aef1bb5a1e",
+          "map": 0,
+          "x": 17,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-11dae2c3-c710-4443-be51-e1f8ae2ec080",
+          "map": 0,
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d3cf5047-f479-48c0-8da6-24812d3c6f59",
+          "map": 0,
+          "x": 1,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-90a8b7bd-b6ed-4517-bcff-e1b378bb447d",
+          "map": 0,
+          "x": 2,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-771e2746-020a-46e1-ab24-9bcb001576c9",
+          "map": 0,
+          "x": 3,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9c1a82f4-5a1c-4506-94ef-7195ae131160",
+          "map": 0,
+          "x": 4,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6cf778bb-2748-4ecb-aa3d-0d54b4862013",
+          "map": 0,
+          "x": 5,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f89f545c-6e35-4679-9a76-c3468bff5872",
+          "map": 0,
+          "x": 6,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d43ea14f-a9e7-4b03-9d39-a9e938557d35",
+          "map": 0,
+          "x": 7,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-05d034bc-ed0b-4af9-88ed-d2cf1b8ecbf2",
+          "map": 0,
+          "x": 8,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-56c01fc7-972c-443b-a00a-ee1bec8b4e37",
+          "map": 0,
+          "x": 10,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7be15c7e-cfb7-45f5-9e43-6801cfd3286b",
+          "map": 0,
+          "x": 11,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8e8cdeed-6164-49d9-a9fe-4b52df17b9ef",
+          "map": 0,
+          "x": 12,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6f27f475-3bba-4d20-8eb7-fc5c32a59d25",
+          "map": 0,
+          "x": 13,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0cd0b4dc-e4ae-4885-a7fb-c70c4cf96dff",
+          "map": 0,
+          "x": 14,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6d2ec37e-e6c3-4de2-9e50-079602e2535c",
+          "map": 0,
+          "x": 15,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e5d5743d-e2a5-4116-bc51-a4e1e1e6b5e9",
+          "map": 0,
+          "x": 16,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d79ffdc6-7f44-471e-981e-e9542d63e6bc",
+          "map": 0,
+          "x": 17,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-db658158-9dc5-4339-8567-4f812a3bae7f",
+          "map": 0,
+          "x": 0,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-34d1305d-ea11-4807-882d-9a2032f80880",
+          "map": 0,
+          "x": 1,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4cbb931c-fa58-475d-b422-c1b2a4cdb7b7",
+          "map": 0,
+          "x": 2,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c7764585-dd8d-4041-8369-c8c9c8a96ed3",
+          "map": 0,
+          "x": 3,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-fdb27de1-d5a0-4821-87b1-f24b101bb72c",
+          "map": 0,
+          "x": 4,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9fa91abd-7827-4ccb-8a96-de5643161429",
+          "map": 0,
+          "x": 5,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-07b681bc-9b2f-4609-9520-fc187a2f8a98",
+          "map": 0,
+          "x": 6,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-04d62d6b-b3aa-4384-a4ff-21a9f71232c3",
+          "map": 0,
+          "x": 7,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-89b0a9cb-3dd9-47e6-a05e-84e6391b8879",
+          "map": 0,
+          "x": 8,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3b69f4d4-4637-4a6f-ae8f-f194ed4c4977",
+          "map": 0,
+          "x": 10,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e2aa2de5-18bc-4ba9-9a54-6714eac0c2f0",
+          "map": 0,
+          "x": 11,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-57bbaeae-167d-42ff-9906-11ac5163dee6",
+          "map": 0,
+          "x": 12,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9d54047f-2da5-493c-a5a6-fe85d4d92043",
+          "map": 0,
+          "x": 13,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e59f773a-15a4-4748-bdcf-6da0d3a63448",
+          "map": 0,
+          "x": 14,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f4087c72-c197-499c-9ee4-bcde8d4d8f5c",
+          "map": 0,
+          "x": 15,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-1ff856e5-2588-47c3-ae91-0899f5c30569",
+          "map": 0,
+          "x": 16,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4f50a778-5e1c-4494-a134-f94da886e22a",
+          "map": 0,
+          "x": 17,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7d1476b0-3a30-48fc-9f7d-bbb308792130",
+          "map": 0,
+          "x": 0,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b3fd09e8-27a7-4fdf-b030-71822203c70a",
+          "map": 0,
+          "x": 1,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-32d250d2-6cff-4c30-af32-6c1edb95078d",
+          "map": 0,
+          "x": 2,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9292ae13-bb19-4c0b-9698-7a38a1c51811",
+          "map": 0,
+          "x": 3,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-29be6a3d-5205-44b1-9bf4-c5fbecb4bb40",
+          "map": 0,
+          "x": 4,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-617783f3-cdd3-4433-be70-25a196b1796b",
+          "map": 0,
+          "x": 5,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b3728875-7b72-4351-b0d7-daf957d260eb",
+          "map": 0,
+          "x": 6,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d60a7952-e08f-49f5-9962-fbe6bdb76323",
+          "map": 0,
+          "x": 7,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f5161652-9004-481f-98e9-33809457bcd3",
+          "map": 0,
+          "x": 8,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c5c79607-e6b3-47ba-852e-4aa886f3a92f",
+          "map": 0,
+          "x": 10,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b14882f6-bcf6-48c1-863a-65aeac378793",
+          "map": 0,
+          "x": 11,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-783516c1-f985-4917-acf3-978810cd685c",
+          "map": 0,
+          "x": 12,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-010f5a74-4bf7-40df-afca-c6e8fa63067d",
+          "map": 0,
+          "x": 13,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f6cc644f-d3f8-4821-ad63-5636d785a234",
+          "map": 0,
+          "x": 14,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-54726a0c-c124-47da-9cc0-9cf05a606855",
+          "map": 0,
+          "x": 15,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9f99077c-8707-42ff-85a5-33c0427de5be",
+          "map": 0,
+          "x": 16,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3ac38fa0-a8ac-47fd-98e1-1b274d1e7bfb",
+          "map": 0,
+          "x": 17,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-89de0018-5573-493e-8e9c-cbbf62d9712a",
+          "map": 0,
+          "x": 0,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-455109fd-8c7e-46dd-a9ac-e00310662514",
+          "map": 0,
+          "x": 1,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-619b3071-aa30-429e-a505-cab7a0d618f9",
+          "map": 0,
+          "x": 2,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-38e0db49-64c9-4c24-a6f7-c045fed0bdb7",
+          "map": 0,
+          "x": 3,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-130f7044-f7a8-46b8-892e-3bba541c9371",
+          "map": 0,
+          "x": 4,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b86b0975-06f3-465d-a5ba-508fe5e511fe",
+          "map": 0,
+          "x": 5,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e2911fdc-b8f1-4d8b-9621-0b33b9857e32",
+          "map": 0,
+          "x": 6,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-df90dbf0-cee5-4f0e-84ad-2f8ca592d287",
+          "map": 0,
+          "x": 7,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-45ec4b31-e0ec-49b5-ac47-bdbf5b629a3b",
+          "map": 0,
+          "x": 8,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-95932bcd-1409-4e27-8575-2eac44d923da",
+          "map": 0,
+          "x": 10,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7cf7774a-2a62-40fd-a8ee-315b747de0ec",
+          "map": 0,
+          "x": 11,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-46cb8481-1a6c-4d86-989f-9c2fa970411c",
+          "map": 0,
+          "x": 12,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0783126b-5c9c-4bdc-b132-c84ce4a9154b",
+          "map": 0,
+          "x": 13,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-75ab7e5b-21ef-44d8-b5b6-50250ab50d77",
+          "map": 0,
+          "x": 14,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cfebddb6-e7b2-411f-adce-14411225f72c",
+          "map": 0,
+          "x": 15,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-08f21143-e6b7-49b8-b144-f2e0dc7a7ecf",
+          "map": 0,
+          "x": 16,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2bee0d86-2515-4d9f-b7e1-0af56009d2f5",
+          "map": 0,
+          "x": 17,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-26c6c653-20f5-4f2e-a814-f37c1f00f761",
+          "map": 0,
+          "x": 0,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-26dc13b6-a14f-4e5a-84d8-e817f59da3fb",
+          "map": 0,
+          "x": 1,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f23218ec-fa84-43c7-8a2a-170d0ffa314b",
+          "map": 0,
+          "x": 2,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-fafd6d60-63f7-4fb5-9b62-166b9f4dc24b",
+          "map": 0,
+          "x": 3,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cffb1bb0-7820-43d5-8234-e45997fc1e53",
+          "map": 0,
+          "x": 4,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-06283173-2df9-4b51-916c-25c21c92ab16",
+          "map": 0,
+          "x": 5,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-92091aaa-f52d-49e9-ab2c-ae6de15603ae",
+          "map": 0,
+          "x": 6,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d02763cc-ea8c-4d67-b090-b28b6d834dae",
+          "map": 0,
+          "x": 7,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-05030711-fdec-4c02-8933-cf244af1428d",
+          "map": 0,
+          "x": 8,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8051f4c3-3508-42ee-b8bd-36eeb07c35c5",
+          "map": 0,
+          "x": 9,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-dbf017a3-f362-4a95-9e94-f91dc44f9ae2",
+          "map": 0,
+          "x": 10,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b30a9bd5-d0f5-46fe-8913-fb4cc2a7a503",
+          "map": 0,
+          "x": 11,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3f5180fa-fe0b-4f24-a9b1-62705d08ad35",
+          "map": 0,
+          "x": 12,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2541a6a1-77dd-422a-b274-81b683ddab44",
+          "map": 0,
+          "x": 13,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-61fd0287-fef1-4f82-8676-96c71184de43",
+          "map": 0,
+          "x": 14,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-70d1efbf-a82c-4311-9642-ca09b9a1d74c",
+          "map": 0,
+          "x": 15,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6f4db51e-622a-41f4-8d40-d2f4632cc86c",
+          "map": 0,
+          "x": 16,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c885ba91-ecfd-414f-ab16-29b958c4bce7",
+          "map": 0,
+          "x": 17,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-92af387c-419d-4fb9-9979-b71a8a1e4cc7",
+          "map": 0,
+          "x": 0,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8dc1d35a-68a8-42c4-8795-2f94f19b648a",
+          "map": 0,
+          "x": 1,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-60bf8fde-5cd4-4159-be83-bea556c38a43",
+          "map": 0,
+          "x": 2,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6e99e1f0-7c09-4e13-aca5-43239344aa21",
+          "map": 0,
+          "x": 3,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-631d722b-ca4a-4e55-af39-32e9cac3874c",
+          "map": 0,
+          "x": 4,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-757864c4-f238-4b6f-a569-f83a373cd8eb",
+          "map": 0,
+          "x": 5,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-344f25c8-8386-488a-a98d-b9927d2544bc",
+          "map": 0,
+          "x": 6,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6b878bb0-23b8-4184-8e06-b3ddd298b24a",
+          "map": 0,
+          "x": 7,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-27b9e9ed-b9aa-4c2c-9606-b4ad55ed5e60",
+          "map": 0,
+          "x": 8,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cc9e2f37-e0e8-417e-9cbe-369323d5d38b",
+          "map": 0,
+          "x": 10,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-ad6bb7d8-b23f-487d-b305-a5fb86203593",
+          "map": 0,
+          "x": 11,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9359964e-e766-475f-bc2d-cec30ba9e7f8",
+          "map": 0,
+          "x": 12,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-552f2e4d-4ffb-4503-8210-2f1007b42a02",
+          "map": 0,
+          "x": 13,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6fd02f19-2d3e-4380-8c6a-ef31ac452c07",
+          "map": 0,
+          "x": 14,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9b0a1c8a-51f5-4caa-9905-462e2129b4ac",
+          "map": 0,
+          "x": 15,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-ab91516c-2e24-48c9-bc05-a3f48f306a7f",
+          "map": 0,
+          "x": 16,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-94aff182-b0b8-43be-8b47-f483693fc879",
+          "map": 0,
+          "x": 17,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c9369b52-85c2-4ba7-ab0b-a0b0a41a1e73",
+          "map": 0,
+          "x": 0,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e40cbc80-8893-41e4-89c1-7797aa7b9962",
+          "map": 0,
+          "x": 1,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d6ece4c2-7981-4493-9c6d-2a8cf20f3eaa",
+          "map": 0,
+          "x": 2,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6de9c888-afb4-461d-b966-337a5af72bff",
+          "map": 0,
+          "x": 3,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-45164b16-6798-4d6b-8291-031f2ee50fd3",
+          "map": 0,
+          "x": 4,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d028fdfb-aad4-413d-ac55-e570764044c9",
+          "map": 0,
+          "x": 5,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-93b1bd14-f7c0-4ec5-9175-a4bd2d049ff2",
+          "map": 0,
+          "x": 6,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-432e46b9-feb7-4550-a073-888281b1d641",
+          "map": 0,
+          "x": 7,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3f812359-d85d-4df6-9716-10d541f08856",
+          "map": 0,
+          "x": 8,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-341211fc-33b5-437c-8632-ed15d567e3c3",
+          "map": 0,
+          "x": 10,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a09b53dd-2d59-4945-aca8-fe8c040da2a1",
+          "map": 0,
+          "x": 11,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-80b17307-c4ba-4aff-9ce5-aad43ea87aaf",
+          "map": 0,
+          "x": 12,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-373e0c00-2d46-4270-821e-baa98072c6cc",
+          "map": 0,
+          "x": 13,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-aa27c694-94f5-44fd-811c-8b1d1300dbb2",
+          "map": 0,
+          "x": 14,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-5d0b86af-9e74-465e-93b0-33fd24c82f47",
+          "map": 0,
+          "x": 15,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a98cedae-2f96-4cc1-aec9-7dae6f78ad8f",
+          "map": 0,
+          "x": 16,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-bba5ef57-23ea-4e91-97a9-1bf680a2dad8",
+          "map": 0,
+          "x": 17,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-959b50c1-f2c3-4bcb-bd98-d63ac440989a",
+          "map": 0,
+          "x": 0,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6d3b65cd-f579-4ada-859d-d786665c3388",
+          "map": 0,
+          "x": 1,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-42499494-fa00-4d9a-b540-9a793712ba3d",
+          "map": 0,
+          "x": 2,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d6369a90-5d87-4e34-be95-b23f680283c9",
+          "map": 0,
+          "x": 3,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-67e11414-b7ce-436e-a8cd-20327a12f704",
+          "map": 0,
+          "x": 4,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-961ee64d-7550-46a7-ab90-4352dbcee584",
+          "map": 0,
+          "x": 5,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-aadecefd-a489-4b70-a07a-890ad12819e4",
+          "map": 0,
+          "x": 6,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d671aabe-349c-4bcf-8957-0368802ffdf9",
+          "map": 0,
+          "x": 7,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-dcc4de3b-4b3a-4537-b63e-8c5cf157a180",
+          "map": 0,
+          "x": 8,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-fc795486-95ea-493e-b727-f84ca39aba27",
+          "map": 0,
+          "x": 10,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cc9629ca-6c19-4c39-b5f0-14f38f2930a7",
+          "map": 0,
+          "x": 11,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-788181dd-8145-4b2f-a76f-88cebf261679",
+          "map": 0,
+          "x": 12,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e5625035-cf1c-47fc-a374-9912b1e03359",
+          "map": 0,
+          "x": 13,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9ac9505e-7799-49a0-ac5b-a0f42e627716",
+          "map": 0,
+          "x": 14,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-bb93fe67-a95b-4715-9afc-7d9b36c897a1",
+          "map": 0,
+          "x": 15,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-24144067-9bbd-4428-91eb-6517a41cbc32",
+          "map": 0,
+          "x": 16,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-714de922-ec35-47fb-9663-4f9e38ab2db7",
+          "map": 0,
+          "x": 17,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-aa3d40d2-8b2d-4fbd-8376-c427c1bb091c",
+          "map": 0,
+          "x": 0,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-81981fc5-7605-47c9-bb76-91216fe67c42",
+          "map": 0,
+          "x": 1,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-1a0c8658-1f8a-450f-8e0d-e119787a8299",
+          "map": 0,
+          "x": 2,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9bff27ea-68c5-456c-a12b-768af3c5d707",
+          "map": 0,
+          "x": 3,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9220b98d-8e0a-469e-888c-1b11587c381e",
+          "map": 0,
+          "x": 4,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2998d509-b27d-4755-b027-8b51da8ce06d",
+          "map": 0,
+          "x": 5,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-695e560c-3a3f-4d07-b793-6e01f7f6c73d",
+          "map": 0,
+          "x": 6,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-04642a7f-9cc7-4b66-8510-6f32f338c5f0",
+          "map": 0,
+          "x": 7,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-92ff37fd-8470-450f-84fb-fd310b592817",
+          "map": 0,
+          "x": 8,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-9891d057-9dd7-489c-8a2b-465d7ebc3a04",
+          "map": 0,
+          "x": 10,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a6b113dc-04a7-4cb5-b631-06edcb5899bb",
+          "map": 0,
+          "x": 11,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0c80f637-4a86-4912-8070-ef7b7a95587f",
+          "map": 0,
+          "x": 12,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6f0a1390-bddd-442f-95d7-278b589af66e",
+          "map": 0,
+          "x": 13,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e0746ff6-035a-4497-aac5-38ccc36523e1",
+          "map": 0,
+          "x": 14,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-eeb4ea94-4572-4fac-80e3-7f576a68818e",
+          "map": 0,
+          "x": 15,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8b948e85-96f7-4f46-9d4a-c1490ae10586",
+          "map": 0,
+          "x": 16,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cb8fc9c1-4457-48fa-a1f0-c2d6230dd662",
+          "map": 0,
+          "x": 17,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-51375993-0d3e-444a-930c-57b6ca13ca71",
+          "map": 0,
+          "x": 0,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-05c6ea09-e623-469a-883e-0b7d38917cb2",
+          "map": 0,
+          "x": 1,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-144690ec-187b-40c1-a58c-b1fe4f53e50a",
+          "map": 0,
+          "x": 2,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6a519e51-67f3-4e59-bbee-f10d7e272b3b",
+          "map": 0,
+          "x": 3,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-15a4624d-6f4c-4e67-94f1-90492c2fc028",
+          "map": 0,
+          "x": 4,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b9385983-f248-4d0f-bab7-48f151db7a95",
+          "map": 0,
+          "x": 5,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4cfd22a2-7157-47dd-97c8-eb1a88717897",
+          "map": 0,
+          "x": 6,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-fc42b51b-be67-4bc5-8bee-d8a1b3834095",
+          "map": 0,
+          "x": 7,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4e24f26c-125e-4e2a-84b1-a59ab0ca3f52",
+          "map": 0,
+          "x": 8,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8ce14ed2-65c5-42c6-9b2f-b5fdc87e34c9",
+          "map": 0,
+          "x": 10,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7700e37b-9f46-47a5-962e-13b0782ae642",
+          "map": 0,
+          "x": 11,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f85eeb14-93d8-4a18-81ce-5759d0a1947a",
+          "map": 0,
+          "x": 12,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-1869f0e6-6346-42fc-8700-7eb31ce7a37a",
+          "map": 0,
+          "x": 13,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-62474518-ba3e-4410-9a52-0e07cbe5487c",
+          "map": 0,
+          "x": 14,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6262c18a-19da-4e35-a8dd-8fd8197da118",
+          "map": 0,
+          "x": 15,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-25d8c494-646a-4a35-b2e3-84eb29b26f6a",
+          "map": 0,
+          "x": 16,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b2734be8-4dd3-4dea-b0e2-3d448c1c2ac4",
+          "map": 0,
+          "x": 17,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a1a999a8-1608-42bd-aaa2-58562c86c680",
+          "map": 0,
+          "x": 0,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3479beda-873b-4e76-a065-d3f2722aa7a2",
+          "map": 0,
+          "x": 1,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4209f74d-d7c8-491a-ac41-1ffa4f5a14c8",
+          "map": 0,
+          "x": 2,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-384ee0e4-4e0b-4858-9bf1-ba08fc5edce4",
+          "map": 0,
+          "x": 3,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-280d7d28-efa1-4457-859c-0b57bbc76471",
+          "map": 0,
+          "x": 4,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8a2d0d32-1fc7-4031-ba7c-dc7e42dade53",
+          "map": 0,
+          "x": 5,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-26f4cffb-bb95-4b4f-9053-edf6c4d5175b",
+          "map": 0,
+          "x": 6,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-65d81c21-3a20-4576-a89c-ae731de5b356",
+          "map": 0,
+          "x": 7,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-3ea3d72a-80e4-404d-8ccf-7e0b59702b37",
+          "map": 0,
+          "x": 8,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cf5aac3b-ad1c-4db5-b63f-8280f4859837",
+          "map": 0,
+          "x": 10,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d5d2dddd-eeed-4594-adf4-cd26faa420ef",
+          "map": 0,
+          "x": 11,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7acbce91-d268-4acd-be56-546fdacbcbcc",
+          "map": 0,
+          "x": 12,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-4f439964-0265-47a9-9ecb-5aa1e5263145",
+          "map": 0,
+          "x": 13,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b7acf680-2c48-45f9-8459-a2567dcb286f",
+          "map": 0,
+          "x": 14,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-740364ba-9196-4f87-9fc7-5f4339fca7a0",
+          "map": 0,
+          "x": 15,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e6bf191f-b7a8-42b0-81aa-99d871019609",
+          "map": 0,
+          "x": 16,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-5785aa8b-19e9-429a-87bc-6b7a5bdf1eff",
+          "map": 0,
+          "x": 17,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-ef1d1928-32b5-44f7-a4d0-f0e261b5b282",
+          "map": 0,
+          "x": 0,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-de9a7109-b390-4a92-8f46-f294a01792e8",
+          "map": 0,
+          "x": 1,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e5e5a839-48b4-41f0-8dce-85b28a6e3100",
+          "map": 0,
+          "x": 2,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-cb85ee3a-153d-4fc7-9b4f-bf55dd785168",
+          "map": 0,
+          "x": 3,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-09d39fbb-6cca-4ee4-9e80-dfde22fb800a",
+          "map": 0,
+          "x": 4,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-961e4ae8-a08f-4892-9fe8-13aa87fcc9af",
+          "map": 0,
+          "x": 5,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-540ac3b3-4161-46bb-9ad9-528e530c3797",
+          "map": 0,
+          "x": 6,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c7ab09e6-4960-428a-8d78-ae71b562e572",
+          "map": 0,
+          "x": 7,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e7670307-2d08-4103-a921-bed73a284be5",
+          "map": 0,
+          "x": 8,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-8c0f5b25-bdef-4b61-b2ba-fa96dfd63507",
+          "map": 0,
+          "x": 10,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-39125cdd-4af9-4588-98df-e26a6d4ace99",
+          "map": 0,
+          "x": 11,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-a1807bb2-62ff-47d3-a02c-44a3287e1cd9",
+          "map": 0,
+          "x": 12,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-2c4e6e46-ce6f-4a53-b07c-759f7dfbf24c",
+          "map": 0,
+          "x": 13,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f6d9fdac-7672-4a44-b82d-7a446344b644",
+          "map": 0,
+          "x": 14,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-7bbda824-166d-40b7-8dc9-66172b390724",
+          "map": 0,
+          "x": 15,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-682022b0-3fe7-4d03-9996-d70a2aecd556",
+          "map": 0,
+          "x": 16,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-722d7627-0468-4826-afc0-2db302f41fc1",
+          "map": 0,
+          "x": 17,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-c67d5234-f81f-40bb-9208-a7462711c234",
+          "map": 0,
+          "x": 0,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-db318cd1-0a4a-489d-86e8-3fd45bd22272",
+          "map": 0,
+          "x": 1,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-6883743c-91c6-40c3-9aae-7b8d848cd87b",
+          "map": 0,
+          "x": 2,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-05ecbdb1-073f-4db1-92be-6aff7a41f8d8",
+          "map": 0,
+          "x": 3,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-040dca0c-e42d-401c-a9e4-1a4205b95573",
+          "map": 0,
+          "x": 4,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-f9121c06-8e3f-4a19-8f82-964bedc659fe",
+          "map": 0,
+          "x": 5,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-e1fdafc8-bb7e-48cc-8aad-b9c6e35bfc69",
+          "map": 0,
+          "x": 6,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b898d3a0-5177-4f80-9017-737adefaca9b",
+          "map": 0,
+          "x": 7,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-debb5a30-0f56-4cf1-a544-9eaf7c61171a",
+          "map": 0,
+          "x": 8,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d59fa72b-94d5-4f31-ad33-94f77781fa56",
+          "map": 0,
+          "x": 10,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d55d6083-477c-4e94-be3e-8ef9bb28be37",
+          "map": 0,
+          "x": 11,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0f3e1957-c45a-4e52-a560-5e65a8fb2ef8",
+          "map": 0,
+          "x": 12,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-b1d85d71-4c69-4634-9de9-9f8461adf461",
+          "map": 0,
+          "x": 13,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-5de0d84f-c6fa-4dda-b16f-78223e455941",
+          "map": 0,
+          "x": 14,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-80d7c023-aa43-48c7-b7d1-6f3d6e4abbcf",
+          "map": 0,
+          "x": 15,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-0a4ec9f5-fcf8-4df6-8827-4af1435d4924",
+          "map": 0,
+          "x": 16,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-992a6a34-5307-4c5a-897b-60a82c9fa101",
+          "map": 0,
+          "x": 17,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#6dab58",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-219e20d8"
+        },
+        {
+          "id": "tile-d6917c27-d12d-47e3-8dc8-fe80e0bb4f43",
+          "map": 0,
+          "x": 9,
+          "y": 0,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-d8da0467-b227-4beb-a42d-c52c21125398",
+          "map": 0,
+          "x": 9,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-e865ab9d-946f-4adb-a2d8-470b740ea6f1",
+          "map": 0,
+          "x": 9,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-cd3015e0-28c8-4fcf-808b-0af0e0d8dd21",
+          "map": 0,
+          "x": 9,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-f5141f35-94ef-41b3-bcb5-2f44e9ab0c0d",
+          "map": 0,
+          "x": 9,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-1cad2e8f-a70c-4b1e-b5f0-670629a4de93",
+          "map": 0,
+          "x": 9,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-06f79a65-909c-4be2-adfd-a580d4ce9567",
+          "map": 0,
+          "x": 9,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-474643fb-5e8a-404a-9800-cef1f4f9f107",
+          "map": 0,
+          "x": 9,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-e3a453ba-b951-4a1d-b26e-bcbcdc91f41d",
+          "map": 0,
+          "x": 9,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-8be79f68-1175-4519-8b87-5446f57e22d1",
+          "map": 0,
+          "x": 9,
+          "y": 10,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-85278ff4-ddf4-4286-b83f-59646798440e",
+          "map": 0,
+          "x": 9,
+          "y": 11,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-1ebaf57c-a734-471b-8037-fc070e3443e2",
+          "map": 0,
+          "x": 9,
+          "y": 12,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-70268422-66de-4351-93fb-07998f87c77f",
+          "map": 0,
+          "x": 9,
+          "y": 13,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-7bb08562-485b-48cb-b0e2-a4c912c5e738",
+          "map": 0,
+          "x": 9,
+          "y": 14,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-cfa5e735-3ab2-4e8e-89ee-a47d9aaa8cd3",
+          "map": 0,
+          "x": 9,
+          "y": 15,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-e16434f7-d89a-4b98-91ea-427a16359086",
+          "map": 0,
+          "x": 9,
+          "y": 16,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        },
+        {
+          "id": "tile-d8b22762-69ef-4d65-a2e3-f32621cd7f6b",
+          "map": 0,
+          "x": 9,
+          "y": 17,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#b6a68c",
+            "background": ""
+          },
+          "semantic": {},
+          "symbolId": "symbol-bf99641e"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "semanticGenerated": false,
+      "id": "underground",
+      "name": "Underground",
+      "visible": false,
+      "categories": [
+        {
+          "id": "9aadc7eb-0fbb-4392-90c4-5b7a716068fa",
+          "name": "Walls",
+          "color": "#8a8a8a",
+          "symbols": [
+            {
+              "char": "█",
+              "name": "Solid wall",
+              "color": "#555555"
+            },
+            {
+              "char": "■",
+              "name": "Block wall",
+              "color": "#686868"
+            },
+            {
+              "char": "□",
+              "name": "Hollow wall",
+              "color": "#7c7c7c"
+            },
+            {
+              "char": "░",
+              "name": "Rubble",
+              "color": "#7a7060"
+            },
+            {
+              "char": "▒",
+              "name": "Broken stone",
+              "color": "#706858"
+            },
+            {
+              "char": "▓",
+              "name": "Dense rubble",
+              "color": "#6a6050"
+            },
+            {
+              "char": "|",
+              "name": "Wall (vertical)",
+              "color": "#9a9a9a"
+            },
+            {
+              "char": "-",
+              "name": "Wall (horiz)",
+              "color": "#9a9a9a"
+            },
+            {
+              "char": "+",
+              "name": "Wall junction",
+              "color": "#9a9a9a"
+            },
+            {
+              "char": "#",
+              "name": "Rough wall",
+              "color": "#7a6a5a"
+            },
+            {
+              "char": "O",
+              "name": "Boulder",
+              "color": "#8a847c"
+            },
+            {
+              "char": "o",
+              "name": "Loose stone",
+              "color": "#7a746c"
+            }
+          ]
+        },
+        {
+          "id": "e90efa2f-eb33-4c88-aa91-4a5732ec8058",
+          "name": "Floors",
+          "color": "#5a5060",
+          "symbols": [
+            {
+              "char": ".",
+              "name": "Stone floor",
+              "color": "#6a6878"
+            },
+            {
+              "char": "·",
+              "name": "Dirt floor",
+              "color": "#7a6a50"
+            },
+            {
+              "char": ",",
+              "name": "Gravel",
+              "color": "#6a6060"
+            },
+            {
+              "char": ":",
+              "name": "Rough floor",
+              "color": "#776c62"
+            },
+            {
+              "char": "_",
+              "name": "Flat chamber",
+              "color": "#6b6470"
+            },
+            {
+              "char": " ",
+              "name": "Empty",
+              "color": ""
+            }
+          ]
+        },
+        {
+          "id": "1d0a5966-c229-4567-95b2-c00e38cf1388",
+          "name": "Features",
+          "color": "#b070f0",
+          "symbols": [
+            {
+              "char": "/",
+              "name": "Door (open)",
+              "color": "#c8a060"
+            },
+            {
+              "char": "\\",
+              "name": "Door (closed)",
+              "color": "#c8a060"
+            },
+            {
+              "char": "x",
+              "name": "Trap",
+              "color": "#e05050"
+            },
+            {
+              "char": "!",
+              "name": "Danger",
+              "color": "#f07050"
+            },
+            {
+              "char": "$",
+              "name": "Treasure",
+              "color": "#f0d040"
+            },
+            {
+              "char": "?",
+              "name": "Unknown",
+              "color": "#60b8e0"
+            },
+            {
+              "char": "@",
+              "name": "Notable site",
+              "color": "#d0a0f0"
+            },
+            {
+              "char": "^",
+              "name": "Stairs up",
+              "color": "#a0c8f0"
+            },
+            {
+              "char": "v",
+              "name": "Stairs down",
+              "color": "#a0c8f0"
+            },
+            {
+              "char": "▲",
+              "name": "Rise / ledge",
+              "color": "#a0a8b0"
+            },
+            {
+              "char": "▼",
+              "name": "Pit / sink",
+              "color": "#405060"
+            },
+            {
+              "char": "◆",
+              "name": "Crystal",
+              "color": "#b8f0ff"
+            },
+            {
+              "char": "◇",
+              "name": "Pale crystal",
+              "color": "#d8f8ff"
+            },
+            {
+              "char": "~",
+              "name": "Water / pool",
+              "color": "#4080c0"
+            }
+          ]
+        }
+      ],
+      "placements": [],
+      "labels": []
+    },
+    {
+      "semanticGenerated": false,
+      "id": "structures",
+      "name": "Structures",
+      "visible": false,
+      "categories": [
+        {
+          "id": "df026a15-fd40-4d35-8e50-463a90b9ec77",
+          "name": "Buildings",
+          "color": "#c8a060",
+          "symbols": [
+            {
+              "char": "█",
+              "name": "Solid wall",
+              "color": "#8a7050"
+            },
+            {
+              "char": "░",
+              "name": "Wall (light)",
+              "color": "#b09070"
+            },
+            {
+              "char": "▓",
+              "name": "Thick wall",
+              "color": "#7c6048"
+            },
+            {
+              "char": "|",
+              "name": "Wall (vertical)",
+              "color": "#c0a878"
+            },
+            {
+              "char": "-",
+              "name": "Wall (horiz)",
+              "color": "#c0a878"
+            },
+            {
+              "char": "+",
+              "name": "Wall junction",
+              "color": "#c0a878"
+            },
+            {
+              "char": "/",
+              "name": "Door (open)",
+              "color": "#e0c080"
+            },
+            {
+              "char": "\\",
+              "name": "Door (closed)",
+              "color": "#e0c080"
+            },
+            {
+              "char": "#",
+              "name": "Fence/hedge",
+              "color": "#60a040"
+            },
+            {
+              "char": "H",
+              "name": "House",
+              "color": "#d09058"
+            },
+            {
+              "char": "M",
+              "name": "Market",
+              "color": "#e0b060"
+            },
+            {
+              "char": "W",
+              "name": "Wall / gate",
+              "color": "#b89068"
+            },
+            {
+              "char": "⌂",
+              "name": "Dwelling",
+              "color": "#e08830"
+            }
+          ]
+        },
+        {
+          "id": "bd3f2ff3-08ee-469d-8901-5b2ee0cc5a35",
+          "name": "Floors",
+          "color": "#a09080",
+          "symbols": [
+            {
+              "char": ".",
+              "name": "Floor",
+              "color": "#9a9080"
+            },
+            {
+              "char": ",",
+              "name": "Cobblestone",
+              "color": "#8a8878"
+            },
+            {
+              "char": ":",
+              "name": "Packed floor",
+              "color": "#8d806e"
+            },
+            {
+              "char": "·",
+              "name": "Courtyard",
+              "color": "#b0a070"
+            },
+            {
+              "char": "_",
+              "name": "Interior floor",
+              "color": "#a89888"
+            },
+            {
+              "char": "=",
+              "name": "Planked floor",
+              "color": "#b89260"
+            },
+            {
+              "char": " ",
+              "name": "Empty",
+              "color": ""
+            }
+          ]
+        },
+        {
+          "id": "dd7fd2f8-57d7-4c32-a974-51061f73cb21",
+          "name": "Roads",
+          "color": "#ffcc44",
+          "symbols": [
+            {
+              "char": "═",
+              "name": "Road (horiz)",
+              "color": "#c8b060"
+            },
+            {
+              "char": "║",
+              "name": "Road (vert)",
+              "color": "#c8b060"
+            },
+            {
+              "char": "╬",
+              "name": "Road junction",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╔",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╗",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╚",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "╝",
+              "name": "Road corner",
+              "color": "#d0b868"
+            },
+            {
+              "char": "≈",
+              "name": "Busy road",
+              "color": "#d0a850"
+            }
+          ]
+        },
+        {
+          "id": "bcb6ec70-17af-4d3d-b5aa-fabcbaf779df",
+          "name": "Features",
+          "color": "#f0b858",
+          "symbols": [
+            {
+              "char": "o",
+              "name": "Well/fountain",
+              "color": "#60b8e0"
+            },
+            {
+              "char": "O",
+              "name": "Plaza feature",
+              "color": "#c0b090"
+            },
+            {
+              "char": "@",
+              "name": "Landmark",
+              "color": "#f0d070"
+            },
+            {
+              "char": "$",
+              "name": "Market stall",
+              "color": "#f0d040"
+            },
+            {
+              "char": "&",
+              "name": "Crowd / cluster",
+              "color": "#d0b870"
+            },
+            {
+              "char": "T",
+              "name": "Tree",
+              "color": "#38a030"
+            },
+            {
+              "char": "t",
+              "name": "Small tree",
+              "color": "#4caf38"
+            },
+            {
+              "char": "*",
+              "name": "Bush/garden",
+              "color": "#60a040"
+            },
+            {
+              "char": "¤",
+              "name": "Temple/shrine",
+              "color": "#c0a898"
+            },
+            {
+              "char": "x",
+              "name": "Marker/sign",
+              "color": "#e05050"
+            },
+            {
+              "char": "!",
+              "name": "Warning sign",
+              "color": "#f07050"
+            },
+            {
+              "char": "?",
+              "name": "Point of int.",
+              "color": "#58b8d8"
+            },
+            {
+              "char": "†",
+              "name": "Grave",
+              "color": "#b8b0a8"
+            },
+            {
+              "char": "‡",
+              "name": "Monument",
+              "color": "#d8d0c8"
+            },
+            {
+              "char": "⌘",
+              "name": "Civic site",
+              "color": "#c8b8f0"
+            }
+          ]
+        }
+      ],
+      "placements": [],
+      "labels": []
+    },
+    {
+      "order": 3,
+      "semanticGenerated": true,
+      "id": "visual-288f431a-9c64-4d65-87c9-3ecad7d80d59",
+      "name": "POI roads",
+      "visible": true,
+      "categories": [],
+      "placements": [
+        {
+          "id": "tile-7221e34f-dcc2-4fb9-9237-bfb79924c6f6",
+          "map": 0,
+          "x": 0,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-2429dc7a-16c2-43de-ac03-7f1009a2d548",
+          "map": 0,
+          "x": 0,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-3c26054a-5ab5-47b1-82e9-265afbc6d0f9",
+          "map": 0,
+          "x": 0,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-586e9c3d-401b-4887-a443-4948d399ac01",
+          "map": 0,
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-17c5c7f9-dc7c-46c2-af62-23c16bf4fd4b",
+          "map": 0,
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-ea47a858-f687-4fed-ab9e-bce1106477cf",
+          "map": 0,
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-5cd3ee73-f7e0-40f4-a003-dd296ffe2f86",
+          "map": 0,
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-f4972a23-ffad-4893-882a-63f8fd30f21f",
+          "map": 0,
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-609f80dd-9124-4723-be85-1794bdee5c66",
+          "map": 0,
+          "x": 2,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-208cd1b3-689f-4220-a94e-ceb66fdaa971",
+          "map": 0,
+          "x": 3,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-b28afbf5-215c-46ff-bd27-58af9518dec0",
+          "map": 0,
+          "x": 4,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-e3645db8-f69c-4ed8-ae87-5ff63441abbd",
+          "map": 0,
+          "x": 5,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-49781acc-de29-45a9-8b2b-303dcd4102f6",
+          "map": 0,
+          "x": 6,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-31bd6b05-1cc1-407d-86fe-5a96cd2eb6c4",
+          "map": 0,
+          "x": 7,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-7c885ea8-999f-4ad0-aebf-32222c3bdc9b",
+          "map": 0,
+          "x": 8,
+          "y": 1,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-2f2f5c43"
+        },
+        {
+          "id": "tile-c85ec3e0-e697-4a2c-a1c3-95e2a6d28509",
+          "map": 0,
+          "x": 8,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-c89e1c3b-3aa5-4551-9542-330e1d8382c8",
+          "map": 0,
+          "x": 8,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-2d2f61aa-cdd5-4104-bec1-178f0d089e00",
+          "map": 0,
+          "x": 8,
+          "y": 4,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-f868e9f2-09a8-4ca9-8dfe-8982cf51e44a",
+          "map": 0,
+          "x": 8,
+          "y": 5,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-406aca40-432a-4d93-988f-128db52ef5e1",
+          "map": 0,
+          "x": 8,
+          "y": 6,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-5ceae06f-ba1a-4d9c-9313-245ac7972b5e",
+          "map": 0,
+          "x": 8,
+          "y": 7,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-5a70bee3-afd3-4e67-9dc9-beeeef3946ed",
+          "map": 0,
+          "x": 8,
+          "y": 8,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1",
+                "0,1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-fd6dbe96-95aa-4d02-b9ec-02518432afd3",
+          "map": 0,
+          "x": 8,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "0,-1"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-712e4be5"
+        },
+        {
+          "id": "tile-d98a0c7f-ef65-443e-8b0e-e5c71822b169",
+          "map": 0,
+          "x": 10,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-e7693e3f-e523-487b-a1bd-66bdef52c712",
+          "map": 0,
+          "x": 11,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-286d87a4-eb80-4f2a-94e0-0f1c9482528d",
+          "map": 0,
+          "x": 12,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-8daab42e-3df5-4e8c-8847-40a201cd609e",
+          "map": 0,
+          "x": 13,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-667e6dd7-b988-45d9-a627-d17b00ff7fa3",
+          "map": 0,
+          "x": 14,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0",
+                "1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        },
+        {
+          "id": "tile-2fa908b5-5f79-4a0b-b8c6-fe3579dc6b6a",
+          "map": 0,
+          "x": 15,
+          "y": 9,
+          "width": 1,
+          "height": 1,
+          "style": {
+            "foreground": "#edca74",
+            "background": ""
+          },
+          "semantic": {
+            "generatedBy": "semantic",
+            "route": {
+              "kind": "road",
+              "connections": [
+                "-1,0"
+              ],
+              "connectionIds": [
+                "progression-route"
+              ]
+            }
+          },
+          "symbolId": "symbol-3313649c"
+        }
+      ],
+      "labels": []
+    }
+  ],
+  "genPresets": [],
+  "generationState": {
+    "riverPairs": [],
+    "roadPairs": []
+  },
+  "symbols": {
+    "symbol-219e20d8": {
+      "name": "Grassland",
+      "paletteLinked": true,
+      "paletteId": "terrain-land-grassland",
+      "libraryId": "unicode-punctuation-U+002E",
+      "background": "",
+      "fontFamily": "",
+      "id": "symbol-219e20d8",
+      "glyph": ".",
+      "width": 1,
+      "height": 1,
+      "semantic": {
+        "mapCategory": "land",
+        "mapFeature": "grassland"
+      }
+    },
+    "symbol-bf99641e": {
+      "name": "▓",
+      "paletteLinked": false,
+      "background": "",
+      "id": "symbol-bf99641e",
+      "glyph": "▓",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-712e4be5": {
+      "name": "POI road",
+      "paletteLinked": false,
+      "id": "symbol-712e4be5",
+      "glyph": "║",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-3313649c": {
+      "name": "POI road",
+      "paletteLinked": false,
+      "id": "symbol-3313649c",
+      "glyph": "═",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    },
+    "symbol-2f2f5c43": {
+      "name": "POI road",
+      "paletteLinked": false,
+      "id": "symbol-2f2f5c43",
+      "glyph": "╗",
+      "width": 1,
+      "height": 1,
+      "semantic": {}
+    }
+  },
+  "customLibraryPacks": [],
+  "fontSettings": {
+    "selected": "default",
+    "systemFamily": "",
+    "fitGlyphs": true,
+    "symbolFonts": true,
+    "localFonts": []
+  },
+  "terrainGeneration": {
+    "version": 1,
+    "mode": "weighted",
+    "weights": {},
+    "bands": {},
+    "seed": 42,
+    "scale": 5,
+    "octaves": 3,
+    "coherence": 0,
+    "fill": "overwrite",
+    "tiles": [],
+    "categories": []
+  },
+  "routePieces": {
+    "width": 1,
+    "height": 1,
+    "background": "",
+    "fontFamily": ""
+  },
+  "semantic": {
+    "version": 2,
+    "enabled": true,
+    "fields": [
+      {
+        "key": "navigation.blocked",
+        "name": "Blocked",
+        "type": "boolean",
+        "default": false,
+        "merge": "override"
+      },
+      {
+        "key": "movement.cost",
+        "name": "Traversal cost",
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "default": 1,
+        "merge": "override"
+      },
+      {
+        "key": "generation.protected",
+        "name": "Protect from generation",
+        "type": "boolean",
+        "default": false,
+        "merge": "override"
+      },
+      {
+        "key": "terrain.elevation",
+        "name": "Elevation",
+        "type": "number",
+        "unit": "m",
+        "default": 0,
+        "merge": "override"
+      },
+      {
+        "key": "poi.kind",
+        "name": "POI kind",
+        "type": "text",
+        "default": "",
+        "merge": "override"
+      },
+      {
+        "key": "ecology.trees",
+        "name": "Forest composition",
+        "type": "weighted",
+        "weightMode": "percent",
+        "default": {},
+        "merge": "override"
+      },
+      {
+        "key": "encounter.table",
+        "name": "Encounter weights",
+        "type": "weighted",
+        "weightMode": "relative",
+        "default": {},
+        "merge": "override"
+      }
+    ],
+    "templates": [
+      {
+        "id": "entrance",
+        "name": "Entrance",
+        "values": {
+          "poi.kind": "entrance",
+          "navigation.blocked": false
+        }
+      },
+      {
+        "id": "shop",
+        "name": "Shop",
+        "values": {
+          "poi.kind": "shop",
+          "navigation.blocked": false
+        }
+      },
+      {
+        "id": "boss",
+        "name": "Boss",
+        "values": {
+          "poi.kind": "boss",
+          "navigation.blocked": false
+        }
+      },
+      {
+        "id": "blocked",
+        "name": "Blocked terrain",
+        "values": {
+          "navigation.blocked": true
+        }
+      },
+      {
+        "id": "protected",
+        "name": "Protected area",
+        "values": {
+          "generation.protected": true
+        }
+      },
+      {
+        "id": "rough",
+        "name": "Difficult terrain",
+        "values": {
+          "movement.cost": 4
+        }
+      }
+    ],
+    "layers": [
+      {
+        "id": "progression-barrier",
+        "name": "Progression barrier",
+        "kind": "metadata",
+        "enabled": true,
+        "visible": true,
+        "priority": 100,
+        "color": "#d87f7f",
+        "regions": [
+          {
+            "id": "progression-wall-north",
+            "name": "Impassable partition",
+            "map": 0,
+            "x": 9,
+            "y": 0,
+            "width": 1,
+            "height": 9,
+            "templateIds": [],
+            "values": {
+              "navigation.blocked": true,
+              "generation.protected": true
+            }
+          },
+          {
+            "id": "progression-wall-south",
+            "name": "Impassable partition",
+            "map": 0,
+            "x": 9,
+            "y": 10,
+            "width": 1,
+            "height": 8,
+            "templateIds": [],
+            "values": {
+              "navigation.blocked": true,
+              "generation.protected": true
+            }
+          }
+        ]
+      }
+    ],
+    "pois": [
+      {
+        "id": "demo-entrance",
+        "name": "Entrance",
+        "glyph": "⚑",
+        "map": 0,
+        "x": 0,
+        "y": 9,
+        "width": 1,
+        "height": 1,
+        "mode": "fixed",
+        "edge": "any",
+        "templateIds": [],
+        "values": {
+          "navigation.blocked": false
+        },
+        "position": {
+          "map": 0,
+          "x": 0,
+          "y": 9
+        }
+      },
+      {
+        "id": "demo-key",
+        "name": "Silver key",
+        "glyph": "⚿",
+        "map": 0,
+        "x": 1,
+        "y": 1,
+        "width": 1,
+        "height": 1,
+        "mode": "fixed",
+        "edge": "any",
+        "templateIds": [],
+        "values": {
+          "navigation.blocked": false
+        },
+        "grantsKeys": [
+          "silver-key"
+        ],
+        "position": {
+          "map": 0,
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "id": "demo-gate",
+        "name": "Locked gate",
+        "glyph": "⊠",
+        "map": 0,
+        "x": 9,
+        "y": 9,
+        "width": 1,
+        "height": 1,
+        "mode": "fixed",
+        "edge": "any",
+        "templateIds": [],
+        "values": {
+          "navigation.blocked": false
+        },
+        "requiresKeys": [
+          "silver-key"
+        ],
+        "position": {
+          "map": 0,
+          "x": 9,
+          "y": 9
+        }
+      },
+      {
+        "id": "demo-boss",
+        "name": "Boss",
+        "glyph": "♜",
+        "map": 0,
+        "x": 16,
+        "y": 9,
+        "width": 1,
+        "height": 1,
+        "mode": "fixed",
+        "edge": "any",
+        "templateIds": [],
+        "values": {
+          "navigation.blocked": false
+        },
+        "requiresVisited": [
+          "demo-gate"
+        ],
+        "physicalPrerequisites": true,
+        "position": {
+          "map": 0,
+          "x": 16,
+          "y": 9
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "progression-route",
+        "name": "Key → Gate → Boss",
+        "mode": "ordered",
+        "poiIds": [
+          "demo-entrance",
+          "demo-key",
+          "demo-gate",
+          "demo-boss"
+        ],
+        "style": "road",
+        "draw": true,
+        "width": 1,
+        "height": 1,
+        "minDistance": 0,
+        "foreground": "#edca74",
+        "background": "",
+        "loops": 0
+      }
+    ],
+    "settings": {
+      "seed": 42,
+      "attempts": 20,
+      "blockedField": "navigation.blocked",
+      "costField": "movement.cost",
+      "protectedField": "generation.protected",
+      "elevationField": "terrain.elevation",
+      "legacyField": "ecology.trees",
+      "stageTerrain": false,
+      "outputLayerId": "visual-288f431a-9c64-4d65-87c9-3ecad7d80d59",
+      "terrainLayerId": "terrain"
+    },
+    "progression": {
+      "enabled": true,
+      "startPoiId": "demo-entrance",
+      "goalPoiIds": [
+        "demo-boss"
+      ],
+      "initialKeys": [],
+      "movement": "cardinal"
+    },
+    "lastGeneration": {
+      "seed": 42,
+      "attempts": 1,
+      "reports": [
+        {
+          "id": "progression-route",
+          "from": "demo-entrance",
+          "to": "demo-key",
+          "distance": 9,
+          "cost": 7.0000019803928435
+        },
+        {
+          "id": "progression-route",
+          "from": "demo-key",
+          "to": "demo-gate",
+          "distance": 16,
+          "cost": 14.000003918155292
+        },
+        {
+          "id": "progression-route",
+          "from": "demo-gate",
+          "to": "demo-boss",
+          "distance": 7,
+          "cost": 5.000003410461298
+        }
+      ],
+      "omitted": [],
+      "progression": {
+        "startPoiId": "demo-entrance",
+        "goalPoiIds": [
+          "demo-boss"
+        ],
+        "movement": "cardinal",
+        "initialKeys": [],
+        "acquiredKeys": [
+          "silver-key"
+        ],
+        "visitedPoiIds": [
+          "demo-entrance",
+          "demo-key",
+          "demo-gate",
+          "demo-boss"
+        ],
+        "unreachablePoiIds": [],
+        "events": [
+          {
+            "wave": 0,
+            "poiId": "demo-entrance",
+            "name": "Entrance",
+            "grantedKeys": []
+          },
+          {
+            "wave": 0,
+            "poiId": "demo-key",
+            "name": "Silver key",
+            "grantedKeys": [
+              "silver-key"
+            ]
+          },
+          {
+            "wave": 1,
+            "poiId": "demo-gate",
+            "name": "Locked gate",
+            "grantedKeys": []
+          },
+          {
+            "wave": 2,
+            "poiId": "demo-boss",
+            "name": "Boss",
+            "grantedKeys": []
+          }
+        ],
+        "physicalChecks": [
+          {
+            "targetPoiId": "demo-boss",
+            "requiredPoiId": "demo-gate",
+            "unavoidable": true
+          }
+        ],
+        "validated": true
+      },
+      "signature": "89710-c463f821"
+    }
+  }
+}
