@@ -1,4 +1,4 @@
-# Symbol-library review checkpoint
+# Symbol Library and Palette Builder
 
 Open **Symbols** to browse the new library viewer. Search by character, name,
 Unicode code point (`U+2502`), or CP437 byte (`byte 179`). Filters and pagination
@@ -75,7 +75,7 @@ The following core collections remain available with their existing IDs:
 | Map geometry & arrows | 368 |
 | Braille patterns | 256 |
 | Unicode map samples | 10 |
-| Total, including glyphs repeated across packs | 1,063 |
+| Core subtotal, including glyphs repeated across packs | 1,063 |
 
 CP437 contains every byte position from 1 through 255. Positions 1–31 and 127
 use classic DOS graphical conventions rather than control characters. NUL
@@ -90,7 +90,7 @@ collection, not a claim to cover every writing system or every Unicode character
 ## Add, preview, and paint
 
 Select one or more entries. The last clicked entry is previewed using the map font
-and cell size. Choose foreground and optional background colors, then:
+and cell size, honoring symbol font preferences when enabled. Choose foreground and optional background colors, then:
 
 - **Add to palette** adds the selection to the active layer without changing the brush.
 - **Add & paint** also selects the last-focused selected entry and enters paint mode.
@@ -100,14 +100,15 @@ palette defaults. Different packs may supply the same glyph as independent entri
 Their identity, names, and defaults stay separate. Library additions can be undone.
 
 The viewer does not guarantee font coverage. A missing or differently rendered
-glyph depends on the browser's available fonts. Project-wide font selection and local loading are available through
-[Map font…](font-tools.md); per-symbol font activation remains later work. Preview colors apply when adding new entries; they do
-not overwrite existing palette entries on a repeated add.
+glyph depends on available fonts. [Map font…](font-tools.md) provides fallback/local
+fonts, and saved symbol defaults support specific preferences. Preview colors fill
+missing defaults when adding new entries; repeated adds keep existing defaults.
 
 ## Saved defaults versus stroke overrides
 
 Selecting a palette symbol now loads its saved width, height, foreground, and
-background. Existing symbols default to 1 × 1 with no background. In **Palette**,
+background and font preferences. Legacy entries without saved dimensions default
+to 1 × 1 with no background; library-linked starters retain library dimensions. In **Palette**,
 choose the symbol row's **Tile…** button to edit those defaults. Saving defaults
 selects that symbol for painting and is undoable. Changes affect future placements;
 existing placements keep their explicit footprints and styles.
@@ -116,7 +117,7 @@ existing placements keep their explicit footprints and styles.
 paint/fill placements to one cell, retaining colors. It stays enabled across palette
 selections; turning it off restores configured footprints. It does not resize
 existing tiles or change saved symbol defaults. This session brush override starts
-off and resets for a new project.
+enabled and resets enabled for a new project.
 
 **Tile size & colors…** remains a temporary override for the next stroke. Selecting
 another palette entry loads that entry's defaults. Brush Mix continues to use one
@@ -128,9 +129,9 @@ visible grapheme. It does not infer a footprint: set its saved defaults explicit
 Library sample defaults are curated suggestions, not automatic width measurements.
 
 Defaults and library provenance survive project JSON, autosave, and palette
-JSON/TXT/HTML round-trips. The subsequent [terrain-generation milestone](terrain-generation.md) applies
-saved footprints and distinct palette identities to Weighted/Perlin output.
-Water/route generation still produces 1 × 1 cells.
+JSON/TXT/HTML round-trips. [Terrain generation](terrain-generation.md) uses saved
+footprints and distinct identities. [Route generation](connected-routes.md) supports
+rectangular connected pieces; lake rings remain single-cell regions.
 
 Layout occupancy stays separate from biome metadata;
 forest-default editing continues to apply to linked symbols.
@@ -146,6 +147,10 @@ python3 tests/browser_smoke.py
 python3 tests/rich_editor_smoke.py
 python3 tests/symbol_library_smoke.py
 python3 tests/compact_tiles_smoke.py
+python3 tests/palette_library_smoke.py
+python3 tests/unicode_library_smoke.py
+python3 tests/manual_unicode_smoke.py
+python3 tests/default_palette_smoke.py
 ```
 
 Pack data can be regenerated with `python3 scripts/generate-symbol-packs.py`.
@@ -157,6 +162,16 @@ Try adding a combined glyph manually and setting its footprint. A portable build
 is generated at `dist/TERRASCII.html`; direct local-file browser validation remains
 unavailable under this environment's browser policy.
 
-The subsequent [pack-import milestone](symbol-pack-imports.md) adds UTF-8 text and
-JSON library imports. Font tools, ANSI interchange, text labels, placement editing,
-and footprint-aware generation are now included; see the [release guide](release-4.0.0.md).
+Related guides cover [pack imports](symbol-pack-imports.md), [fonts](font-tools.md),
+[labels and placement editing](scene-editing.md), and [ANSI](ansi-interchange.md).
+The Symbols panel and mobile symbol sheet have **Edit palette…** at the bottom.
+Desktop Brush Mix controls remain in Brush; mobile mix controls remain in the
+symbol sheet. Hovering a map cell shows its symbol name, plus rich-tile size/anchor.
+
+## Universal symbol metadata
+
+Declare fields in **Metadata & POIs…** and use typed shorthand in a symbol name,
+for example `Woodland | ecology.trees={"oak":70,"pine":30}; movement.cost=3`.
+Structured values survive cleaned-name JSON exports. Existing forest syntax remains
+compatible; templates, cell/region data, extra layers and POI constraints are
+described in [semantic generation](semantic-generation.md).

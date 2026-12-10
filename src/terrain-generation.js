@@ -122,7 +122,7 @@ runGeneration=function(){
     validateTerrainSettings(currentTerrainSettings());
     const noiseFn=makePerlin(genSeed),worldW=GRID_COLS*TILE_W,worldH=GRID_ROWS*TILE_H;
     const jobs=selected.map(mi=>{
-      const blocked=Array.from({length:TILE_W*TILE_H},(_,i)=>genFill==='skip'&&!!(richTileAt(activeLayer(),mi,Math.floor(i/TILE_W),i%TILE_W)||maps[mi][Math.floor(i/TILE_W)][i%TILE_W]!==' '||cellColors[`${mi},${Math.floor(i/TILE_W)},${i%TILE_W}`]));
+      const blocked=Array.from({length:TILE_W*TILE_H},(_,i)=>typeof isSemanticProtected==='function'&&isSemanticProtected(mi,Math.floor(i/TILE_W),i%TILE_W)||genFill==='skip'&&!!(richTileAt(activeLayer(),mi,Math.floor(i/TILE_W),i%TILE_W)||maps[mi][Math.floor(i/TILE_W)][i%TILE_W]!==' '||cellColors[`${mi},${Math.floor(i/TILE_W)},${i%TILE_W}`]));
       const noise=genTab==='perlin'?Array.from({length:TILE_W*TILE_H},(_,i)=>clamp(octaveNoise(noiseFn,((mi%GRID_COLS)*TILE_W+i%TILE_W)/worldW*genScale,(Math.floor(mi/GRID_COLS)*TILE_H+Math.floor(i/TILE_W))/worldH*genScale,genOctaves,0.5)*100,0,100)):[];
       const plan=TerrasciiTerrain.plan({width:TILE_W,height:TILE_H,entries,blocked,mode:genTab,seed:genSeed^Math.imul(mi+1,0x9e3779b1),noise,coherence:genCoherence,allowGaps:entries.some(entry=>entry.sym.char===' '&&!entry.sym.background&&!entry.disabled&&entry.hi>entry.lo)});
       const clears=genFill==='overwrite'?plan.clears.filter(({x,y})=>richTileAt(activeLayer(),mi,y,x)||maps[mi][y][x]!==' '||cellColors[`${mi},${y},${x}`]):[];

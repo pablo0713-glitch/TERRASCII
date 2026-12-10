@@ -17,7 +17,7 @@ let CELL_PX = 22;
 
 /* ════════════════════════════════════════════
    LAYER SYSTEM
-   Three fixed layers: terrain (base), underground (lower), structures (upper).
+   Three starter layers plus user-created visual layers; stacking order is explicit.
    Each layer has its own palette (categories), map data, and cell color overrides.
    The active layer determines which palette is shown and which map data is painted.
    Rendering composites layers in this order: underground → terrain → structures.
@@ -161,6 +161,13 @@ let activeLayerIdx = 0;   // 0=terrain, 1=underground, 2=structures
 /** Returns the currently active layer object. */
 function activeLayer() { return layers[activeLayerIdx]; }
 
+/** Visual stacking is independent of physical elevation. */
+function compositingLayers() {
+  const starter={underground:0,terrain:1,structures:2};
+  return layers.map((layer,index)=>({layer,order:layer.order??starter[layer.id]??index}))
+    .sort((a,b)=>a.order-b.order).map(item=>item.layer);
+}
+
 // ── Backward-compat shims ──
 // Existing code reads/writes `categories`, `maps`, and `cellColors` directly.
 // These are kept as simple let variables but always point to the active layer's
@@ -191,8 +198,8 @@ function normalizeActiveLayer() {
   const active = layers[activeLayerIdx];
   if (active && active.visible) return;
 
-  const preferred = [0, 1, 2].find(idx => layers[idx]?.visible);
-  if (preferred !== undefined) {
+  const preferred = layers.findIndex(layer => layer.visible);
+  if (preferred >= 0) {
     activeLayerIdx = preferred;
     syncLayerRefs();
   }
@@ -363,6 +370,8 @@ function buildProjectJSON() {
     tileW: TILE_W, tileH: TILE_H, cellPx: CELL_PX,
     activeLayerIdx,
     layers: layers.map(layer => ({
+      ...(layer.order!==undefined?{order:layer.order}:{}),
+      semanticGenerated: !!layer.semanticGenerated,
       id:         layer.id,
       name:       layer.name,
       visible:    layer.visible,
@@ -405,6 +414,8 @@ function applyProjectJSON(s) {
       id:         ld.id || uid(),
       name:       ld.name || 'Layer',
       visible:    ld.visible !== false,
+      order:      ld.order,
+      semanticGenerated: !!ld.semanticGenerated,
       categories: ld.categories ? deepClone(ld.categories) : [],
       maps:       Array.from({length: total}, (_, i) => {
         const saved = ld.maps && ld.maps[i];
@@ -463,7 +474,7 @@ function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
 /** Merges missing starter symbols into restored projects without overwriting custom palette entries. */
 function upgradeStarterPalettes() {
-  layers.filter(layer => layer.id !== 'terrain').forEach(layer => mergeMissingStarterSymbols(layer));
+  layers.filter(layer => ['underground','structures'].includes(layer.id)).forEach(layer => mergeMissingStarterSymbols(layer));
 }
 
 /** Adds any missing built-in symbols to a layer, preserving existing symbols by character. */
@@ -1949,7 +1960,7 @@ function mapToTextComposite(mi) {
 function getCompositeCell(mi, r, c) {
   let ch = ' ';
   let color = '';
-  for (const layer of [layers[1], layers[0], layers[2]]) {
+  for (const layer of compositingLayers()) {
     if (!layer.visible) continue;
     const layerCh = layer.maps[mi]?.[r]?.[c] ?? ' ';
     if (layerCh === ' ') continue;
@@ -5325,7 +5336,7 @@ function runRoadsGen() {
 /* ════════════════════════════════════════════
    LAYER PANEL
    Builds the layer switcher in the sidebar (desktop) and tools sheet (mobile).
-   Three fixed layers: Terrain (base), Underground (lower), Structures (upper).
+   Starter layers and user-created visual layers with configurable stacking order.
    Clicking a layer row makes it active — the palette and map data switch to it.
    The eye button toggles layer visibility (hidden layers are skipped in rendering).
    Layer names are editable inline.

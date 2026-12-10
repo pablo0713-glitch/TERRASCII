@@ -1,6 +1,6 @@
 # Labels, fonts, and placed tiles
 
-Choose a map first. Desktop Symbols tools and the mobile Tools sheet both offer
+Choose a map first. The desktop Brush panel and mobile Tools sheet both offer
 **Text labels…** and **Edit placed tile…**. Coordinates start at zero.
 
 ## Whole text labels
@@ -12,8 +12,8 @@ Auto fit shrinks text down to 6 px; longer text can still clip, so preview it an
 increase the rectangle when needed. A label must fit entirely inside one map.
 
 Labels form a separate annotation collection on each existing layer. They overlay
-that layer's symbols without reserving symbol cells. Labels compose underground,
-terrain, then structures, and follow layer visibility. Use the label list to edit
+that layer's symbols without reserving symbol cells. Labels follow the configurable visual stack (Underground → Terrain → Structures
+by default) and layer visibility. Use the label list to edit
 or delete an existing label. Grid selection expands to include intersected labels
 and complete tiles. Internal copy/cut/paste preserves both; copying as plain text
 cannot carry label geometry. Clearing a map/layer clears its labels too.
@@ -55,4 +55,15 @@ cannot straddle maps. Undo restores the original tile and any replacements.
 
 Variable size means rectangular occupancy in integer grid cells. Copy/pasting a
 new glyph does not infer size from its Unicode code point. Set saved dimensions,
-use the temporary next-tile controls, or use the compact **Paint all symbols at 1 × 1** toggle.
+use the temporary next-tile controls, or use **Paint all symbols at 1 × 1**. This
+brush override starts enabled for new sessions/projects. Turn it off to use saved
+width/height. It does not resize existing placements or change generation/import.
+
+Hover labels identify symbols by name and show rich-tile dimensions/anchor positions.
+To edit saved defaults, use the bottom **Edit palette…** link in desktop Symbols or
+the mobile symbol sheet. The builder also offers library selection and manual Unicode
+entry through its picker; see [the Symbol Library guide](symbol-library.md).
+
+Use **Metadata & POIs…** for typed data on cells/regions and semantic POI markers.
+Those overlays are independent of text labels and visual order; physical elevation
+is an explicit field. See [semantic generation](semantic-generation.md).

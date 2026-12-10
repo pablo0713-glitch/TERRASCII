@@ -1,51 +1,67 @@
-# Unicode revamp: foundation review checkpoint
+# Unicode and placement data model
 
-This document records the first checkpoint. The subsequent
-[variable-footprint milestone](variable-footprints.md) integrates v3 with live editing.
+The original foundation is now integrated with editing, the library, fonts, labels,
+generation and persistence. Source is modular; `scripts/build.mjs` embeds it into
+one portable HTML editor. See [architecture](../ARCHITECTURE.md) for the module map.
 
-## Scope delivered
+## Symbols and placements
 
-The source is separated from its portable distribution. Existing editing still
-uses the v2 character maps and color lookup; saving and autosave remain compatible.
-The two missing-symbol reference additions from the earlier task are preserved.
+- A shared symbol definition has a stable ID, one printable grapheme, suggested
+  dimensions, and semantic/provenance metadata. A grapheme can include combining
+  marks, variation selectors, flags or an emoji joiner sequence.
+- Each layer has placements with an ID, symbol ID, map index, anchor x/y, explicit
+  width/height, foreground/background/font overrides and independent semantics.
+- Occupancy maps covered cells to placement anchors. It is derived in memory rather
+  than persisted as a second editable metalayer. One rectangle stays inside one map;
+  same-layer overlap is rejected or handled by explicit whole-tile replacement.
+- Fonts affect drawing, not saved geometry. **Paint all symbols at 1 × 1** defaults
+  on for brush stamps/fill; turn it off to use saved dimensions. Import/generation
+  use their own validated footprints.
+- Whole-text labels live separately in `layers[].labels`. Their rectangles overlay
+  symbols, follow layer visibility and let the browser shape complete text runs.
 
-`src/tile-model.js` introduces an independent v3 model. It is available in the
-browser as `TerrasciiTiles` and in Node via `require`. No UI edits v3 placements yet.
+## Semantics and library provenance
 
-- Symbols have stable IDs, one grapheme, explicit default width/height, and semantic metadata.
-- Placements have an ID, symbol ID, map index, anchor x/y, explicit footprint,
-  foreground/background style, and independent semantic metadata.
-- Occupancy is derived from placements and maps every covered cell to its anchor ID.
-  It is not saved separately, avoiding stale duplicate state.
-- Footprints are positive integer grid spans, not font measurements. Collision and
-  boundary validation prohibit overlapping placements within a layer and spanning map boundaries.
-- Placement and removal return a new layer; rejected edits leave the source unchanged.
-- Version 3 serialization validates symbols, occupancy, and boundaries. Legacy
-  conversion preserves maps, palettes (including original biome names), foreground
-  overrides, layer metadata, generation presets, and routes.
-- Legacy export rejects multi-cell placements, backgrounds, complex graphemes,
-  per-placement semantics, and other rich styles instead of silently flattening them.
+Forest composition stays separate from layout. Legacy names such as
+`Forest | oak:70, pine:30` remain editable and produce structured biome defaults
+for linked symbols. Placement overrides survive history, clipboard and persistence.
+The refreshed terrain defaults add `mapCategory` / `mapFeature` without inventing
+forest composition. They retain stable palette IDs and a `libraryId` for their glyph.
 
-Biome names stay intact during migration. Parsing those names into structured
-semantic defaults is a later integration step; existing engine-facing biome exports
-continue to use the current parser. Layout occupancy and semantic metadata are
-separate concerns.
+The bundled Unicode 15.0 collections have stable collection/code-point IDs. Custom
+UTF-8/JSON packs and manual scalar/sequence input create project-owned definitions.
+Manual Unicode permits private-use scalars for custom fonts while rejecting invalid
+scalars and unsupported standalone controls. See [library entry](symbol-library.md).
 
-## Validation
+## Persistence and migration
 
-`node tests/tile-model.test.cjs` runs eight behavioral tests, including migration,
-complex graphemes, rich-data round-trips, collisions, boundaries, and covered-cell removal.
-`python3 tests/browser_smoke.py` checks the source and portable HTTP editions with
-real Chromium, including desktop/mobile startup, CSS, painting, undo/redo,
-project conversion, biome parsing, references, autosave, layers, and generation.
+Project saves, autosave and undo snapshots use **v3 or semantic v4**, including shared
+symbols, placements, palettes, labels, embedded fonts, custom packs, semantic data,
+generation presets/settings and route topology. Legacy character arrays remain an
+internal working projection for older UI/generator code; they are not the v3 layout
+source of truth.
 
-Direct `file://` browser validation is blocked by this environment's browser policy;
-portable-file behavior was checked over HTTP. A downloaded local-file check remains
-part of user review.
+v1/v2 character maps migrate to 1×1 placements without guessing dimensions from
+Unicode or fonts. Existing saved terrain palettes are preserved; the refreshed
+palette is adopted with **Edit palette… → Reset to Default**. Existing starter
+upgrades for Underground/Structures remain. Older editors cannot fully read v3.
 
-## Completed integration
+The legacy export API rejects rich data it cannot preserve instead of silently
+flattening it. TXT/system clipboard are explicit anchor projections; HTML preserves
+visual layout; ANSI has terminal-width/encoding limits and explicit lossy options.
+See [migration notes](release-4.0.0.md) and [ANSI interchange](ansi-interchange.md).
 
-The subsequent milestones integrated the model with painting, whole-tile selection,
-clipboard, history, rendering, persistence, the library viewer, CP437/geometry packs,
-custom imports, local fonts, ANSI interchange, generation, shaped labels and direct
-placement editing. See the [4.0 release guide](release-4.0.0.md) for current behavior.
+## Verification
+
+`node tests/tile-model.test.cjs` covers grapheme/metadata validation, occupancy,
+collisions/boundaries, legacy migration, rich round-trips and annotation preservation.
+`node scripts/check.mjs` runs all current model/codec tests and the portable build.
+With a local server and browser dependencies, `--browser` also exercises both
+builds on desktop/mobile. See [current validation](validation-4.0.0.md), including
+the environment's remaining direct file-origin browser check.
+
+[Universal metadata and POI generation](semantic-generation.md) extends this model
+with typed fields/templates, additional visual/data layers, cell/region assignments,
+protected POIs, connection rules and resolved game exports. Existing projects still
+load; using semantic features/additional layers saves v4, which older editors cannot
+read. Normal projects without those features continue saving v3.

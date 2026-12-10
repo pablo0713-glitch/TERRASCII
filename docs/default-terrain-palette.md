@@ -29,3 +29,20 @@ undo/redo. Loading saved projects does not append the new terrain defaults to th
 existing palettes. Underground and Structures keep their existing starter palettes.
 Existing forest/biome metadata remains editable; map-feature tags do not invent a
 forest composition or replace custom biome definitions.
+
+Desktop Brush Mix controls are in Brush, leaving the Symbols panel focused on the
+palette and its bottom **Edit palette…** link. Cell hover labels use map-specific
+symbol names rather than showing only a glyph. **Library…** / **Add from library…**
+in the builder can replace or extend these defaults. Custom Unicode entry and
+imported packs are available through the same library picker.
+
+The pure factory is `src/default-palette.js`; its tests verify unique glyphs/IDs,
+exact library provenance, suggested sizes and independent palette copies.
+`tests/default_palette_smoke.py` checks painting, water-category exclusion, saved
+palette preservation, reset/history and source/portable desktop/mobile behavior.
+
+Default map-role tags do not automatically make a glyph passable or blocked. Define
+user navigation fields on symbols or regions through
+[Metadata & POIs…](semantic-generation.md) to constrain generation. Starter visual
+layers can be extended/reordered, and additional data/height layers remain separate
+from the palette and physical rendering order.

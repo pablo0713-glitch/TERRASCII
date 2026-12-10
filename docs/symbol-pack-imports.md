@@ -1,4 +1,4 @@
-# Language and custom symbol packs: review checkpoint
+# Language and custom symbol packs
 
 Open **Symbols → Import pack…**. Choose a UTF-8 `.txt` file or a `.json` pack,
 review the preview/report, then choose **Import pack**. Nothing is added until that
@@ -81,19 +81,30 @@ pack affects its library collection only: existing palette entries and map tiles
 remain intact. Import/removal can be undone. Re-adding library entries keeps any
 already-existing palette defaults.
 
-Files are limited to 5 MiB, 10,000 entries per pack, and 32 imported packs / 50,000
-imported entries per project. Invalid UTF-8 must be converted before importing;
+Files are limited to 5 MiB, 10,000 entries per pack, and 32 custom packs / 50,000
+custom entries per project. The Manual Unicode collection shares these limits. Invalid UTF-8 must be converted before importing;
 legacy encoding detection is not automatic. If browser autosave fills up, the
 editor reports that failure; save a project file to retain the imported data.
 
 ## Display limits
 
-Imports preserve characters and metadata, not fonts. Preview and rendering use
-the current map font. Large previews scale to fit the viewer without changing
+Pack JSON carries font preferences rather than font binaries. Preview/rendering
+honors those preferences with map fallback; import font assets through Map font…. Large previews scale to fit the viewer without changing
 stored footprints. CJK, combining sequences, and emoji can be represented as
 individual map symbols; font support varies. Arabic and other scripts requiring
-contextual shaping may not join correctly across separate tiles. Full text labels remain separate work. Project-wide [font management](font-tools.md)
-is now available. This milestone adds no ANSI import/export.
+contextual shaping may not join correctly across separate tiles. Use
+[whole-text labels](scene-editing.md) for connected script runs. See
+[font management](font-tools.md) for embedded font assets and
+[ANSI interchange](ansi-interchange.md) for color-art import/export.
+
+For individual entries without a file, use **Add custom Unicode…** in the library.
+Paste a glyph or enter hexadecimal code points, preview, name/size it, and save it
+to Manual Unicode. Then use normal palette actions or the builder picker. The
+[manual entry guide](symbol-library.md#manually-entering-unicode) describes accepted
+forms, scalar/sequence validation, duplicates and private-use characters.
+
+**Paint all symbols at 1 × 1** starts enabled for brush painting. Turn it off to
+paint imported entries at their saved dimensions; it does not alter the pack data.
 
 ## Checks
 
@@ -108,3 +119,9 @@ Checks cover grapheme segmentation, duplicate removal, limits, malformed records
 UTF-8 validation, JSON metadata round-trips, actual file uploads/downloads, mobile
 Arabic text, preview-before-mutation, project embedding/reload, invalid-load rollback,
 undo, and removal without deleting palette entries or tiles.
+
+A symbol's `semantic.values` can carry declared universal fields for the semantic
+workbench. Field definitions/templates belong to the authoring project rather than
+this symbol-pack format; define matching fields before resolving those values.
+See [universal metadata](semantic-generation.md) for typed shorthand, layer
+resolution and resolved game exports.
