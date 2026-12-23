@@ -1,7 +1,8 @@
 # Connected roads and water routes
 
-In Generate, configure **Road / water route pieces**. Width and height can be 1–8
-cells and must divide each map's width and height. For example, an 18×18 map accepts
+In Generate, configure **Road / water route pieces**. **Paint all symbols at 1 × 1**
+defaults on and generates one-cell pieces. Turn it off to use the configured width
+and height, which can be 1–8 cells and must divide each map's width and height. For example, an 18×18 map accepts
 2×3 pieces; a width of 4 is rejected. Endpoints snap down to piece origins. A piece
 stays in one map; adjacent pieces connect across map boundaries.
 
@@ -34,9 +35,9 @@ e.g. `"1,0"`. This is the generation topology, not a live routing constraint: ma
 painting, erasing, or moving route pieces does not automatically reroute neighbors.
 Regenerate to rebuild the network after manual structural edits.
 
-The **Paint all symbols at 1 × 1** brush setting defaults on but does not change
-route generation dimensions. The refreshed terrain palette keeps recognizable river
-channel marks; existing saved palettes and route styles remain project-owned.
+The shared 1 × 1 setting preserves configured route dimensions and presets; turning
+it off restores them for the next generation. The refreshed terrain palette keeps
+recognizable river channel marks; existing saved palettes and route styles remain project-owned.
 
 For a reusable settings example, import
 [connected-routes.preset.json](../examples/connected-routes.preset.json).

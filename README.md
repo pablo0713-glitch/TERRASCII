@@ -37,7 +37,8 @@ web fonts fall back to system fonts; project fonts can be imported and embedded.
   by pasting a glyph or entering code points such as `U+1F332`.
 - Save symbol dimensions, foreground/background colors, fonts, and biome metadata.
   Symbols occupy explicit rectangular cells. **Paint all symbols at 1 × 1** is
-  enabled by default; turn it off to use saved dimensions.
+  enabled by default for painting and generation; turn it off to use saved symbol
+  sizes and configured route dimensions.
 - New terrain palettes contain 48 library-linked symbols plus Clear across Land,
   Water, Elevation, Vegetation, Features, and Empty. Existing saved terrain palettes
   stay intact; **Edit palette… → Reset to Default** adopts the refreshed defaults

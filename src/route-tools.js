@@ -22,7 +22,8 @@ function runConnectedRoutes(water=false){try{
  shadow.richTiles=deepClone(richRecords(layer));if(!pairs.length&&(!water||Number(document.getElementById('wtr-lakes').value)<=0))throw Error('Define a route or a lake');
  const worldW=GRID_COLS*TILE_W,worldH=GRID_ROWS*TILE_H;
  // Validate lattice and endpoints before even staging lakes.
- const args={width:worldW,height:worldH,mapWidth:TILE_W,mapHeight:TILE_H,pieceWidth:settings.width,pieceHeight:settings.height,pairs,seed:Number(document.getElementById(water?'wtr-seed':'roads-seed').value),meander:Number(document.getElementById(water?'wtr-meander':'roads-meander').value)};
+ const footprint=generationFootprint(settings.width,settings.height);
+ const args={width:worldW,height:worldH,mapWidth:TILE_W,mapHeight:TILE_H,pieceWidth:footprint.width,pieceHeight:footprint.height,pairs,seed:Number(document.getElementById(water?'wtr-seed':'roads-seed').value),meander:Number(document.getElementById(water?'wtr-meander':'roads-meander').value)};
  TerrasciiRoutes.plan(args);
  if(water)stageLakes(shadow);
  const blocked=Array.from({length:worldW*worldH},(_,i)=>{const x=i%worldW,y=Math.floor(i/worldW),mi=Math.floor(y/TILE_H)*GRID_COLS+Math.floor(x/TILE_W),r=y%TILE_H,c=x%TILE_W;return (typeof isSemanticProtected==='function'&&isSemanticProtected(mi,r,c))||genFill==='skip'&&!!(richTileAt(shadow,mi,r,c)||shadow.maps[mi][r][c]!==' '||shadow.cellColors[`${mi},${r},${c}`]);});

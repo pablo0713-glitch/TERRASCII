@@ -18,7 +18,7 @@ covers the subsequent session changes on `work`. Application version remains
   saved per-symbol dimensions, colors, and biome semantics.
 - Grapheme-safe symbols, rectangular occupancy, whole-tile selection and clipboard,
   collision-aware editing, preserved layer composition and default-on compact
-  brush painting labeled **Paint all symbols at 1 × 1**.
+  painting/generation sizing labeled **Paint all symbols at 1 × 1**.
 - Foreground/background shading, local and per-symbol fonts, whole text annotations
   for connected scripts, and a direct placement inspector.
 - ANSI SGR import/export in 16, 256, and RGB color, UTF-8 and CP437 interchange,
@@ -119,7 +119,7 @@ explicitly allowed and replace incompatible cell projections only when selected.
 
 ## Validation and practical limits
 
-The current session validation passed **91 model/codec tests and 21 browser suites**
+The current session validation passed **91 model/codec tests and 22 browser suites**
 using source/portable builds and desktop/mobile cases. Coverage includes the new
 Unicode/manual-entry and palette workflows alongside migration, fonts, labels,
 generation, universal metadata, additional layers, POI constraints, keys/locks,
@@ -175,3 +175,12 @@ cells. Other tilemap layers and neighboring cells remain intact. Selected-layer
 inspection, direct cell editing and targeted metadata erase replace same-layer
 priority stacking. Combined resolution is explicitly available as a separate view.
 Project schema remains v4; cell metadata configuration and game exports use v3.
+
+## Shared compact generation sizing
+
+**Paint all symbols at 1 × 1** now applies to generated weighted/Perlin terrain,
+roads, paths, rivers, streams and semantic POI route tiles, including staged terrain.
+The generation dialogs expose the shared checkbox. Disabling it restores saved
+symbol dimensions and configured route-piece dimensions; defaults and presets are
+preserved. A sizing change invalidates pending semantic previews. Existing tiles
+and imported geometry retain their dimensions.

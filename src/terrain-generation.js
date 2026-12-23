@@ -117,7 +117,7 @@ runGeneration=function(){
       TerrasciiTiles.symbol({id:genSymbolKey(sym),glyph:sym.char,width:defaults.width,height:defaults.height,semantic:sym.semantic||{}});
       if(!isMapGlyph(sym.char))throw new Error('A selected symbol is not one printable grapheme');
       const band=terrainBand(sym);
-      return {id:genSymbolKey(sym),width:defaults.width,height:defaults.height,weight:terrainWeight(sym),lo:band.lo,hi:band.hi,disabled:band.disabled,sym,cat};
+      return {id:genSymbolKey(sym),...generationFootprint(defaults.width,defaults.height),weight:terrainWeight(sym),lo:band.lo,hi:band.hi,disabled:band.disabled,sym,cat};
     });
     validateTerrainSettings(currentTerrainSettings());
     const noiseFn=makePerlin(genSeed),worldW=GRID_COLS*TILE_W,worldH=GRID_ROWS*TILE_H;

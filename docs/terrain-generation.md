@@ -1,9 +1,12 @@
 # Footprint-aware terrain generation
 
-Weighted and Perlin terrain generation now place complete symbols with their saved
-width, height, foreground/background, and semantic defaults. Two symbols using the
-same character can have separate weights, bands, and forest metadata. Manual brush
-size, temporary tile overrides, and **Paint all symbols at 1 × 1** do not affect generation.
+Weighted and Perlin terrain generation preserve symbol identity, foreground/background,
+fonts and semantic defaults. **Paint all symbols at 1 × 1** applies to generation as
+well as manual painting and defaults on. With it enabled, generated symbols occupy
+one cell; with it disabled, generation uses each symbol's saved width and height.
+Saved palette dimensions are preserved. Brush radius and temporary next-tile overrides
+still apply to manual painting only. The shared checkbox is available in Generate,
+the Brush panel and mobile Tools.
 
 ## Try the forest example
 
@@ -11,7 +14,7 @@ size, temporary tile overrides, and **Paint all symbols at 1 × 1** do not affec
    [forest-footprints.palette.json](../examples/forest-footprints.palette.json).
 2. Open **Generate → Presets → Import Presets** with
    [forest-footprints.presets.json](../examples/forest-footprints.presets.json), then load it.
-3. Choose Weighted or Perlin and generate a map. Large oak canopies use 2 × 2;
+3. Turn off **Paint all symbols at 1 × 1**, then choose Weighted or Perlin and generate a map. Large oak canopies use 2 × 2;
    smaller pine canopies use 1 × 1. Both display `T`, with distinct colors/biome defaults.
 4. Try **Skip occupied**, change the seed, undo, and save/reopen the project.
 

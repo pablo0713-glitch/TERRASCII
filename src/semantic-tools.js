@@ -180,16 +180,16 @@ function semanticOutputCollision(result,outputId,replace){const layer=layers.fin
 }
 function previewSemanticGeneration(){try{
  if(!semanticState.pois.length)throw Error('Add POIs or load the example first');const progression=readSemanticProgression(),next=TerrasciiMetadata.normalize({...semanticState,enabled:true,settings:readSemanticSettings(),...(progression.enabled||semanticState.progression?{progression}:{})},semanticArea());
- const fingerprint=JSON.stringify(buildProjectJSON()),stagedLayers=next.settings.stageTerrain?stageSemanticTerrain(next):null,world=semanticWorldFor(next,stagedLayers),result=TerrasciiSemanticPlanner.plan(next,world),outputId=sem('sem-output-layer').value,replace=sem('sem-replace-output').checked;
+ const fingerprint=JSON.stringify(buildProjectJSON()),stagedLayers=next.settings.stageTerrain?stageSemanticTerrain(next):null,world=semanticWorldFor(next,stagedLayers),result=TerrasciiSemanticPlanner.plan(forceSingleCell?{...next,connections:next.connections.map(link=>({...link,width:1,height:1}))}:next,world),outputId=sem('sem-output-layer').value,replace=sem('sem-replace-output').checked;
  if(outputId&&!layers.some(l=>l.id===outputId))throw Error('Output layer no longer exists');if(result.tiles.length&&!outputId&&layers.length>=64)throw Error('Choose an existing output layer; 64 visual layers already exist');semanticOutputCollision(result,outputId,replace);
  for(const kind of new Set(result.tiles.map(n=>n.kind)))for(const glyph of Object.values(readRouteStyle(kind).symbols))if(!isMapGlyph(glyph))throw Error('Route style requires one printable grapheme in each field');
- semanticPreview={state:next,result,fingerprint,outputId,replace,stagedLayers};sem('sem-apply-plan').disabled=false;
+ semanticPreview={state:next,result,fingerprint,outputId,replace,stagedLayers,forceSingleCell};sem('sem-apply-plan').disabled=false;
  sem('sem-plan-report').textContent=JSON.stringify({seed:result.seed,attempts:result.attempts,placed:result.pois.map(p=>({name:p.name,map:p.map,x:p.x,y:p.y})),omitted:result.omitted,routePieces:result.tiles.length,progression:result.progression,connections:result.reports.map(({path,...report})=>({...report,pieces:path?.length||0}))},null,2);
  refreshSemanticOverlays();semanticReport('Preview valid. Map data is unchanged. Apply commits one undo action.');return true;
  }catch(error){invalidateSemanticPreview();refreshSemanticOverlays();sem('sem-plan-report').textContent=error.message;return semanticError(error);}}
 function showSemanticPreviewOnMap(){if(!semanticPreview){semanticReport('Create a valid preview first.',true);return;}closeModal('modal-semantics');toast('Preview only. Reopen Metadata & POIs… to apply or edit.');}
 function applySemanticGeneration(){try{
- const preview=semanticPreview;if(!preview)throw Error('Preview generation first');if(preview.fingerprint!==JSON.stringify(buildProjectJSON())){invalidateSemanticPreview();throw Error('Project changed after preview. Generate a fresh preview.');}
+ const preview=semanticPreview;if(preview&&preview.forceSingleCell!==forceSingleCell){invalidateSemanticPreview();throw Error('Symbol sizing changed. Preview generation again.');}if(!preview)throw Error('Preview generation first');if(preview.fingerprint!==JSON.stringify(buildProjectJSON())){invalidateSemanticPreview();throw Error('Project changed after preview. Generate a fresh preview.');}
  semanticOutputCollision(preview.result,preview.outputId,preview.replace);
  // Work on detached visual layers. No history/state changes until every tile is ready.
  const detached=deepClone(preview.stagedLayers||layers);let output=detached.find(l=>l.id===preview.outputId);
@@ -202,7 +202,7 @@ function applySemanticGeneration(){try{
   insertRichTile(output,{id:'tile-'+uid(),map:mi,x,y,width:node.width,height:node.height,glyph,style:{foreground:node.foreground,background:node.background},symbol:{name:node.kind==='path'?'POI path':'POI road',width:node.width,height:node.height,paletteLinked:false,semantic:{}},semantic:{generatedBy:'semantic',route:{kind:node.kind,connections:node.connections,connectionIds:node.connectionIds}}});
  }
  const next=deepClone(preview.state);next.enabled=true;for(const poi of next.pois){const placed=preview.result.pois.find(p=>p.id===poi.id);if(placed)poi.position={map:placed.map,x:placed.x,y:placed.y};else delete poi.position;}
- next.settings.outputLayerId=output?.id||'';next.lastGeneration={seed:preview.result.seed,attempts:preview.result.attempts,reports:preview.result.reports.map(({path,...report})=>report),omitted:preview.result.omitted,progression:preview.result.progression};TerrasciiMetadata.normalize(next,semanticArea());
+ next.settings.outputLayerId=output?.id||'';next.lastGeneration={forceSingleCell:preview.forceSingleCell,seed:preview.result.seed,attempts:preview.result.attempts,reports:preview.result.reports.map(({path,...report})=>report),omitted:preview.result.omitted,progression:preview.result.progression};TerrasciiMetadata.normalize(next,semanticArea());
  pushUndo();layers=detached;semanticState=next;syncLayerRefs();semanticState.lastGeneration.signature=semanticGenerationSignature();invalidateSemanticPreview();buildGrid();buildPalette();buildLayerPanel();renderSemanticEditor();scheduleAutosave();semanticReport('Applied POIs and '+preview.result.tiles.length+' route pieces. Undo restores the entire operation.');return true;
  }catch(error){return semanticError(error);}}
 function renderSemanticMap(mi){const tile=document.querySelector(`.map-tile[data-mi="${mi}"]`);if(!tile)return;tile.querySelectorAll('.semantic-overlay').forEach(node=>node.remove());if(!semanticOverlaysVisible||!semanticState.enabled&&!semanticPreview)return;

@@ -50,7 +50,7 @@ with sync_playwright() as p:
         assert ev("buildProjectHtmlExport().includes('Labels only')")
         assert ev("buildProjectTextExport().includes('Labels only')")
         # Start routes on a fresh world, preserving user-layer snapshots until full validation.
-        ev("closeModal('modal-ansi-tools');initMaps();buildGrid();selectMap(0);openGenModal();genFill='overwrite';roadPairs=[{type:'road',src:{wx:0,wy:0},dst:{wx:35,wy:17}}];document.getElementById('route-piece-width').value=2;document.getElementById('route-piece-height').value=3")
+        ev("closeModal('modal-ansi-tools');initMaps();buildGrid();selectMap(0);setForceSingleCell(false);openGenModal();genFill='overwrite';roadPairs=[{type:'road',src:{wx:0,wy:0},dst:{wx:35,wy:17}}];document.getElementById('route-piece-width').value=2;document.getElementById('route-piece-height').value=3")
         assert ev('runRoadsGen()')
         assert ev("Object.values(richRecords(activeLayer())).every(t=>t.width===2&&t.height===3&&t.semantic.route.connections.length>0)")
         assert ev('TerrasciiTiles.validate(buildProjectJSON()).version')==3
