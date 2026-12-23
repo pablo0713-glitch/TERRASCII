@@ -15,8 +15,8 @@ one portable HTML editor. See [architecture](../ARCHITECTURE.md) for the module 
   than persisted as a second editable metalayer. One rectangle stays inside one map;
   same-layer overlap is rejected or handled by explicit whole-tile replacement.
 - Fonts affect drawing, not saved geometry. **Paint all symbols at 1 × 1** defaults
-  on for brush stamps/fill; turn it off to use saved dimensions. Import/generation
-  use their own validated footprints.
+  on for brush stamps/fill and generated terrain/routes; turn it off to use saved
+  symbol/configured route dimensions. Imports retain their validated footprints.
 - Whole-text labels live separately in `layers[].labels`. Their rectangles overlay
   symbols, follow layer visibility and let the browser shape complete text runs.
 

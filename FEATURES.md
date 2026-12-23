@@ -32,8 +32,10 @@ This describes the current implementation, including the session updates on
 - Unicode graphemes preserve combining and emoji sequences. Placements have explicit
   rectangular occupancy, foreground/background colors, fonts, and semantic metadata.
 - **Paint all symbols at 1 × 1** is enabled for new sessions/projects. Turn it off
-  to use the selected symbol's saved dimensions or a temporary next-tile override.
-  It controls brush painting/fill, not generation, ANSI import, or existing tiles.
+  to use configured dimensions: palette sizes for terrain, route-piece sizes for
+  connections, and saved/temporary next-tile sizes for manual stamps.
+  It controls brush painting/fill, weighted/Perlin terrain and generated road/water/POI
+  route pieces. Saved dimensions, ANSI import and existing tiles retain their sizes.
 - Painting/erasing a covered cell replaces/removes the complete tile. Exact rectangle,
   line and freehand selections support disconnected add/remove/toggle gestures
   across sectors.

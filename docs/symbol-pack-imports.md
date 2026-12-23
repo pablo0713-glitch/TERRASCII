@@ -103,8 +103,8 @@ to Manual Unicode. Then use normal palette actions or the builder picker. The
 [manual entry guide](symbol-library.md#manually-entering-unicode) describes accepted
 forms, scalar/sequence validation, duplicates and private-use characters.
 
-**Paint all symbols at 1 × 1** starts enabled for brush painting. Turn it off to
-paint imported entries at their saved dimensions; it does not alter the pack data.
+**Paint all symbols at 1 × 1** starts enabled for painting and generation. Turn it off to
+paint or generate imported entries at their saved dimensions; it does not alter the pack data.
 
 ## Checks
 

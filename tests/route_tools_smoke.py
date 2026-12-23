@@ -8,11 +8,11 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto('http://127.0.0.1:3000'+path+'?ui=desktop');page.wait_for_selector('.cell')
         def ev(code):return page.evaluate(code)
-        ev("""() => {selectMap(0);openGenModal();genTiles=new Set([0]);genFill='overwrite';document.getElementById('wtr-lakes').value=1;document.getElementById('wtr-rad-min').value=3;document.getElementById('wtr-rad-max').value=4;document.getElementById('wtr-lake-seed').value=1;document.getElementById('route-piece-width').value=2;document.getElementById('route-piece-height').value=2;document.getElementById('route-piece-fill').checked=true;waterRings=[{sym:'~',width:1}];riverPairs=[{type:'river',src:{wx:0,wy:0},dst:{wx:17,wy:17}}];} """)
+        ev("""() => {setForceSingleCell(false);selectMap(0);openGenModal();genTiles=new Set([0]);genFill='overwrite';document.getElementById('wtr-lakes').value=1;document.getElementById('wtr-rad-min').value=3;document.getElementById('wtr-rad-max').value=4;document.getElementById('wtr-lake-seed').value=1;document.getElementById('route-piece-width').value=2;document.getElementById('route-piece-height').value=2;document.getElementById('route-piece-fill').checked=true;waterRings=[{sym:'~',width:1}];riverPairs=[{type:'river',src:{wx:0,wy:0},dst:{wx:17,wy:17}}];} """)
         assert ev('runWaterGen()')
         assert ev("Object.values(richRecords(activeLayer())).every(t=>t.width===2&&t.height===2&&t.style.background==='#234567'&&t.semantic.route.kind==='river')")
         assert ev('TerrasciiTiles.validate(buildProjectJSON()).version')==3
-        state=ev('buildProjectJSON()');assert page.evaluate('(p)=>applyProjectJSON(p)',state)
+        state=ev('buildProjectJSON()');assert page.evaluate('(p)=>applyProjectJSON(p)',state);ev('setForceSingleCell(false)')
         assert ev('routeSettings.width')==2
         preset=ev("capturePreset('Route example')");assert preset['routePieces']['width']==2
         ev("routeSettings.width=1;showRouteSettings()");page.evaluate('(p)=>applyPreset(p)',preset);assert ev('routeSettings.width')==2

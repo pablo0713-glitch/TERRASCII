@@ -25,7 +25,7 @@ with sync_playwright() as p:
         assert ev("terrainWeight(categories.find(c=>c.id==='forests').symbols[1])")==0
         page.locator('#gen-seed-weighted').fill('123')
         assert page.locator('#gen-seed').input_value()=='123'
-        ev("setForceSingleCell(true);runGeneration()")
+        ev("setForceSingleCell(false);runGeneration()")
         assert ev("Object.values(activeLayer().richTiles).filter(t=>t.map===0).length")==162
         assert ev("Object.values(activeLayer().richTiles).every(t=>t.width===2&&t.height===1&&t.symbol.paletteId==='oak-large'&&t.style.background==='#23452d'&&t.symbol.semantic.biomeData.oak===100)")
         assert ev("TerrasciiTiles.validate(buildProjectJSON()).version")==3
@@ -130,7 +130,7 @@ with sync_playwright() as p:
     page.evaluate('openGenModal();setGenTab("presets")')
     page.locator('#preset-import-input').set_input_files(str(Path(__file__).resolve().parents[1]/'examples/forest-footprints.presets.json'))
     page.wait_for_function('genPresets.length===1')
-    page.evaluate('loadPreset(0);setGenTab("weighted");runGeneration()')
+    page.evaluate('loadPreset(0);setForceSingleCell(false);setGenTab("weighted");runGeneration()')
     assert page.evaluate("Object.values(activeLayer().richTiles).some(t=>t.width===2&&t.height===2)")
     assert page.evaluate("TerrasciiTiles.validate(buildProjectJSON()).version") == 3
     context.close();browser.close()

@@ -113,10 +113,11 @@ choose the symbol row's **Tile…** button to edit those defaults. Saving defaul
 selects that symbol for painting and is undoable. Changes affect future placements;
 existing placements keep their explicit footprints and styles.
 
-**Paint all symbols at 1 × 1** in the desktop Brush panel or mobile Tools sheet shrinks new
-paint/fill placements to one cell, retaining colors. It stays enabled across palette
+**Paint all symbols at 1 × 1** in the desktop Brush panel, mobile Tools sheet or
+generation dialogs shrinks new paint/fill placements and generated terrain/routes
+to one cell, retaining colors. It stays enabled across palette
 selections; turning it off restores configured footprints. It does not resize
-existing tiles or change saved symbol defaults. This session brush override starts
+existing tiles or change saved symbol defaults. This shared session override starts
 enabled and resets enabled for a new project.
 
 **Tile size & colors…** remains a temporary override for the next stroke. Selecting

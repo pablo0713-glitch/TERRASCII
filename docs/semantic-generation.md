@@ -209,7 +209,12 @@ An ordered itinerary alone does not enforce progression. Configure
 prior visits and absence of physical shortcuts.
 
 Visible pieces have configurable 1–8-cell width/height, foreground/background and
-road/path style. Dimensions must divide each map; POI boundaries need clear access
+road/path style. The shared **Paint all symbols at 1 × 1** setting defaults on and
+makes generated connection pieces 1×1, including staged terrain. Disable it to use
+the configured piece dimensions. Saved connection settings are preserved in either
+mode; the generation report records the applied sizing mode. Changing it invalidates
+a pending preview. POI reservation footprints retain their authored extents.
+With compact sizing off, dimensions must divide each map; POI boundaries need clear access
 to that lattice. Align a larger POI/port or use 1×1 pieces if no access fits. Shared
 pieces merge junction directions; different overlapping lattices are rejected.
 

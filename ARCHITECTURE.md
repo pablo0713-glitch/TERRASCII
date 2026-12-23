@@ -82,10 +82,13 @@ unfinished inputs; replacement keeps palette identity. Manual input validates Un
 scalars/one grapheme through `pack-io.js`, then stores entries in the project-owned
 Manual Unicode pack. Custom/manual packs share project limits and undo/load paths.
 
-The compact brush override starts enabled and resets enabled for new projects.
-It is session state rather than a project geometry rewrite. New brush/fill stamps
-use 1×1; turning it off restores configured dimensions. Generation and ANSI import
-ignore it. Glyph fitting separately adjusts drawing inside a footprint.
+The shared compact sizing override starts enabled and resets enabled for new projects.
+It is session state rather than a project geometry rewrite. `generationFootprint()`
+selects 1×1 for new brush/fill stamps, weighted/Perlin entries and route lattices.
+Semantic planning uses a detached copy of connection dimensions; configured sizes
+remain in saved settings and presets. Sizing changes invalidate semantic previews,
+and apply verifies the captured mode. ANSI import keeps its own geometry. Glyph
+fitting separately adjusts drawing inside a footprint.
 
 Desktop Brush Mix controls live only in Brush; Symbols still supplies selectable
 mix entries. Mobile retains mix controls in its symbol sheet. Both symbol views

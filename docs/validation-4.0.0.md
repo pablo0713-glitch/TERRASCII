@@ -7,8 +7,8 @@ Application version remains 4.0.0; ordinary projects use v3 and semantic project
 ## Current complete check run
 
 The complete `node scripts/check.mjs --browser` run passed **91 model/codec tests
-and all 21 browser suites**. Final focused cell-metadata, selection and feedback
-checks were repeated after inspector navigation refinements. Environment: Node 24, Python 3.12,
+and all 22 browser suites**. This run includes the shared compact-generation
+checks and previous cell-metadata, selection and feedback coverage. Environment: Node 24, Python 3.12,
 headless system Chromium on Linux. Browser suites reported no JavaScript page errors.
 
 Coverage includes source/portable builds, desktop/mobile controls, JSON migration,
@@ -38,6 +38,7 @@ were also verified through targeted browser checks during the session.
 - `tests/compact_tiles_smoke.py`
 - `tests/default_palette_smoke.py`
 - `tests/font_tools_smoke.py`
+- `tests/generated_compact_smoke.py`
 - `tests/manual_unicode_smoke.py`
 - `tests/metadata_feedback_smoke.py`
 - `tests/pack_imports_smoke.py`
@@ -61,8 +62,8 @@ and 32 labels, with the complete expanded library loaded. Current observations:
 
 | Build | Palette | Render | Save + validate | Load + render | JSON bytes |
 |---|---:|---:|---:|---:|---:|
-| `/` | 22 ms | 300 ms | 98 ms | 804 ms | 1,050,410 |
-| `/dist/TERRASCII.html` | 21 ms | 304 ms | 96 ms | 822 ms | 1,050,410 |
+| `/` | 62 ms | 1082 ms | 334 ms | 2828 ms | 1,050,410 |
+| `/dist/TERRASCII.html` | 60 ms | 801 ms | 276 ms | 2415 ms | 1,050,410 |
 
 These are baseline editing workload observations on this machine, not timings
 for the bounded semantic solver. Semantic workflows are covered by the dedicated
@@ -160,3 +161,14 @@ the selected tilemap layer's assignments. Both worked semantic examples were
 updated with explicit owners, regenerated, reopened and validated. The confirmation
 and inspector were visually reviewed. Inspector navigation was then refined and
 the three affected suites passed again across source/portable desktop/mobile.
+
+## Shared compact generation sizing
+
+The dedicated generated-compact suite verifies weighted/Perlin terrain, road and
+water routes, staged terrain and semantic connections with the shared 1×1 option
+both enabled and disabled. Cases preserve saved palette dimensions, route settings,
+presets, backgrounds and existing placements outside generated maps. They verify
+synchronized controls, preview invalidation when changing the checkbox, original
+connection settings remaining intact after apply, and the applied sizing mode in
+generation reports. Existing wide-generation cases explicitly disable the shared
+override. Source/portable desktop/mobile configurations are covered.

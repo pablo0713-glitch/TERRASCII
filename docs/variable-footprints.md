@@ -6,10 +6,12 @@ integer cell counts; neither Unicode code points nor fonts determine occupancy.
 ## Compact painting and larger symbols
 
 **Paint all symbols at 1 × 1** is enabled by default in a new session or project.
-The desktop Brush panel and mobile Tools sheet explain that turning it off uses
-saved dimensions. This affects new brush/fill stamps, preserves saved defaults and
-existing placements, and remains enabled when you select another palette symbol.
-Generation and ANSI import use their own footprints and ignore the brush toggle.
+The desktop Brush panel, mobile Tools sheet and generation dialogs share this
+setting. It affects new brush/fill stamps, weighted/Perlin terrain, road/water route
+pieces and generated POI connections. Turning it off restores saved symbol sizes
+and configured route-piece dimensions. Colors, fonts and metadata are preserved.
+Existing placements, saved dimensions, imports and clipboard geometry retain their
+own sizes. Changing the setting invalidates a pending semantic generation preview.
 
 For a larger tile, turn that option off, then either select a symbol with saved
 larger dimensions or choose **Tile size & colors…**. Enter a complete glyph, width/

@@ -18,7 +18,7 @@ shorthand than arbitrary letters. River channel symbols remain compatible with t
 existing Water generator. Water is excluded from weighted/Perlin terrain selection.
 These are map conventions; their meanings need not match the original Unicode names.
 
-**Paint all symbols at 1 × 1** is enabled by default, so brush stamps stay compact.
+**Paint all symbols at 1 × 1** is enabled by default, so painted and generated symbols stay compact.
 Turn it off to use each entry's saved library dimensions, or customize them using
 Palette → Tile…. Some plants and sites use emoji; their appearance and tintability
 vary by font/browser. Woodland card-suit markers offer simple monochrome alternatives.

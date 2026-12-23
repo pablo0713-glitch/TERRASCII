@@ -56,8 +56,9 @@ cannot straddle maps. Undo restores the original tile and any replacements.
 Variable size means rectangular occupancy in integer grid cells. Copy/pasting a
 new glyph does not infer size from its Unicode code point. Set saved dimensions,
 use the temporary next-tile controls, or use **Paint all symbols at 1 × 1**. This
-brush override starts enabled for new sessions/projects. Turn it off to use saved
-width/height. It does not resize existing placements or change generation/import.
+shared override starts enabled for new sessions/projects. It also controls generated
+terrain and route pieces. Turn it off to use saved/configured dimensions. Existing
+placements and imported geometry retain their sizes.
 
 Hover labels identify symbols by name and show rich-tile dimensions/anchor positions.
 To edit saved defaults, use the bottom **Edit palette…** link in desktop Symbols or

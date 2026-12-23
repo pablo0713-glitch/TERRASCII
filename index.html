@@ -174,7 +174,7 @@
 </div>
       <button class="sbtn" onclick="openTileStyle()">Tile size &amp; colors…</button>
       <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="brush-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
-      <p id="brush-single-cell-help" class="single-cell-help">Turn off to paint using each symbol’s saved width and height.</p>
+      <p id="brush-single-cell-help" class="single-cell-help">Applies to painting and generation. Turn off to use saved symbol and configured route dimensions.</p>
       <button class="sbtn" onclick="openFontTools()">Map font…</button>
       <button class="sbtn" onclick="openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="openSemanticWorkbench()">Metadata &amp; POIs…</button>
@@ -477,6 +477,7 @@
       <button class="modal-x" onclick="closeModal('modal-gen')">✕</button>
     </div>
     <div class="modal-body">
+<label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label><p class="single-cell-help">When enabled, generated terrain and route pieces use one cell. Turn off to use configured dimensions.</p>
 
       <!-- Tab bar —  explicit inline styles guarantee visibility -->
       <div class="gen-tab-row" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;min-height:40px;border-bottom:1px solid var(--border);margin-bottom:14px;gap:0">
@@ -867,7 +868,7 @@
       <button class="tools-btn" onclick="closeSheet('sheet-tools');openSymbolReference()">Symbol library</button>
       <button class="tools-btn" onclick="closeSheet('sheet-tools');openTileStyle()">Tile size &amp; colors…</button>
       <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="mobile-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
-      <p id="mobile-single-cell-help" class="single-cell-help">Turn off to paint using each symbol’s saved width and height.</p>
+      <p id="mobile-single-cell-help" class="single-cell-help">Applies to painting and generation. Turn off to use saved symbol and configured route dimensions.</p>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openFontTools()">Map font…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openSemanticWorkbench()">Metadata &amp; POIs…</button>
@@ -1183,6 +1184,7 @@
  <section data-sem-pane="generate" hidden>
   <h3 id="sem-cell-inspector">Resolve cell data</h3><button class="sbtn" onclick="inspectSemanticSelection()">Inspect current selection / cell</button><button class="sbtn" onclick="inspectSemanticSelection('all')">Resolved all tilemap layers</button><div data-sem-assignments></div><div id="sem-inspect-values"></div><details open><summary>Inspection JSON</summary><pre id="sem-inspection"></pre></details>
   <h3>Progression validation</h3><label><input id="sem-progression-enabled" type="checkbox"> Validate keys, locks and prerequisite visits</label><label>Start POI <select id="sem-progression-start"></select></label><label>Required goals <select id="sem-progression-goals" multiple size="4"></select></label><label>Starting keys, one per line <textarea id="sem-progression-keys" rows="2"></textarea></label><label>Game movement <select id="sem-progression-movement"><option value="cardinal">Cardinal (4-connected)</option><option value="diagonal">Diagonal (8-connected, no corner cutting)</option></select></label><button class="sbtn" onclick="saveSemanticProgression()">Save progression rules</button><button class="sbtn" onclick="loadSemanticProgressionDemo()">Load key → gate → boss example</button>
+  <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label><p class="single-cell-help">When enabled, generated terrain and route pieces use one cell. Turn off to use configured dimensions.</p>
   <h3>Plan POIs and connections</h3><div class="semantic-grid"><label>Seed <input id="sem-seed" type="number" value="42"></label><label>Placement attempt limit <input id="sem-attempts" type="number" value="20" min="1" max="100"></label></div>
   <label>Blocked field <select id="sem-blocked-field"></select></label><label>Traversal-cost field <select id="sem-cost-field"></select></label><label>Generation-protection field <select id="sem-protected-field"></select></label><label>Elevation field <select id="sem-elevation-field"></select></label><label>Legacy weighted-syntax field <select id="sem-legacy-field"></select></label>
   <label>Route output <select id="sem-output-layer"></select></label><label><input id="sem-replace-output" type="checkbox"> Replace complete manually placed tiles on the output layer</label>

@@ -8,11 +8,14 @@ const legacyEditor = {
 };
 let tileWidth = 1, tileHeight = 1, tileBackground = '';
 let forceSingleCell = true;
-function brushFootprint() { return forceSingleCell ? { width: 1, height: 1 } : { width: tileWidth, height: tileHeight }; }
+function generationFootprint(width,height) { return forceSingleCell ? { width: 1, height: 1 } : { width,height }; }
+function brushFootprint() { return generationFootprint(tileWidth,tileHeight); }
 function setForceSingleCell(enabled) {
+  const changed=forceSingleCell!==!!enabled;
   forceSingleCell = !!enabled;
   document.querySelectorAll('[data-force-single-cell]').forEach(input => { input.checked = forceSingleCell; });
   refreshTileStyleSummary();
+  if(changed&&typeof invalidateSemanticPreview==='function'){invalidateSemanticPreview();refreshSemanticOverlays();}
 }
 const richIndexes = new WeakMap();
 const paletteIndexes = new WeakMap();
