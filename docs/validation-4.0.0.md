@@ -172,3 +172,12 @@ synchronized controls, preview invalidation when changing the checkbox, original
 connection settings remaining intact after apply, and the applied sizing mode in
 generation reports. Existing wide-generation cases explicitly disable the shared
 override. Source/portable desktop/mobile configurations are covered.
+
+## Visual stack arrow follow-up
+
+The semantic browser suite passed on source/portable desktop/mobile builds after
+changing the stack editor to list topmost layers first. The new regression checks
+that down moves a row downward and lowers its actual compositing priority, up brings
+it forward, undo/redo and save/reload retain the order, and arrows are disabled at
+the correct stack boundaries. Syntax and the portable build were checked. This UI
+correction used the affected suite rather than repeating the complete baseline.

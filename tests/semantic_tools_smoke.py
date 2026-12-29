@@ -70,7 +70,22 @@ with sync_playwright() as p:
         assert ev('resolvedSemanticCell(0,17,0).values["navigation.blocked"]')
 
 
+        # Arrows follow the topmost-first list and actual compositing order.
+        ev("closeSemanticWorkbench();for(let i=0;i<layers.length;i++){for(const t of Object.values(richRecords(layers[i])))if(t.map===0&&t.x<=16&&t.y<=16&&t.x+t.width>16&&t.y+t.height>16)removeRichTile(layers[i],t);layers[i].maps[0][16][16]=' ';}for(const [i,ch]of [[0,'T'],[1,'U'],[2,'S']]){layers[i].visible=true;setActiveLayer(i);paintPlacement(0,16,16,{char:ch,color:'#ffffff'},1,1);}refreshMap(0);openSemanticWorkbench('layers')")
+        assert ev('getCompositeCell(0,16,16).ch')=='S'
+        initial=ev('Array.from(document.querySelectorAll("#semantic-visual-list .semantic-layer-row")).map(r=>r.dataset.layerId)')
+        row=page.locator('#semantic-visual-list [data-layer-id="structures"]')
+        row.locator('[title="Move lower in visual stack"]').click()
+        lowered=ev('Array.from(document.querySelectorAll("#semantic-visual-list .semantic-layer-row")).map(r=>r.dataset.layerId)')
+        assert lowered.index('structures')==initial.index('structures')+1
+        assert ev('getCompositeCell(0,16,16).ch')=='T'
+        row.locator('[title="Move higher in visual stack"]').click();assert ev('getCompositeCell(0,16,16).ch')=='S'
+        ev('undo()');assert ev('getCompositeCell(0,16,16).ch')=='T';ev('redo()');assert ev('getCompositeCell(0,16,16).ch')=='S'
+        ordered=ev('buildProjectJSON()');assert page.evaluate('(p)=>applyProjectJSON(p)',ordered);assert ev('getCompositeCell(0,16,16).ch')=='S'
+        ev("openSemanticWorkbench('layers')")
+        assert page.locator('#semantic-visual-list .semantic-layer-row').first.locator('[title="Move higher in visual stack"]').is_disabled()
+        assert page.locator('#semantic-visual-list .semantic-layer-row').last.locator('[title="Move lower in visual stack"]').is_disabled()
         assert not errors,errors
         if mobile:assert ev('document.documentElement.scrollWidth<=innerWidth')
-        print(json.dumps({'path':path,'mobile':mobile,'checks':'typed fields/regions/provenance, extra visual layers, POI itinerary/road preview/apply, v4 migration/save/load, atomic rejection, undo/redo, resolved export and protected terrain generation','errors':errors}));page.close()
+        print(json.dumps({'path':path,'mobile':mobile,'checks':'typed fields/regions/provenance, extra visual layers, POI itinerary/road preview/apply, v4 migration/save/load, atomic rejection, undo/redo, resolved export, protected terrain generation and visual stack arrows/compositing/history','errors':errors}));page.close()
     browser.close()

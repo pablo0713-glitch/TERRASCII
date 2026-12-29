@@ -223,3 +223,6 @@ checksums. See [current validation](docs/validation-4.0.0.md) for results and li
 
 - Cross-sector selections display sector-index lists, split metadata into sector-local
   regions, and save as one undo action. The inspector reports all selected sectors.
+
+- The visual stack editor lists topmost layers first. Down moves a layer behind the
+  next row; up brings it forward. Ordering is undoable and survives project reload.

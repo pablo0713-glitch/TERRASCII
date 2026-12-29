@@ -1129,7 +1129,7 @@
  <p>Define data, reserve locations, then preview connections before applying. Coordinates start at zero; map indices follow the world grid. Edits save to the project and support undo.</p>
  <button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
  <section data-sem-pane="layers">
-  <h3>Visual layers</h3><p>Display order is bottom to top. Elevation is an explicit metadata value, independent of this order.</p><div id="semantic-visual-list"></div>
+  <h3>Visual layers</h3><p>Topmost layer is listed first. Down moves a layer behind the one below; up brings it forward. Elevation is an explicit metadata value, independent of this order.</p><div id="semantic-visual-list"></div>
   <label>New visual layer <input id="sem-visual-name" placeholder="Roads, second floor, decorations…"></label><label><input id="sem-copy-palette" type="checkbox" checked> Copy the active palette</label><button class="sbtn" onclick="addSemanticVisualLayer()">Add visual layer</button>
   <h3>Metadata types / height fields</h3><p>Each cell on each tilemap layer has one assignment. Different cells can use different types. Applying another type replaces the targeted cell data.</p><div id="semantic-data-layer-list"></div>
   <label>Edit metadata type <select id="sem-layer-choice" onchange="loadSemanticLayer()"></select></label><label>Name <input id="sem-layer-name" value="World data"></label>
