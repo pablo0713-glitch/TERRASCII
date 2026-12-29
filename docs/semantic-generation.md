@@ -93,7 +93,9 @@ weighted field's distribution rules.
 
 **Layers** manages the three starter tilemap layers plus additional tilemap layers.
 Add a layer, optionally copy the active palette, rename it, change its stacking
-order, or delete an added layer. Each cell on each tilemap layer has **at most one
+order, or delete an added layer. The visual stack list shows the topmost layer
+first: down moves a row downward and lowers its render priority; up brings it
+forward. Saved numeric order remains bottom-to-top for rendering. Each cell on each tilemap layer has **at most one
 metadata assignment**. Different cells on the same tilemap layer can use different
 metadata types. The same coordinates on another tilemap layer have an independent
 assignment. A whole tilemap layer is not restricted to a single metadata type.
