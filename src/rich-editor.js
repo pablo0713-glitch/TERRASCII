@@ -199,7 +199,22 @@ buildProjectJSON = function () {
   base.symbols = symbols;
   return base;
 };
+function clearEditorHistory() {
+  undoStack.length = 0;
+  redoStack.length = 0;
+  updateUndoRedoBtns();
+}
 applyProjectJSON = function (input, preserveHistory = false) {
+  // Check dimensions before allocating maps, including legacy projects.
+  for (const [key, limit] of Object.entries({gridCols:10,gridRows:10,tileW:64,tileH:64})) {
+    const value = input?.[key];
+    if (!Number.isInteger(value) || value < 1 || value > limit) return false;
+  }
+  if (input.cellPx !== undefined && (!Number.isInteger(input.cellPx) || input.cellPx < 1 || input.cellPx > 40)) return false;
+  const palettes = input.version === 1 ? [input] : input.layers;
+  if (!Array.isArray(palettes) || palettes.some(layer => !layer ||
+      (layer.categories !== undefined && (!Array.isArray(layer.categories) ||
+       layer.categories.some(cat => !Array.isArray(cat?.symbols) || cat.symbols.some(sym => !sym || typeof sym.char !== 'string')))))) return false;
   let prepared, rich;
   const previous = { layers, activeLayerIdx, GRID_COLS, GRID_ROWS, TILE_W, TILE_H, CELL_PX, activeMap, projectName, genPresets, riverPairs, roadPairs };
   try {
@@ -213,13 +228,13 @@ applyProjectJSON = function (input, preserveHistory = false) {
     } else {
       prepared = input;
     }
-    if (!legacyEditor.applyProjectJSON(prepared)) return false;
+    if (!legacyEditor.applyProjectJSON(prepared, !!rich)) return false;
     layers.forEach((layer, li) => {
       layer.richTiles = Object.create(null);
       richIndexes.delete(layer);
       for (const tile of rich?.[li] || []) insertRichTile(layer, tile);
     });
-    if (!preserveHistory) { undoStack.length = 0; redoStack.length = 0; }
+    if (!preserveHistory) { clearEditorHistory(); }
     return true;
   } catch (_) {
     ({ layers, activeLayerIdx, GRID_COLS, GRID_ROWS, TILE_W, TILE_H, CELL_PX, activeMap, projectName, genPresets, riverPairs, roadPairs } = previous);
@@ -236,12 +251,12 @@ initLayers = function () {
   legacyEditor.initLayers(); tileWidth = 1; tileHeight = 1; tileBackground = '';
   setForceSingleCell(true);
   refreshTileStyleSummary();
-  undoStack.length = 0; redoStack.length = 0;
+  clearEditorHistory();
 };
 initMaps = function () {
   legacyEditor.initLayerMaps(); syncLayerRefs(); activeMap = 0;
   for (const layer of layers) { layer.richTiles = Object.create(null); richIndexes.delete(layer); }
-  undoStack.length = 0; redoStack.length = 0;
+  clearEditorHistory();
 };
 
 // Rendering each covered cell clips the same glyph surface at its own offset.

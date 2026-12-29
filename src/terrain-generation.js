@@ -35,9 +35,28 @@ updateWeightBars=function(){
   const label=document.getElementById('gen-weight-total');if(label)label.textContent=Number(total.toFixed(3))+' total weight';
   document.querySelectorAll('.gen-weight-fill').forEach(fill=>{const weight=genWeightState[fill.dataset.symbolKey]?.weight||0;fill.style.width=(total?weight/total*100:0)+'%';});
 };
-openGenModal=function(){if(!genTiles.size&&activeMap<0)genTiles=new Set([0]);
+// The generator populates empty controls on open. Keep those display defaults
+// out of project snapshots, autosaves and proof signatures until settings change.
+let terrainDialogDefaults=null;
+function projectTerrainSettings(){
+  const current=currentTerrainSettings();
+  if(terrainDialogDefaults && JSON.stringify(current)===terrainDialogDefaults.display)
+    return terrainDialogDefaults.saved;
+  return current;
+}
+function finishTerrainDialog(){
+  if(!terrainDialogDefaults)return;
+  const settings=projectTerrainSettings();
+  if(settings===terrainDialogDefaults.saved)restoreTerrainSettings(settings);
+  terrainDialogDefaults=null;
+}
+openGenModal=function(){
+  const saved=projectTerrainSettings();
+  if(!genTiles.size&&activeMap<0)genTiles=new Set([0]);
   const valid=new Set(genEligibleCats().map(cat=>cat.id));if(![...genCats].some(id=>valid.has(id)))genCats=new Set(valid);
-  terrainListPage=0;terrainOriginal.openGenModal();setTerrainSeed(genSeed);};
+  terrainListPage=0;terrainOriginal.openGenModal();setTerrainSeed(genSeed);
+  terrainDialogDefaults={saved,display:JSON.stringify(currentTerrainSettings())};
+};
 setGenTab=function(tab){if(['weighted','perlin'].includes(tab))lastTerrainTab=tab;terrainOriginal.setGenTab(tab);setTerrainSeed(genSeed);};
 function terrainDefaults(){return {version:1,mode:'weighted',weights:{},bands:{},seed:42,scale:5,octaves:3,coherence:0,fill:'overwrite',tiles:[],categories:[]};}
 function validateTerrainSettings(input=terrainDefaults()){
@@ -56,13 +75,13 @@ function restoreTerrainSettings(settings){
   genSeed=settings.seed;genScale=settings.scale;genOctaves=settings.octaves;genCoherence=settings.coherence;genFill=settings.fill;
   genTiles=new Set(settings.tiles.filter(i=>i<GRID_COLS*GRID_ROWS));genCats=new Set(settings.categories);terrainListPage=0;
 }
-buildProjectJSON=function(){return {...terrainOriginal.buildProjectJSON(),terrainGeneration:validateTerrainSettings(currentTerrainSettings())};};
+buildProjectJSON=function(){return {...terrainOriginal.buildProjectJSON(),terrainGeneration:validateTerrainSettings(projectTerrainSettings())};};
 applyProjectJSON=function(input,preserveHistory=false){
   let settings;try{settings=validateTerrainSettings(input?.terrainGeneration);}catch(_){return false;}
   if(!terrainOriginal.applyProjectJSON(input,preserveHistory))return false;
-  restoreTerrainSettings(settings);return true;
+  terrainDialogDefaults=null;restoreTerrainSettings(settings);return true;
 };
-initLayers=function(){terrainOriginal.initLayers();restoreTerrainSettings(terrainDefaults());};
+initLayers=function(){terrainOriginal.initLayers();terrainDialogDefaults=null;restoreTerrainSettings(terrainDefaults());};
 capturePreset=function(name){
   ensureTerrainStates();const preset=terrainOriginal.capturePreset(name);
   const selected=getActiveSyms();
@@ -130,7 +149,7 @@ runGeneration=function(){
     });
     const placed=jobs.reduce((n,job)=>n+job.plan.placements.length,0),cleared=jobs.reduce((n,job)=>n+job.clears.length,0),unfilled=jobs.reduce((n,job)=>n+job.plan.unfilled,0),protectedCells=jobs.reduce((n,job)=>n+job.plan.protectedCells,0);
     if(!placed&&!cleared){reportTerrainGeneration(`No changes · ${unfilled} cells without a fitting symbol · ${protectedCells} protected`);return;}
-    pushUndo();isPainting=false;
+    pushUndo();terrainDialogDefaults=null;isPainting=false;
     const byId=new Map(entries.map(entry=>[entry.id,entry]));
     for(const {mi,plan,clears}of jobs){
       for(const {x,y}of clears)setEditorCell(mi,y,x,' ');

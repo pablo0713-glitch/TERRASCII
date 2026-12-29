@@ -8,6 +8,12 @@ Saved palette dimensions are preserved. Brush radius and temporary next-tile ove
 still apply to manual painting only. The shared checkbox is available in Generate,
 the Brush panel and mobile Tools.
 
+Opening Generate Terrain and dismissing it without edits preserves the saved
+configuration and any current progression proof. The editor can display suggested
+sectors, categories, weights and bands without writing them into the project.
+Changing settings or applying generation can affect validation. Check the status
+in **Inspect & generate** before exporting.
+
 ## Try the forest example
 
 1. In a test project, use **Palette → Load Palette** with

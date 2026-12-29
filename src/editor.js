@@ -394,8 +394,14 @@ function buildProjectJSON() {
  * and two empty structure layers (Underground, Structures) are created.
  * Returns true on success, false if the object is invalid.
  */
-function applyProjectJSON(s) {
+function applyProjectJSON(s, restoreSavedPalettes = false) {
   if (!s || (s.version !== 1 && s.version !== 2)) return false;
+  // Reject incomplete sector arrays before changing the active project.
+  const sources = s.version === 1 ? [s] : s.layers;
+  const count = s.gridCols * s.gridRows;
+  if (!Array.isArray(sources) || !sources.length || sources.length > 64) return false;
+  if (sources.some(layer => !Array.isArray(layer?.maps) || layer.maps.length !== count ||
+      layer.maps.some(map => !Array.isArray(map)))) return false;
   projectName = s.name || 'imported project';
   GRID_COLS   = s.gridCols || 3;
   GRID_ROWS   = s.gridRows || 3;
@@ -431,11 +437,11 @@ function applyProjectJSON(s) {
         { id: 'underground', name: 'Underground',  cats: deepClone(UNDERGROUND_STARTER),    visible: false },
         { id: 'structures',  name: 'Structures',   cats: deepClone(STRUCTURES_STARTER),     visible: false },
       ];
-      const next = defaults[layers.length];
+      const next = defaults.find(candidate => !layers.some(layer => layer.id === candidate.id));
       layers.push(makeLayer(next.id, next.name, next.cats, next.visible));
     }
     activeLayerIdx = clamp(s.activeLayerIdx || 0, 0, layers.length - 1);
-    upgradeStarterPalettes();
+    if (!restoreSavedPalettes) upgradeStarterPalettes();
     normalizeActiveLayer();
     syncLayerRefs();
 
@@ -1456,16 +1462,22 @@ function setMode(m) {
 /* ════════════════════════════════════════════
    GRID CONFIG
 ════════════════════════════════════════════ */
+let gridTrigger=null;
 function openGridConfig() {
+  gridTrigger=document.activeElement;
   document.getElementById('cfg-cols').value = GRID_COLS;
   document.getElementById('cfg-rows').value = GRID_ROWS;
   document.getElementById('cfg-tw').value   = TILE_W;
   document.getElementById('cfg-th').value   = TILE_H;
   document.getElementById('cfg-cell').value = CELL_PX;
   openModal('modal-grid');
+  document.getElementById('cfg-cols').focus();
 }
 
 function applyGridConfig() {
+  for (const field of document.querySelectorAll('#modal-grid input[type=number]')) {
+    if (!field.reportValidity()) return;
+  }
   GRID_COLS = clamp(parseInt(document.getElementById('cfg-cols').value)||3, 1, 10);
   GRID_ROWS = clamp(parseInt(document.getElementById('cfg-rows').value)||3, 1, 10);
   TILE_W    = clamp(parseInt(document.getElementById('cfg-tw').value)||18,  1, 64);
@@ -1552,6 +1564,7 @@ function applyImportedPalette(categoriesIn) {
 
   const layer = activeLayer();
   if (!layer) return false;
+  pushUndo();
   layer.categories = cleaned;
   brushMixEnabled = false;
   brushMix = [];
@@ -3261,12 +3274,34 @@ function dlFile(name, text, mime = 'text/plain;charset=utf-8') {
 }
 
 function openModal(id)  { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if(id==='modal-gen')finishTerrainDialog();
+  if(id==='modal-grid'){
+    gridTrigger?.focus({preventScroll:true});
+    gridTrigger=null;
+  }
+}
+
+document.getElementById('modal-grid').addEventListener('keydown',event=>{
+  event.stopPropagation();
+  if(event.key==='Escape'){
+    event.preventDefault();
+    closeModal('modal-grid');
+  }else if(event.key==='Tab'){
+    const controls=event.currentTarget.querySelectorAll('button:enabled,input:enabled');
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.target===(event.shiftKey?first:last)){
+      event.preventDefault();
+      (event.shiftKey?last:first).focus();
+    }
+  }
+});
 
 // Close any modal by clicking outside it (on the semi-transparent backdrop)
 document.querySelectorAll('.modal-bg').forEach(bg => {
-  bg.addEventListener('mousedown', e => { if (e.target === bg) bg.classList.remove('open'); });
-  bg.addEventListener('touchstart', e => { if (e.target === bg) bg.classList.remove('open'); }, { passive: true });
+  bg.addEventListener('mousedown', e => { if (e.target === bg) closeModal(bg.id); });
+  bg.addEventListener('touchstart', e => { if (e.target === bg) closeModal(bg.id); }, { passive: true });
 });
 
 /** Shows a brief dismissable notification at the bottom of the screen. */

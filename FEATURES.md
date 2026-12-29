@@ -22,6 +22,11 @@ This describes the current implementation, including the session updates on
 
 ## Grid, layers, and editing
 
+- Grid opens with focus on the column count. Tab and Shift+Tab cycle through
+  the dialog. Escape cancels and returns focus to the opening control.
+- Reset clears undo and redo history, selection and hover coordinates.
+  Save a project copy before resetting, even when keeping the same dimensions.
+
 - Configurable map columns/rows, map dimensions in cells, and cell pixel size.
 - Terrain, Underground, and Structures starter layers, plus user-created visual
   layers (up to 64), with independent palettes, visibility,
@@ -128,6 +133,8 @@ This describes the current implementation, including the session updates on
   tilemap layers, and is undoable. Type changes require explicit confirmation.
 - Selected-layer overlays, assignment cards, Edit this cell / Edit entire region,
   targeted metadata erase, and separate selected-layer/combined inspection.
+- The inspector lists field defaults, templates and explicit inputs with their
+  values, merge rule and outcome. Conflict messages identify both sources.
 - Override, numeric sum, list union, and explicit conflict policies. Weighted fields
   use relative or percentage modes with override/error rather than implicit merging.
 - Fixed, required and optional POIs with footprints, allowed rectangles, boundary

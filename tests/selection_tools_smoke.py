@@ -60,6 +60,9 @@ with sync_playwright() as p:
   ev("closeSemanticWorkbench();selectMap(0);setMode('select');setSelectionShape('rectangle');setSelectionOperation('replace')")
   click(0,0);ev("openSemanticWorkbench('regions');useSemanticSelection('sem-region')");page.locator('#sem-region-width').fill('2');assert ev('semanticRegionSelection') is None
   ev('closeSemanticWorkbench();document.activeElement.blur()');page.keyboard.press('Escape');assert ev('sel') is None
+  # Synthetic drags below dispatch their own enter events. Park the real pointer
+  # outside the grid so a modal closing cannot add a cell under the cursor.
+  page.mouse.move(0,0)
   # Selections span logical world coordinates and split at sector boundaries.
   ev("setMode('select');setInteractionMode('paint');setSelectionShape('rectangle');setSelectionOperation('replace')")
   def mc(mi,r,c):return page.locator(f'.cell[data-mi="{mi}"][data-r="{r}"][data-c="{c}"]')

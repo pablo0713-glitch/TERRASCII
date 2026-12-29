@@ -119,7 +119,12 @@ explicitly allowed and replace incompatible cell projections only when selected.
 
 ## Validation and practical limits
 
-The current session validation passed **91 model/codec tests and 22 browser suites**
+QA3 is pending a Windows Edge retest. Opening and dismissing Generate Terrain
+without edits preserves the saved progression status. Grid now supports keyboard
+focus containment, Escape and focus return. QA3 passed **91 model/codec tests
+and six targeted browser suites**. See the [QA3 retest](skydive-qa.md).
+
+The QA1 baseline passed **91 model/codec tests and 24 browser suites**
 using source/portable builds and desktop/mobile cases. Coverage includes the new
 Unicode/manual-entry and palette workflows alongside migration, fonts, labels,
 generation, universal metadata, additional layers, POI constraints, keys/locks,

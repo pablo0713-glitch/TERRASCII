@@ -4,10 +4,30 @@ This report covers the current work-branch implementation and the documentation
 refresh, including changes after the original local 4.0.0 packaging checkpoint.
 Application version remains 4.0.0; ordinary projects use v3 and semantic projects use v4.
 
-## Current complete check run
+## QA3 status
 
-The complete `node scripts/check.mjs --browser` run passed **91 model/codec tests
-and all 22 browser suites**. This run includes the shared compact-generation
+**Pending Skydive retest in Windows Edge.** Follow the
+[priority checks](skydive-qa.md#qa3-priority-retest) for generator dismissal,
+Grid keyboard focus, actual edits and repeatable routes. The project owner
+confirmed 3.0 migration separately. Release sign-off remains open.
+
+QA3 passed 91 model and codec tests plus six focused Chromium suites covering
+recovery, terrain generation, routes, compact sizing, progression and semantic
+tools. The progression test passed on retry and again after using the visible
+Save POI button. The packaged editor produced a byte-identical reference game
+export. The complete browser baseline below belongs to QA1.
+
+## QA1 complete check run
+
+QA 1 passed **91 model/codec tests and 24 browser suites** across the main batch,
+recovery suite and targeted reruns. The recovery suite loads legacy fixtures and
+all three bundled projects. It downloads actual project files, reopens them, checks
+autosave, rejects malformed imports and verifies palette undo and selected-layer
+identity. The QA archive check extracts the ZIP and compares the example game
+export against the running editor with only the entry page allowed over localhost.
+The [Skydive checklist](skydive-qa.md) covers direct file opening and local QA.
+
+Coverage includes the shared compact-generation
 checks and previous cell-metadata, selection and feedback coverage. Environment: Node 24, Python 3.12,
 headless system Chromium on Linux. Browser suites reported no JavaScript page errors.
 
@@ -45,6 +65,8 @@ were also verified through targeted browser checks during the session.
 - `tests/palette_library_smoke.py`
 - `tests/performance_smoke.py`
 - `tests/progression_tools_smoke.py`
+- `tests/qa_recovery_smoke.py`
+- `tests/resolution_feedback_smoke.py`
 - `tests/rich_editor_smoke.py`
 - `tests/route_tools_smoke.py`
 - `tests/scene_tools_smoke.py`
@@ -62,8 +84,8 @@ and 32 labels, with the complete expanded library loaded. Current observations:
 
 | Build | Palette | Render | Save + validate | Load + render | JSON bytes |
 |---|---:|---:|---:|---:|---:|
-| `/` | 62 ms | 1082 ms | 334 ms | 2828 ms | 1,050,410 |
-| `/dist/TERRASCII.html` | 60 ms | 801 ms | 276 ms | 2415 ms | 1,050,410 |
+| `/` | 39 ms | 601 ms | 138 ms | 1339 ms | 1,050,410 |
+| `/dist/TERRASCII.html` | 43 ms | 662 ms | 122 ms | 1351 ms | 1,050,410 |
 
 These are baseline editing workload observations on this machine, not timings
 for the bounded semantic solver. Semantic workflows are covered by the dedicated
@@ -93,6 +115,23 @@ Archive integrity, per-entry hashes and reproducibility were verified. No GitHub
 release was published. Run `python3 scripts/release.py` to reproduce the package;
 generated `dist/` outputs are ignored by Git. Chat artifact downloads depend on
 client support; source checkout plus local packaging is an alternative.
+
+## Designer feedback regressions
+
+Before correction, a reset to 8 × 8 retained the previous hover at (11,3).
+Undo removed the generated roads layer while the Applied message remained.
+The [manual plan](designer-validation.md) records the original observations and
+outstanding acceptance checks separately.
+
+The resolution feedback suite checks visible inputs against inspection JSON and
+resolved export after reordering, hiding overlays and disabling the metadata type.
+It also exercises conflicting owners, numeric bounds, selection and hover reset,
+save refusal, Undo and Redo, project reload and stale generation. A single-sector
+route case moves POIs, verifies a lower-cost detour and blocks all crossings.
+Failed preview leaves the serialized project and undo depth unchanged.
+The progression suite verifies that correcting a self-lock and applying a fresh
+preview restores a current proof after reload. Resetting the grid clears dangling
+POI dependencies and allows the reset project to reopen.
 
 ## Remaining manual coverage
 
@@ -181,3 +220,37 @@ that down moves a row downward and lowers its actual compositing priority, up br
 it forward, undo/redo and save/reload retain the order, and arrows are disabled at
 the correct stack boundaries. Syntax and the portable build were checked. This UI
 correction used the affected suite rather than repeating the complete baseline.
+
+## QA2 follow-up
+
+Skydive tested QA1 offline in Edge on Windows 11. Opening, save/reopen,
+autosave recovery, malformed-file rejection, cross-sector assignments and
+selected-sector export passed the exercised checks. Route undo/redo, a cost
+detour, stale proof, revalidation, self-lock and bypass rejection also worked.
+
+QA2 addresses all three reported defects. Reset now refreshes both history
+buttons and clears the coordinate display. The example game JSON comes directly
+from the browser download with provenance enabled. QA1's Python-generated
+reference introduced nulls for absent order fields and a trailing newline.
+
+The 91 model tests and focused Chromium recovery checks passed. Source and
+portable runs compared complete seed-42 preview results twice on the semantic
+world example and verified unchanged authoring data. The extracted ZIP produced
+a byte-identical reference download over localhost. The full QA1 browser suite
+was not repeated for QA2. Skydive subsequently confirmed all three fixes in Edge.
+The project owner manually verified 3.0 project migration. Broader keyboard traversal remains open.
+
+## QA3 follow-up
+
+Skydive confirmed the three QA1 corrections in QA2 on Windows Edge. The next
+two issues were reproduced in Chromium. Opening Generate populated unset
+weights, bands, sectors and categories in the saved project, making the proof
+stale. Grid left focus on the toolbar. QA3 keeps untouched generator defaults
+out of snapshots and restores Grid focus on dismissal.
+
+The source and portable recovery checks exercise both Tab directions, Escape,
+Cancel, and three ways to dismiss Generate. On the bundled semantic world,
+two full seed-42 previews matched. Applying, undoing and reapplying produced
+equivalent saved project JSON after excluding only the 44 generated road IDs
+and the derived signature. This comparison used local reproductions, without
+access to the two original Windows downloads.

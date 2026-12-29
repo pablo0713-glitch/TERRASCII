@@ -54,6 +54,8 @@ with sync_playwright() as p:
         ev('openSemanticWorkbench("generate")');ev('semanticState.connections[0].minDistance=10000');page.locator('#sem-stage-terrain').check();before=ev('JSON.stringify(buildProjectJSON())');history=ev('undoStack.length')
         assert not ev('previewSemanticGeneration()');assert ev('JSON.stringify(buildProjectJSON())')==before;assert ev('undoStack.length')==history
         assert 'No solution' in page.locator('#sem-plan-report').inner_text()
+        assert 'search limit' in page.locator('#sem-plan-report').inner_text()
+        assert page.locator('#sem-apply-plan').is_disabled()
         ev('semanticState.connections[0].minDistance=0;renderSemanticEditor();setSemanticTab("generate")')
         page.locator('#sem-stage-terrain').check();before=ev('JSON.stringify(buildProjectJSON())')
         assert ev('previewSemanticGeneration()');assert ev('JSON.stringify(buildProjectJSON())')==before

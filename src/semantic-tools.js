@@ -19,10 +19,18 @@ buildProjectJSON=function(){const project=semanticOriginal.buildProjectJSON();pr
  return project;
 };
 applyProjectJSON=function(input,preserveHistory=false){let state;try{const area={width:input?.tileW||18,height:input?.tileH||18,maps:(input?.gridCols||3)*(input?.gridRows||3),tilemapLayerIds:input?.layers?.map(l=>l.id)};state=TerrasciiMetadata.normalize(input?.semantic,area);if(input?.version===4&&!input.semantic)throw Error('Missing semantic project');if(input?.layers?.length>64)throw Error('At most 64 visual layers');}catch(_){return false;}
- if(!semanticOriginal.applyProjectJSON(input,preserveHistory))return false;if(!preserveHistory)clearSelection();semanticState=state;semanticProjectVersion=input.version===4?4:3;invalidateSemanticPreview();renderSemanticEditor();refreshSemanticOverlays();return true;
+ if(!semanticOriginal.applyProjectJSON(input,preserveHistory))return false;if(!preserveHistory)resetSemanticTarget();else semanticReport("");semanticState=state;semanticProjectVersion=input.version===4?4:3;invalidateSemanticPreview();renderSemanticEditor();refreshSemanticOverlays();return true;
 };
-initLayers=function(){semanticOriginal.initLayers();semanticState=TerrasciiMetadata.defaults();semanticProjectVersion=3;invalidateSemanticPreview();};
-initMaps=function(){semanticOriginal.initMaps();semanticState={...semanticState,layers:semanticState.layers.map(l=>({...l,regions:[]})),pois:[],connections:[]};delete semanticState.lastGeneration;invalidateSemanticPreview();};
+function resetSemanticTarget(){
+ clearSelection();
+ lastHover=null;
+ sem('coord-bar').textContent='—';
+ semanticPickPending=false;
+ resetSemanticRegionSelection();
+ semanticReport('');
+}
+initLayers=function(){semanticOriginal.initLayers();resetSemanticTarget();semanticState=TerrasciiMetadata.defaults();semanticProjectVersion=3;invalidateSemanticPreview();};
+initMaps=function(){semanticOriginal.initMaps();resetSemanticTarget();semanticState={...semanticState,layers:semanticState.layers.map(l=>({...l,regions:[]})),pois:[],connections:[]};delete semanticState.lastGeneration;delete semanticState.progression;invalidateSemanticPreview();};
 buildSelectedMapJSON=function(){const project=semanticOriginal.buildSelectedMapJSON();if(project.version!==4)return project;const state=deepClone(semanticState),mi=activeMap;state.layers.forEach(l=>l.regions=l.regions.filter(r=>r.map===mi&&r.tilemapLayerId===activeLayer().id).map(r=>({...r,map:0})));state.pois=state.pois.filter(p=>p.map===mi).map(p=>({...p,map:0,...(p.allowed?{allowed:{...p.allowed,map:0}}:{}),...(p.position?{position:{...p.position,map:0}}:{})}));const ids=new Set(state.pois.map(p=>p.id));state.connections=state.connections.filter(c=>c.poiIds.every(id=>ids.has(id)));if(state.pois.some(p=>(p.requiresVisited||[]).some(id=>!ids.has(id)))||state.progression?.enabled&&(!ids.has(state.progression.startPoiId)||state.progression.goalPoiIds.some(id=>!ids.has(id))))throw Error('Selected-map export cannot preserve cross-map progression. Export the full project.');if(state.progression?.enabled){const available=new Set([...(state.progression.initialKeys||[]),...state.pois.flatMap(p=>p.grantsKeys||[])]);if(state.pois.some(p=>(p.requiresKeys||[]).some(k=>!available.has(k))))throw Error('Selected-map export would omit a required key source. Export the full project.');}state.settings.outputLayerId='';delete state.lastGeneration;project.semantic=TerrasciiMetadata.normalize(state,{width:TILE_W,height:TILE_H,maps:1});return project;};
 function semanticLayerCellSources(layer,mi,r,c){const sources=[],value=getLayerCell(layer,mi,r,c);if(value.tile?.semantic?.generatedBy==='semantic'||!value.occupied&&!value.tile)return sources;const tile=value.tile,entry=tile?.symbol?.paletteLinked?paletteEntry(layer,tile.glyph,tile.symbol.paletteId):!tile?paletteEntry(layer,value.ch):null,definition=entry||tile?.symbol,data=semanticSymbolValues(definition);if(Object.keys(data).length)sources.push({name:layer.name+' / '+(definition?.name||'Symbol'),values:data});if(tile?.semantic?.values)sources.push({name:layer.name+' / placement '+tile.id,values:tile.semantic.values});return sources;}
 function semanticCellSources(mi,r,c){return compositingLayers().filter(l=>l.visible).flatMap(layer=>semanticLayerCellSources(layer,mi,r,c));}
@@ -46,7 +54,7 @@ function isSemanticProtected(mi,r,c){
 function semanticPosition(){if(sel)return {map:sel.mi,x:sel.c0,y:sel.r0,width:sel.c1-sel.c0+1,height:sel.r1-sel.r0+1};return {map:Math.max(0,activeMap),x:lastHover?.mi===activeMap?lastHover.c:0,y:lastHover?.mi===activeMap?lastHover.r:0,width:1,height:1};}
 function semanticTargetGroups(target){return target?.sectors||[{map:target.map,cells:target.cells}];}
 function semanticTargetCount(target){return semanticTargetGroups(target).reduce((n,g)=>n+g.cells.length,0);}
-function semanticTargetRegions(target){return semanticTargetGroups(target).flatMap(g=>TerrasciiSelection.regions(g.cells,g.map));}
+function semanticTargetRegions(target){return semanticTargetGroups(target).flatMap(g=>TerrasciiSelection.regions(g.cells,g.map)).map(rect=>TerrasciiMetadata.rect(rect,semanticArea()));}
 function resetSemanticRegionSelection(){const first=semanticRegionSelection?semanticTargetGroups(semanticRegionSelection)[0].map:null;semanticRegionSelection=null;const map=sem('sem-region-map');if(map){if(map.type==='text'){map.type='number';map.value=first??Math.max(0,activeMap);}map.readOnly=false;for(const key of ['x','y','width','height'])sem('sem-region-'+key).disabled=false;}if(sem('sem-region-selection-status'))sem('sem-region-selection-status').textContent='Rectangle fields define the target.';}
 function useSemanticRectangleTarget(){resetSemanticRegionSelection();setSemanticRect('sem-region',semanticPosition());}
 
@@ -108,7 +116,7 @@ function renderSemanticEditor(){if(!sem('sem-layer-choice'))return;clearSemantic
  for(const [id,type,setting]of [['sem-blocked-field','boolean','blockedField'],['sem-cost-field','number','costField'],['sem-protected-field','boolean','protectedField'],['sem-elevation-field','number','elevationField'],['sem-legacy-field','weighted','legacyField']])semanticOptions(id,semanticState.fields.filter(f=>f.type===type).map(f=>[f.key,f.name]),null,displayedSettings[setting]);
  semanticOptions('sem-terrain-layer',layers.filter(l=>!l.semanticGenerated).map(l=>[l.id,l.name]),null,displayedSettings.terrainLayerId||activeLayer()?.id);sem('sem-stage-terrain').checked=!!displayedSettings.stageTerrain;
  semanticOptions('sem-output-layer',layers.map(l=>[l.id,l.name]),'Create dedicated POI roads layer',displayedSettings.outputLayerId||'');sem('sem-seed').value=displayedSettings.seed;sem('sem-attempts').value=displayedSettings.attempts;
- loadSemanticLayer();loadSemanticField();loadSemanticTemplate();loadSemanticRegion();loadSemanticPOI();loadSemanticConnection();loadSemanticProgression();refreshSemanticJSON();sem('sem-apply-plan').disabled=!semanticPreview;renderSemanticAssignments();if(!semanticPreview){sem('sem-inspection').textContent='';sem('sem-inspect-values').replaceChildren();sem('sem-plan-report').textContent=semanticState.lastGeneration?JSON.stringify({...semanticState.lastGeneration,status:semanticState.lastGeneration.signature===semanticGenerationSignature()?'validated':'stale'},null,2):'';}
+ loadSemanticLayer();loadSemanticField();loadSemanticTemplate();loadSemanticRegion();loadSemanticPOI();loadSemanticConnection();loadSemanticProgression();refreshSemanticJSON();sem('sem-apply-plan').disabled=!semanticPreview;renderSemanticAssignments();if(!semanticPreview){sem('sem-inspection').textContent='';sem('sem-inspect-values').replaceChildren();sem('sem-plan-report').textContent=semanticState.lastGeneration?JSON.stringify(semanticGenerationReport(),null,2):'';}
 }
 function addSemanticVisualLayer(){try{const name=sem('sem-visual-name').value.trim();if(!name)throw Error('Enter a layer name');if(layers.length>=64)throw Error('At most 64 visual layers');pushUndo();const layer=makeLayer('visual-'+uid(),name,sem('sem-copy-palette').checked?deepClone(categories):[],true);layer.richTiles={};layer.labels=[];layer.order=Math.max(...compositingLayers().map((l,i)=>l.order??i))+1;layers.push(layer);semanticState.enabled=true;invalidateSemanticPreview();setActiveLayer(layers.length-1);buildGrid();renderSemanticEditor();scheduleAutosave();semanticReport('Visual layer added');return true;}catch(error){return semanticError(error);}}
 function loadSemanticLayer(){const layer=semanticState.layers.find(l=>l.id===sem('sem-layer-choice').value);sem('sem-layer-name').value=layer?.name||'World data';sem('sem-layer-kind').value=layer?.kind||'metadata';sem('sem-layer-priority').value=layer?.priority??semanticState.layers.length;sem('sem-layer-color').value=layer?.color||'#88bbff';sem('sem-layer-enabled').checked=layer?.enabled??true;sem('sem-layer-visible').checked=layer?.visible??true;}
@@ -157,9 +165,41 @@ function renderSemanticAssignments(){if(!sem('sem-region-owner'))return;const p=
  for(const record of records){const card=document.createElement('div');card.className='semantic-assignment-card';const title=document.createElement('strong');title.textContent=record.metadataType+' / '+record.name+(record.enabled?'':' · disabled');const detail=document.createElement('p');detail.textContent='Template: '+(record.templates.map(t=>t.name).join(', ')||'None')+'. Explicit overrides: '+(Object.keys(record.overrides).length?JSON.stringify(record.overrides):'None — inherited values.');card.append(title,detail);for(const [label,cellOnly]of [['Edit this cell',true],['Edit entire region',false]]){const button=document.createElement('button');button.className='sbtn';button.textContent=label;button.onclick=()=>editSemanticAssignment(record.id,cellOnly);card.appendChild(button);}host.appendChild(card);}
 }}
 function editSemanticAssignment(id,cellOnly){const p=semanticInspectionPoint(),type=semanticState.layers.find(l=>l.regions.some(r=>r.id===id&&r.tilemapLayerId===activeLayer().id)),region=type?.regions.find(r=>r.id===id);if(!region)return;setSemanticTab('regions');sem('sem-region-choice').value=cellOnly?'':id;loadSemanticRegion();sem('sem-region-layer').value=type.id;sem('sem-region-name').value=region.name;setSemanticRect('sem-region',cellOnly?{...p,width:1,height:1}:region);setTemplateChoices('sem-region-templates',region.templateIds);metadataValueEditor('sem-region-values',region.values);refreshSemanticRegionDefaults();semanticReport(cellOnly?'Editing only this cell on '+activeLayer().name+'. Save replaces its assignment.':'Editing the entire '+region.width+' × '+region.height+' region on '+activeLayer().name+'.');sem('modal-semantics').querySelector('.modal-body').scrollTop=0;}
+function renderSemanticValues(result,mode){
+ const host=sem('sem-inspect-values');
+ host.replaceChildren();
+ const title=document.createElement('p');
+ title.textContent=mode==='all'?'All layers · sources listed from bottom to top, followed by POIs.':'Selected layer · '+activeLayer().name;
+ host.appendChild(title);
+ const rules={override:'Override · last value wins',sum:'Add numbers · includes the default',union:'Combine lists · keep each item once',error:'Report conflicts · explicit values must agree'};
+ for(const [key,value] of Object.entries(result.values)){
+  const field=semanticState.fields.find(f=>f.key===key);
+  const section=document.createElement('section');
+  section.dataset.field=key;
+  const heading=document.createElement('strong');
+  heading.textContent=field.name+' · '+key;
+  const total=document.createElement('div');
+  total.textContent='Resolved: '+JSON.stringify(value);
+  const rule=document.createElement('small');
+  const merge=field.merge||'override';
+  rule.textContent=rules[merge];
+  if(field.type==='weighted')rule.textContent+=field.weightMode==='percent'?' · Percentages total 100 for a populated set.':' · Relative weights are compared within the set.';
+  const list=document.createElement('ol');
+  const inputs=result.provenance[key];
+  inputs.forEach(({source,value},i)=>{
+   const line=document.createElement('li');
+   const replaced=merge==='override'?i<inputs.length-1:merge==='error'&&i===0&&source==='Field default'&&inputs.length>1;
+   const status=replaced?'Overridden':merge==='sum'||merge==='union'?'Included':'Applied';
+   line.textContent=source+' → '+JSON.stringify(value)+' · '+status;
+   list.appendChild(line);
+  });
+  section.append(heading,total,rule,list);
+  host.appendChild(section);
+ }
+}
 function inspectSemanticSelection(mode='layer'){const p=semanticInspectionPoint();renderSemanticAssignments();try{const assignments=semanticAssignmentsAt(p,mode==='all'?null:activeLayer().id),result=mode==='all'?resolvedSemanticCell(p.map,p.y,p.x):TerrasciiMetadata.resolve(semanticState,[...semanticLayerCellSources(activeLayer(),p.map,p.y,p.x),...TerrasciiMetadata.regionSources(semanticState,p.map,p.x,p.y,activeLayer().id)]),report={view:mode==='all'?'resolved-all-layers':'selected-tilemap-layer',tilemapLayerId:activeLayer().id,tilemapLayer:activeLayer().name,selectedCellCount:selectedCellCount(),sectors:selectedSectorGroups().map(g=>g.map),...p,assignments,...result};
- sem('sem-inspection').textContent=JSON.stringify(report,null,2);const host=sem('sem-inspect-values');host.replaceChildren();const title=document.createElement('p');title.textContent=mode==='all'?'Resolved across all enabled cell metadata, in tilemap stacking order.':'Values on selected tilemap layer: '+activeLayer().name;host.appendChild(title);const table=document.createElement('table');for(const [key,value]of Object.entries(result.values)){const row=document.createElement('tr');for(const text of [semanticState.fields.find(f=>f.key===key)?.name||key,JSON.stringify(value),result.provenance[key]?.at(-1)?.source||'']){const cell=document.createElement('td');cell.textContent=text;row.appendChild(cell);}table.appendChild(row);}host.appendChild(table);sem('sem-cell-inspector').scrollIntoView({block:'start'});return report;
- }catch(error){sem('sem-inspection').textContent=JSON.stringify({...p,assignments:semanticAssignmentsAt(p),resolutionError:error.message},null,2);return semanticError(error);}}
+ sem('sem-inspection').textContent=JSON.stringify(report,null,2);renderSemanticValues(result,mode);sem('sem-cell-inspector').scrollIntoView({block:'start'});return report;
+ }catch(error){const warning=document.createElement('p');warning.role='alert';warning.textContent=error.message;sem('sem-inspect-values').replaceChildren(warning);sem('sem-inspection').textContent=JSON.stringify({...p,assignments:semanticAssignmentsAt(p),resolutionError:error.message},null,2);return semanticError(error);}}
 
 function refreshSemanticJSON(){sem('sem-json').value=JSON.stringify(semanticState,null,2);}
 function applySemanticJSON(){try{const next=TerrasciiMetadata.normalize(JSON.parse(sem('sem-json').value),semanticArea());return semanticChange(state=>Object.assign(state,next),'Semantic rules applied');}catch(error){return semanticError(error);}}
@@ -218,13 +258,17 @@ function refreshSemanticOverlays(){for(let mi=0;mi<GRID_COLS*GRID_ROWS;mi++)rend
 refreshMapComposite=function(mi){semanticOriginal.refreshMapComposite(mi);renderSemanticMap(mi);};refreshMap=refreshMapComposite;
 buildGrid=function(){semanticOriginal.buildGrid();refreshSemanticOverlays();};
 buildLayerPanel=function(){semanticOriginal.buildLayerPanel();const section=sem('layer-panel-section');if(section&&!section.querySelector('[data-sem-layers]')){const button=document.createElement('button');button.className='sbtn';button.dataset.semLayers='true';button.textContent='Manage layers & data…';button.onclick=()=>openSemanticWorkbench('layers');section.appendChild(button);}updateSemanticOverlayControls();};
+function semanticGenerationReport(){
+ const generation={...deepClone(semanticState.lastGeneration||{}),status:semanticState.lastGeneration?(semanticState.lastGeneration.signature===semanticGenerationSignature()?'validated':'stale'):'not-generated'};
+ if(generation.progression){generation.progression.current=generation.status==='validated';generation.progression.validated=generation.status==='validated'&&generation.progression.validated;}
+ return generation;
+}
 function buildSemanticGameExport(){
  const world=compileSemanticWorld(),cells=[],include=sem('sem-export-provenance').checked,poiIndex=new Map();
  for(const raw of semanticState.pois){const poi=raw.mode==='fixed'?raw:raw.position?{...raw,...raw.position}:null;if(!poi)continue;const sources=TerrasciiMetadata.sourcesFor(poi,semanticState);for(let y=poi.y;y<poi.y+poi.height;y++)for(let x=poi.x;x<poi.x+poi.width;x++){const key=poi.map+','+y+','+x;if(!poiIndex.has(key))poiIndex.set(key,[]);poiIndex.get(key).push(...sources);}}
  for(let y=0;y<world.height;y++)for(let x=0;x<world.width;x++){const map=Math.floor(y/TILE_H)*GRID_COLS+Math.floor(x/TILE_W),r=y%TILE_H,c=x%TILE_W,result=TerrasciiMetadata.resolve(semanticState,[...world.cells[y*world.width+x].sources,...(poiIndex.get(map+','+r+','+c)||[])]);cells.push({map,x:c,y:r,values:result.values,...(include?{provenance:result.provenance}:{})});}
  const pois=semanticState.pois.map(p=>{const position=p.mode==='fixed'?{map:p.map,x:p.x,y:p.y}:p.position||null;return {id:p.id,name:p.name,glyph:p.glyph,mode:p.mode,width:p.width,height:p.height,...(p.port?{port:{...p.port}}:{}),grantsKeys:[...(p.grantsKeys||[])],requiresKeys:[...(p.requiresKeys||[])],requiresVisited:[...(p.requiresVisited||[])],physicalPrerequisites:!!p.physicalPrerequisites,status:position?'placed':'unresolved',position,values:position?resolvedSemanticCell(position.map,position.y,position.x).values:TerrasciiMetadata.resolve(semanticState,TerrasciiMetadata.sourcesFor(p,semanticState)).values};});
- const generation={...deepClone(semanticState.lastGeneration||{}),status:semanticState.lastGeneration?(semanticState.lastGeneration.signature===semanticGenerationSignature()?'validated':'stale'):'not-generated'};
- if(generation.progression){generation.progression.current=generation.status==='validated';generation.progression.validated=generation.status==='validated'&&generation.progression.validated;}
+ const generation=semanticGenerationReport();
  const authoring=buildProjectJSON(),visualLayers=authoring.layers.map(layer=>({id:layer.id,name:layer.name,visible:layer.visible,order:layer.order,placements:layer.placements.map(placement=>{const symbol=authoring.symbols[placement.symbolId];return {...placement,glyph:symbol.glyph,symbolName:symbol.name,symbolMetadata:deepClone(symbol.semantic||{}),...(symbol.libraryId?{libraryId:symbol.libraryId}:{})};})}));
  return {format:'terrascii-game-map',version:semanticState.version>=3?3:semanticState.version>=2?2:1,sourceProjectVersion:authoring.version,name:projectName,gridCols:GRID_COLS,gridRows:GRID_ROWS,tileW:TILE_W,tileH:TILE_H,fields:deepClone(semanticState.fields),metadataTypes:deepClone(semanticState.layers),pois,progression:deepClone(semanticState.progression||TerrasciiProgression.defaults()),connections:deepClone(semanticState.connections),generation,visualLayers,cells};
 }
@@ -246,7 +290,7 @@ function stageSemanticTerrain(state){
  }finally{({layers,activeLayerIdx,semanticState,semanticProtectionCache,pushUndo,refreshMap,refreshMapComposite,scheduleAutosave,persistAutosave,closeModal,toast,reportTerrainGeneration,genTab,genMode,genCats,genTiles,genWeightState,genPerlinState,isPainting}=saved);syncLayerRefs();}
 }
 
-pushUndo=function(){const hadPreview=!!semanticPreview;invalidateSemanticPreview();if(hadPreview)refreshSemanticOverlays();semanticOriginal.pushUndo();};
+pushUndo=function(){semanticReport('');const hadPreview=!!semanticPreview;invalidateSemanticPreview();if(hadPreview)refreshSemanticOverlays();semanticOriginal.pushUndo();};
 
 function semanticGenerationSignature(){const project=buildProjectJSON();if(project.semantic)delete project.semantic.lastGeneration;delete project.activeLayerIdx;delete project.name;const text=JSON.stringify(project);let hash=2166136261;for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);return text.length+'-'+(hash>>>0).toString(16);}
 
