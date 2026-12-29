@@ -10,6 +10,10 @@ start as three independently editable visual layers. Add visual layers and
 cell metadata through **Metadata & POIs…**. Each tilemap-layer cell has one
 assignment; different cells can use different metadata types.
 
+**4.0.0 QA3 is awaiting a Windows Edge retest.** See the
+[QA3 checklist](docs/skydive-qa.md) and [validation record](docs/validation-4.0.0.md).
+The release candidate decision is pending.
+
 ## Run
 
 Serve this folder locally:
@@ -72,7 +76,9 @@ Define typed fields, weighted distributions and templates, attach data to cells 
 regions on the selected tilemap layer, and set fixed/required/optional POIs.
 Assigning another metadata type replaces existing data on those cells after confirmation.
 Other tilemap layers remain independent. Inspect and edit assignments by selecting
-their tilemap layer; a separate resolved view combines layers. Connections
+their tilemap layer. **Resolved all tilemap layers** shows each source and value
+in order. Higher layers win overrides, then POIs apply. Reordering can change game
+exports. See the [designer test plan](docs/designer-validation.md). Connections
 can be pairs, ordered itineraries or networks. Metadata defines blocked cells and
 travel costs; rules check reachability, footprint clearance and shortest-path distance.
 Generic shorthand such as `Owner | ownership.faction="North"; movement.cost=2`
@@ -138,3 +144,17 @@ Generated files in `dist/` are ignored by Git; rebuild them after checking out n
 source. Packaging creates local files and does not publish a GitHub release.
 
 Free to use, share, and adapt under [LICENSE](LICENSE).
+
+### 4.0 QA build
+
+For local acceptance testing, run `node scripts/build.mjs`, serve this checkout
+on port 3000, and run `python3 scripts/qa-build.py` from the repository root with
+Python Playwright and system Chromium installed. The script creates a separate
+QA ZIP at `dist/TERRASCII-4.0.0-QA3.zip` with a root-level portable `index.html`, verifies archive contents,
+then exercises loading and saving the extracted editor over localhost. Use the
+[Skydive checklist](docs/skydive-qa.md) for manual checks, including direct file opening.
+
+Open warns before replacing the session. Grid reset clears all layers' map data,
+cell assignments, POIs and history. Save a project copy first. Clear Map on Layer
+and Clear Layer affect artwork and labels on the active layer. Use the metadata
+editor to erase assignments. Palette imports can be undone.

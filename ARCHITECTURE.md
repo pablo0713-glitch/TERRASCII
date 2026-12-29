@@ -129,7 +129,11 @@ Selected-layer inspection is separate from combined tilemap-order resolution.
 Overlay visibility remains independent of data inclusion. Height is numeric metadata.
 
 Symbol and placement values, enabled regions and POIs feed a typed resolver with
-provenance. Shorthand parses JSON values, never code; legacy weights map through a
+provenance. The inspector renders that ordered provenance directly. Combined
+inspection and export process visible symbol data and enabled assignments in
+bottom-to-top tilemap order, then POIs. The generation report and export share
+the same signature check and mark stale progression proofs as unverified.
+Shorthand parses JSON values as data. Legacy weights map through a
 configurable field binding. Cleaned-name exports retain parsed structured values.
 Regions and POIs provide protected generation masks, expanded to complete owner tiles.
 

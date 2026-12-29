@@ -8,7 +8,8 @@
   function text(value,label,max=200){if(typeof value!=='string'||!value.trim()||value.length>max||/[\u0000-\u001f\u007f]/u.test(value))fail('Invalid '+label);return value;}
   function key(value){text(value,'field key',120);if(!/^[\p{L}_][\p{L}\p{N}_-]*(\.[\p{L}_][\p{L}\p{N}_-]*)*$/u.test(value)||value.split('.').some(k=>bad.has(k)))fail('Invalid field key: '+value);return value;}
   function safe(value,depth=0,maxDepth=12){if(depth>maxDepth)fail('Metadata nesting exceeds the supported limit');if(typeof value==='number'&&!Number.isFinite(value))fail('Metadata numbers must be finite');if(value===undefined||typeof value==='function'||typeof value==='symbol')fail('Metadata must be JSON data');if(value&&typeof value==='object')for(const [k,v]of Object.entries(value)){if(bad.has(k))fail('Reserved metadata key');safe(v,depth+1,maxDepth);}return value;}
-  function number(value,min,max,label){if(!Number.isFinite(value)||value<min||value>max)fail('Invalid '+label);return value;}
+  function number(value,min,max,label){if(!Number.isFinite(value))fail('Invalid '+label+'. Enter a finite number.');
+    if(value<min||value>max)fail('Invalid '+label+'. Enter '+(value<min?min+' or greater':max+' or less')+'. Entered '+value+'.');return value;}
   function integer(value,min,max,label){number(value,min,max,label);if(!Number.isSafeInteger(value))fail('Invalid '+label);return value;}
   function rect(value,area){object(value,'rectangle');integer(value.map,0,area.maps-1,'map');for(const k of ['x','y'])integer(value[k],0,area[k==='x'?'width':'height']-1,k);integer(value.width,1,area.width,'width');integer(value.height,1,area.height,'height');if(value.x+value.width>area.width||value.y+value.height>area.height)fail('Rectangle must fit inside one map');return value;}
   function fieldValue(field,value){
@@ -112,7 +113,10 @@
     const result={},provenance={},index=new Map(state.fields.map(f=>[f.key,f]));
     if(includeDefaults)for(const field of state.fields)if(Object.hasOwn(field,'default')){result[field.key]=copy(field.default);provenance[field.key]=[{source:'Field default',value:copy(field.default)}];}
     const explicit=new Set();for(const source of sources)for(const [k,value]of Object.entries(values(source.values||{},state.fields))){const field=index.get(k),before=result[k];
-      if(field.merge==='error'&&explicit.has(k)&&canonical(before)!==canonical(value))fail('Metadata conflict for '+k+' at '+source.name);
+      if(field.merge==='error'&&explicit.has(k)&&canonical(before)!==canonical(value)){
+        const previous=provenance[k].at(-1);
+        fail('Metadata conflict for '+k+'. Explicit values must agree. '+previous.source+' = '+JSON.stringify(previous.value)+' conflicts with '+source.name+' = '+JSON.stringify(value));
+      }
       if(field.merge==='sum'&&before!==undefined)result[k]=fieldValue(field,before+value);
       else if(field.merge==='union'&&before!==undefined)result[k]=[...new Map(before.concat(value).map(v=>[canonical(v),v])).values()];else result[k]=copy(value);
       (provenance[k]||(provenance[k]=[])).push({source:source.name,value:copy(value)});explicit.add(k);

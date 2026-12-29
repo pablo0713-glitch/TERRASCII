@@ -1590,6 +1590,8 @@ body.hide-text-labels .map-label-host { visibility:hidden; }
 .semantic-assignment-card {border:1px solid var(--border2);padding:10px;margin:8px 0;overflow-wrap:anywhere;}
 .semantic-assignment-card .sbtn {margin:4px 6px 0 0;}
 #sem-inspect-values {overflow-x:auto;}
-#sem-inspect-values td {padding:6px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere;}
+#sem-inspect-values section {padding:10px 0;border-top:1px solid var(--border);overflow-wrap:anywhere;line-height:1.5;}
+#sem-inspect-values ol {margin:4px 0;padding-left:1.7em;}
+#sem-inspect-values [role=alert] {border-left:3px solid #e98676;padding:8px;overflow-wrap:anywhere;}
 
 .semantic-replacement-confirm {border:1px solid #e4b46a;padding:12px;margin:8px 0;color:#e4b46a;scroll-margin-block:12px;}

@@ -10,7 +10,11 @@ with sync_playwright() as p:
         ev('selectMap(0);openSemanticWorkbench("generate")');assert ev('loadSemanticProgressionDemo()');ev('setSemanticTab("generate")')
         assert ev('semanticState.version')==3
         assert page.locator('#sem-progression-enabled').is_checked()
-        ev('setSemanticTab("pois")');page.locator('#sem-poi-choice').select_option('demo-gate');page.locator('#sem-poi-port-x').fill('0');page.locator('#sem-poi-port-y').fill('0');assert ev('saveSemanticPOI()');ev('setSemanticTab("generate")')
+        ev('setSemanticTab("pois")');page.locator('#sem-poi-choice').select_option('demo-gate');page.locator('#sem-poi-port-x').fill('0');page.locator('#sem-poi-port-y').fill('0')
+        # Commit the focused input before preview, as a real Save click does.
+        page.get_by_role('button',name='Save POI',exact=True).click()
+        assert ev("semanticState.pois.find(p=>p.id==='demo-gate').port.y===0")
+        ev('setSemanticTab("generate")')
         before=ev('JSON.stringify(buildProjectJSON())');assert ev('previewSemanticGeneration()');assert ev('JSON.stringify(buildProjectJSON())')==before
         proof=ev('semanticPreview.result.progression');assert proof['validated'];assert len(proof['physicalChecks'])==1
         events={e['poiId']:e for e in proof['events']};assert events['demo-key']['wave']<events['demo-gate']['wave']<events['demo-boss']['wave']
@@ -23,10 +27,16 @@ with sync_playwright() as p:
         # User edits a key so it is locked by itself: no generation mutation can follow.
         ev('openSemanticWorkbench("pois")');page.locator('#sem-poi-choice').select_option('demo-key');page.locator('#sem-poi-requires').fill('silver-key');assert ev('saveSemanticPOI()')
         ev('setSemanticTab("generate")');before=ev('JSON.stringify(buildProjectJSON())');history=ev('undoStack.length')
+        assert ev("JSON.parse(sem('sem-plan-report').textContent).progression.validated===false")
         assert not ev('previewSemanticGeneration()');assert ev('JSON.stringify(buildProjectJSON())')==before;assert ev('undoStack.length')==history
         assert 'Unreachable progression goals' in page.locator('#sem-plan-report').inner_text()
         assert not ev('buildSemanticGameExport().generation.progression.validated')
         ev('setSemanticTab("pois")');page.locator('#sem-poi-choice').select_option('demo-key');page.locator('#sem-poi-requires').fill('');assert ev('saveSemanticPOI()')
+        ev('setSemanticTab("generate")')
+        assert ev('previewSemanticGeneration() && applySemanticGeneration()')
+        assert ev('applyProjectJSON(buildProjectJSON())')
+        proof = ev('buildSemanticGameExport().generation.progression')
+        assert proof['current'] and proof['validated']
         # A passable cell in the partition permits a physical route around the gate.
         ev('semanticState.layers[0].regions[0].y=1;semanticState.layers[0].regions[0].height-=1;setSemanticTab("generate")')
         before=ev('JSON.stringify(buildProjectJSON())');assert not ev('previewSemanticGeneration()');assert ev('JSON.stringify(buildProjectJSON())')==before
@@ -36,6 +46,8 @@ with sync_playwright() as p:
         ev('setSemanticTab("generate")');assert ev('previewSemanticGeneration()')
         ev("semanticState.pois.find(p=>p.id==='demo-key').map=1;selectMap(0)")
         assert ev("(()=>{try{buildSelectedMapJSON();return false;}catch(e){return e.message.includes('key source');}})()")
+        ev('closeSemanticWorkbench();openGridConfig();applyGridConfig()')
+        assert ev('!semanticState.progression && !semanticState.pois.length && applyProjectJSON(buildProjectJSON())')
         assert not errors,errors
         if mobile:assert ev('document.documentElement.scrollWidth<=innerWidth')
         print(json.dumps({'path':path,'mobile':mobile,'checks':'key-before-lock, physical prerequisites, config-v3/export, save/load/history, deadlock/bypass rejection and atomic failure','errors':errors}));page.close()

@@ -149,6 +149,10 @@ in that stored rectangle. **Erase metadata on target cells** removes assignments
 only from the targeted cells on the selected tilemap layer. **Delete entire region**
 removes the selected stored region. Undo/redo applies to each completed operation.
 
+Resetting the grid clears the current selection, captured metadata target and last
+hovered cell. A reset removes the POIs and their progression rules together.
+Save a copy first. Rectangle and exact-cell targets must fit the current sectors.
+
 ### Inspection and resolution
 
 **Inspect selected cell data…**, above **Clear selection**, defaults to the selected
@@ -163,6 +167,22 @@ fixed/applied POI values follow. Enabled cell metadata contributes even if the v
 layer is hidden; type **Include data** controls that contribution. Field policies
 can override, add numbers, union lists or report conflicts across tilemap layers.
 Such resolution never creates multiple cell assignments within one tilemap layer.
+
+Read each field from its resolved value down through its ordered inputs. The
+first input is the default when defined. Each contributing template and explicit
+value appears separately. Override uses the last input, so moving a layer above
+another can change the exported result. Add numbers includes the default. Combine
+lists retains the first occurrence of each item. Report conflicting values requires
+explicit inputs to agree and names both sources if they differ. Weighted fields
+use a whole distribution at a time, with percentages totaling 100 for a populated
+set or relative weights compared within that set. Inspect the JSON for the same
+ordered provenance. See the [worked overlap check](designer-validation.md#worked-overlap-check).
+
+Undo, Redo and load clear previous action messages. The generation report derives
+its proof status from the same project check used by game export. After an edit,
+treat stale results as unverified until a new preview is successfully applied.
+For variable placements, exhausting the attempt limit only describes that search.
+Review the last constraint, move a POI or increase the attempt limit.
 
 **Hide / Show map data overlays** changes the view only. Overlays, hover identities
 and the legend follow the selected tilemap layer, so editing another layer reveals
@@ -270,6 +290,10 @@ and generation summaries. `visualLayers` carries expanded placement glyphs, styl
 original symbol metadata and route topology, so an engine can reconstruct the map
 geometry and roads without resolving the authoring symbol dictionary. Use the
 authoring project for complete palette/font assets and inherited rendering defaults. Optional provenance explains where values came from.
+The optional visual layer `order` is numeric when explicitly set. When omitted,
+use Underground 0, Terrain 1, Structures 2 and the zero-based array index for
+other layers. Composite in ascending order, keeping array order for ties.
+
 Generation status is validated, stale, or not-generated; project edits can require
 regeneration. Unresolved required POIs are explicitly marked rather than appearing
 as entities at their authoring placeholder coordinates.

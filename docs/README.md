@@ -37,6 +37,8 @@ The release notes distinguish the initial packaged checkpoint from later updates
 - [Unicode data model](unicode-foundation.md): graphemes, anchors, occupancy and migration.
 - [Architecture](../ARCHITECTURE.md): module responsibilities, state and generation.
 - [4.0 notes and migration](release-4.0.0.md): initial release and subsequent session updates.
+- [Skydive QA checklist](skydive-qa.md) covers the portable test build.
+- [Nine-step designer validation](designer-validation.md) tracks manual findings and remaining checks.
 - [Current validation](validation-4.0.0.md): verified checks and remaining manual coverage.
 
 Documentation links describe source files and generated outputs. Build/release files

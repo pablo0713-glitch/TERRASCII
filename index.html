@@ -106,7 +106,7 @@
   <h1>TERRASCII</h1>
   <div class="sep"></div>
   <button class="hbtn project" onclick="newProject()">⊕ New</button>
-  <button class="hbtn project" onclick="openProject()">⊞ Open</button>
+  <button class="hbtn project" onclick="openModal('modal-open-project')">⊞ Open</button>
   <div class="split-btn-wrap" style="display:inline-flex;align-self:center">
     <button class="hbtn split-main" onclick="saveProject()" title="Save project as .json" style="border-radius:2px 0 0 2px;border-right:none">↓ Save</button>
     <button class="hbtn split-caret" onclick="toggleSaveDropdown(this,'save-dropdown')" style="border-radius:0 2px 2px 0;padding:4px 7px;font-size:10px">▾</button>
@@ -174,7 +174,7 @@
 </div>
       <button class="sbtn" onclick="openTileStyle()">Tile size &amp; colors…</button>
       <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="brush-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
-      <p id="brush-single-cell-help" class="single-cell-help">Applies to painting and generation. Turn off to use saved symbol and configured route dimensions.</p>
+      <p id="brush-single-cell-help" class="single-cell-help">Fit painted and generated symbols into one cell. Turn off to use saved symbol sizes and configured route dimensions. Existing tiles keep their size.</p>
       <button class="sbtn" onclick="openFontTools()">Map font…</button>
       <button class="sbtn" onclick="openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="openSemanticWorkbench()">Metadata &amp; POIs…</button>
@@ -229,8 +229,8 @@
         <button class="mode-btn" onclick="openPasteModal()" title="Ctrl+V">⧉ Paste</button>
       </div>
       <div class="mode-row" style="margin-top:2px">
-        <button class="mode-btn" onclick="clearActiveMap()" style="color:var(--accent3);border-color:#503030" onmouseover="this.style.background='#200e0e'" onmouseout="this.style.background=''">✕ Clear Map</button>
-        <button class="mode-btn" onclick="clearAll()" style="color:var(--accent3);border-color:#503030" onmouseover="this.style.background='#200e0e'" onmouseout="this.style.background=''">✕ Clear All</button>
+        <button class="mode-btn" onclick="clearActiveMap()" style="color:var(--accent3);border-color:#503030" onmouseover="this.style.background='#200e0e'" onmouseout="this.style.background=''">✕ Clear Map on Layer</button>
+        <button class="mode-btn" onclick="clearAll()" style="color:var(--accent3);border-color:#503030" onmouseover="this.style.background='#200e0e'" onmouseout="this.style.background=''">✕ Clear Layer</button>
       </div>
     </div>
 
@@ -284,34 +284,34 @@
 
 <!-- ══ MODAL: Grid Config ══ -->
 <div class="modal-bg" id="modal-grid">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="grid-heading">
     <div class="modal-hdr">
-      <h2>Grid Configuration</h2>
-      <button class="modal-x" onclick="closeModal('modal-grid')">✕</button>
+      <h2 id="grid-heading">Grid Configuration</h2>
+      <button class="modal-x" aria-label="Close Grid" onclick="closeModal('modal-grid')">✕</button>
     </div>
     <div class="modal-body">
       <div class="modal-row"><span class="modal-lbl">Grid columns</span>
-        <input type="number" id="cfg-cols" min="1" max="10" value="3" style="width:58px">
+        <input type="number" id="cfg-cols" required min="1" max="10" value="3" style="width:58px">
         <span class="muted">tiles wide</span></div>
       <div class="modal-row"><span class="modal-lbl">Grid rows</span>
-        <input type="number" id="cfg-rows" min="1" max="10" value="3" style="width:58px">
+        <input type="number" id="cfg-rows" required min="1" max="10" value="3" style="width:58px">
         <span class="muted">tiles tall</span></div>
       <div class="divider"></div>
       <div class="modal-row"><span class="modal-lbl">Tile width</span>
-        <input type="number" id="cfg-tw" min="1" max="64" value="18" style="width:58px">
+        <input type="number" id="cfg-tw" required min="1" max="64" value="18" style="width:58px">
         <span class="muted">cells</span></div>
       <div class="modal-row"><span class="modal-lbl">Tile height</span>
-        <input type="number" id="cfg-th" min="1" max="64" value="18" style="width:58px">
+        <input type="number" id="cfg-th" required min="1" max="64" value="18" style="width:58px">
         <span class="muted">cells</span></div>
       <div class="divider"></div>
       <div class="modal-row"><span class="modal-lbl">Cell size</span>
-        <input type="number" id="cfg-cell" min="12" max="40" value="22" style="width:58px">
+        <input type="number" id="cfg-cell" required min="12" max="40" value="22" style="width:58px">
         <span class="muted">px per cell</span></div>
-      <p class="note">⚠ Applying resets all map data.</p>
+      <p class="note">⚠ Reset clears every sector on every layer, including labels, cell assignments, POIs, roads, progression and undo history. Save a project copy first.</p>
     </div>
     <div class="modal-foot">
       <button class="sbtn" onclick="closeModal('modal-grid')">Cancel</button>
-      <button class="sbtn green" onclick="applyGridConfig()">Apply</button>
+      <button class="sbtn red" onclick="applyGridConfig()">Reset all maps</button>
     </div>
   </div>
 </div>
@@ -450,6 +450,16 @@
   </div>
 </div>
 
+<div class="modal-bg" id="modal-open-project">
+  <div class="modal" role="dialog" aria-labelledby="open-project-heading" style="width:360px">
+    <div class="modal-hdr"><h2 id="open-project-heading">Open project</h2></div>
+    <div class="modal-body"><p>Opening a project replaces this session, its autosave and undo history. Save a project copy first if you need to keep your changes.</p></div>
+    <div class="modal-foot">
+      <button class="sbtn" onclick="closeModal('modal-open-project')">Cancel</button>
+      <button class="sbtn green" onclick="closeModal('modal-open-project');openProject()">Choose project…</button>
+    </div>
+  </div>
+</div>
 <!-- ══ MODAL: New Project confirm ══ -->
 <div class="modal-bg" id="modal-new">
   <div class="modal" style="width:360px">
@@ -477,7 +487,7 @@
       <button class="modal-x" onclick="closeModal('modal-gen')">✕</button>
     </div>
     <div class="modal-body">
-<label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label><p class="single-cell-help">When enabled, generated terrain and route pieces use one cell. Turn off to use configured dimensions.</p>
+<label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label><p class="single-cell-help">Fit painted and generated symbols into one cell. Turn off to use saved symbol sizes and configured route dimensions. Existing tiles keep their size.</p>
 
       <!-- Tab bar —  explicit inline styles guarantee visibility -->
       <div class="gen-tab-row" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;min-height:40px;border-bottom:1px solid var(--border);margin-bottom:14px;gap:0">
@@ -868,7 +878,7 @@
       <button class="tools-btn" onclick="closeSheet('sheet-tools');openSymbolReference()">Symbol library</button>
       <button class="tools-btn" onclick="closeSheet('sheet-tools');openTileStyle()">Tile size &amp; colors…</button>
       <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell aria-describedby="mobile-single-cell-help" onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label>
-      <p id="mobile-single-cell-help" class="single-cell-help">Applies to painting and generation. Turn off to use saved symbol and configured route dimensions.</p>
+      <p id="mobile-single-cell-help" class="single-cell-help">Fit painted and generated symbols into one cell. Turn off to use saved symbol sizes and configured route dimensions. Existing tiles keep their size.</p>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openFontTools()">Map font…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openAnsiTools()">ANSI colors…</button>
       <button class="sbtn" onclick="closeSheet('sheet-tools');openSemanticWorkbench()">Metadata &amp; POIs…</button>
@@ -933,8 +943,8 @@
       <div class="tools-row">
         <span class="tools-lbl">Clear</span>
         <div class="tools-btn-group">
-          <button class="tools-btn danger" onclick="clearActiveMap();closeSheet('sheet-tools')">✕ Clear Map</button>
-          <button class="tools-btn danger" onclick="clearAll();closeSheet('sheet-tools')">✕ Clear All</button>
+          <button class="tools-btn danger" onclick="clearActiveMap();closeSheet('sheet-tools')">✕ Clear Map on Layer</button>
+          <button class="tools-btn danger" onclick="clearAll();closeSheet('sheet-tools')">✕ Clear Layer</button>
         </div>
       </div>
 
@@ -943,7 +953,7 @@
         <span class="tools-lbl">Project</span>
         <div class="tools-btn-group">
           <button class="tools-btn" onclick="newProject();closeSheet('sheet-tools')">⊕ New</button>
-          <button class="tools-btn" onclick="openProject();closeSheet('sheet-tools')">⊞ Open</button>
+          <button class="tools-btn" onclick="openModal('modal-open-project');closeSheet('sheet-tools')">⊞ Open</button>
         </div>
       </div>
 
@@ -1129,13 +1139,13 @@
  <p>Define data, reserve locations, then preview connections before applying. Coordinates start at zero; map indices follow the world grid. Edits save to the project and support undo.</p>
  <button class="sbtn" data-sem-overlay-toggle aria-pressed="true" onclick="toggleSemanticOverlays()">Hide map data overlays</button>
  <section data-sem-pane="layers">
-  <h3>Visual layers</h3><p>Topmost layer is listed first. Down moves a layer behind the one below; up brings it forward. Elevation is an explicit metadata value, independent of this order.</p><div id="semantic-visual-list"></div>
+  <h3>Visual layers</h3><p>Topmost layer is listed first. Down moves a layer behind the one below; up brings it forward. Metadata resolves from bottom to top. Higher layers win overrides, so reordering can change exported values. POI data applies last. Elevation is a field you set explicitly.</p><div id="semantic-visual-list"></div>
   <label>New visual layer <input id="sem-visual-name" placeholder="Roads, second floor, decorations…"></label><label><input id="sem-copy-palette" type="checkbox" checked> Copy the active palette</label><button class="sbtn" onclick="addSemanticVisualLayer()">Add visual layer</button>
   <h3>Metadata types / height fields</h3><p>Each cell on each tilemap layer has one assignment. Different cells can use different types. Applying another type replaces the targeted cell data.</p><div id="semantic-data-layer-list"></div>
   <label>Edit metadata type <select id="sem-layer-choice" onchange="loadSemanticLayer()"></select></label><label>Name <input id="sem-layer-name" value="World data"></label>
   <label>Kind <select id="sem-layer-kind"><option value="metadata">Metadata</option><option value="height">Height field</option></select></label>
   <label hidden>Legacy type priority <input id="sem-layer-priority" type="number" value="0" step="1"></label><label>Overlay color <input id="sem-layer-color" type="color" value="#88bbff"></label>
-  <label><input id="sem-layer-enabled" type="checkbox" checked> Include data in resolution and generation</label><label><input id="sem-layer-visible" type="checkbox" checked> Show overlay</label>
+  <label><input id="sem-layer-enabled" type="checkbox" checked> Include data in resolution and generation</label><label><input id="sem-layer-visible" type="checkbox" checked> Show overlay</label><p>Hiding an overlay only hides its outline. Hiding a tilemap layer excludes its symbols from combined resolution but keeps its cell assignments. Turn off “Include data” to exclude this metadata type across all layers.</p>
   <button class="sbtn" onclick="saveSemanticLayer()">Save metadata type</button><button class="sbtn red" onclick="deleteSemanticLayer()">Delete type and its assignments</button>
  </section>
  <section data-sem-pane="fields" hidden>
@@ -1184,13 +1194,13 @@
  <section data-sem-pane="generate" hidden>
   <h3 id="sem-cell-inspector">Resolve cell data</h3><button class="sbtn" onclick="inspectSemanticSelection()">Inspect current selection / cell</button><button class="sbtn" onclick="inspectSemanticSelection('all')">Resolved all tilemap layers</button><div data-sem-assignments></div><div id="sem-inspect-values"></div><details open><summary>Inspection JSON</summary><pre id="sem-inspection"></pre></details>
   <h3>Progression validation</h3><label><input id="sem-progression-enabled" type="checkbox"> Validate keys, locks and prerequisite visits</label><label>Start POI <select id="sem-progression-start"></select></label><label>Required goals <select id="sem-progression-goals" multiple size="4"></select></label><label>Starting keys, one per line <textarea id="sem-progression-keys" rows="2"></textarea></label><label>Game movement <select id="sem-progression-movement"><option value="cardinal">Cardinal (4-connected)</option><option value="diagonal">Diagonal (8-connected, no corner cutting)</option></select></label><button class="sbtn" onclick="saveSemanticProgression()">Save progression rules</button><button class="sbtn" onclick="loadSemanticProgressionDemo()">Load key → gate → boss example</button>
-  <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label><p class="single-cell-help">When enabled, generated terrain and route pieces use one cell. Turn off to use configured dimensions.</p>
+  <label class="single-cell-toggle"><input type="checkbox" checked data-force-single-cell onchange="setForceSingleCell(this.checked)"> Paint all symbols at 1 × 1</label><p class="single-cell-help">Fit painted and generated symbols into one cell. Turn off to use saved symbol sizes and configured route dimensions. Existing tiles keep their size.</p>
   <h3>Plan POIs and connections</h3><div class="semantic-grid"><label>Seed <input id="sem-seed" type="number" value="42"></label><label>Placement attempt limit <input id="sem-attempts" type="number" value="20" min="1" max="100"></label></div>
   <label>Blocked field <select id="sem-blocked-field"></select></label><label>Traversal-cost field <select id="sem-cost-field"></select></label><label>Generation-protection field <select id="sem-protected-field"></select></label><label>Elevation field <select id="sem-elevation-field"></select></label><label>Legacy weighted-syntax field <select id="sem-legacy-field"></select></label>
   <label>Route output <select id="sem-output-layer"></select></label><label><input id="sem-replace-output" type="checkbox"> Replace complete manually placed tiles on the output layer</label>
   <label><input id="sem-stage-terrain" type="checkbox"> Stage weighted / Perlin terrain before connecting POIs</label><label>Terrain target layer <select id="sem-terrain-layer"></select></label><p>Uses the current Generate settings, preserving fixed/protected footprints. Terrain, POIs and routes apply together only after validation.</p>
   <button class="sbtn" onclick="saveSemanticSettings()">Save field bindings / settings</button><button class="sbtn" onclick="loadSemanticDemo()">Load entrance → shop → boss example</button>
-  <button class="sbtn green" onclick="previewSemanticGeneration()">Preview generation</button><button class="sbtn green" id="sem-apply-plan" disabled onclick="applySemanticGeneration()">Apply preview</button><button class="sbtn" onclick="showSemanticPreviewOnMap()">View preview on map</button><pre id="sem-plan-report"></pre>
+  <button class="sbtn green" onclick="previewSemanticGeneration()">Preview generation</button><button class="sbtn green" id="sem-apply-plan" disabled onclick="applySemanticGeneration()">Apply preview</button><button class="sbtn" onclick="showSemanticPreviewOnMap()">View preview on map</button><p>Validated means the applied result matches this project. Stale means the project changed. Preview and apply again to refresh validation.</p><pre id="sem-plan-report"></pre>
   <label><input id="sem-export-provenance" type="checkbox"> Include value provenance in game export</label><button class="sbtn" onclick="downloadSemanticGameExport()">Export resolved game JSON</button>
  </section>
  <section data-sem-pane="json" hidden><h3>Project semantic rules</h3><p>Advanced JSON for fields, templates, metadata layers, regions, POIs, connections and settings. Changes validate before applying. No code is executed.</p><button class="sbtn" onclick="refreshSemanticJSON()">Refresh from project</button><textarea id="sem-json" rows="20" spellcheck="false"></textarea><button class="sbtn" onclick="applySemanticJSON()">Apply rules JSON</button></section>

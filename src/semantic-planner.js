@@ -91,7 +91,7 @@
         return {pois:placed,tiles,reports,omitted,attempts:attempt+1,seed:settings.seed,progression};
       }catch(error){last=error.message;if(last.includes('budget exhausted'))throw error;if(state.pois.every(p=>p.mode==='fixed'))throw error;}
     }
-    throw Error('No solution found within '+settings.attempts+' placement attempts. Last constraint: '+last);
+    throw Error('No solution found within '+settings.attempts+' placement attempts. This search limit does not prove impossibility. Review constraints or increase attempts for variable placements. Last constraint: '+last);
   }
   const api={plan,shortest,worldRect};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TerrasciiSemanticPlanner=api;
 })(globalThis);
